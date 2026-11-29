@@ -139,7 +139,7 @@ window.bumiShowcaseData = {
     {
       id: 'overview',
       label: '🎬 实机综合演示',
-      title: '松延动力小布米（Bumi）双足真机全场景实拍',
+      title: '小布米（Bumi）双足真机全场景实拍',
       desc: '身高约 94cm、21+ 自由度轻量化双足人形设计，步态轻巧稳健，单人即可携行进班开展常态教学与校园展演。',
       url: 'https://image.noetixrobotics.com/pc/bumi_video_h5.mp4',
       poster: 'https://cdn.keepwork.com/official/docs/2026/xile-financing-bp-v2/xile-financing-bp-v2-assets/bumi-real.webp'
@@ -197,7 +197,7 @@ window.bumiShowcaseData = {
   hardwareCards: [
     {
       image: 'https://cdn.keepwork.com/official/docs/2026/xile-financing-bp-v2/xile-financing-bp-v2-assets/bumi-real.webp',
-      title: '松延动力小布米 Bumi 双足人形真机',
+      title: '小布米 Bumi 双足人形真机',
       caption: '高性价比双足人形具身机器人（非轮式玩具），兼顾日常进班教学、公开课示范与省市级科创赛事展演。'
     },
     {
@@ -214,14 +214,14 @@ window.bumiShowcaseData = {
 
   simVideos: [
     {
-      badge: 'Paracraft 3D 数字孪生视频 01',
+      badge: '3D 数字孪生视频 01',
       title: '小布米虚拟仿真：双足行走控制与 7 槽自由配色',
       desc: '无需昂贵显卡工作站，学校普通电脑机房浏览器直开：全班 50 名学生每人操控一台虚拟小布米实验步速、转向与部位涂装，彻底解决“1 台真机全班排长队”痛点。',
       url: 'https://cdn.keepwork.com/official/docs/2026/paracraft-microduck/paracraft-microduck-assets/bumi-walk.mp4',
       poster: 'https://cdn.keepwork.com/official/docs/2026/xile-financing-bp-v2/xile-financing-bp-v2-assets/bumi-sim.webp'
     },
     {
-      badge: 'Paracraft 3D 数字孪生视频 02',
+      badge: '3D 数字孪生视频 02',
       title: '小布米虚拟仿真：30Hz 真人动捕动作回放与状态切换',
       desc: '内置舞蹈、跳跃、倒地起身等真人重定向运动学轨迹，支持 0.5×–2× 快慢放对照观察，带学生像真正的研究者一样分辨“AI 平衡模型行走”与“动作数据回放”。',
       url: 'https://cdn.keepwork.com/official/docs/2026/paracraft-microduck/paracraft-microduck-assets/bumi-motion-replay.mp4',

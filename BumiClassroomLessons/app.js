@@ -70,7 +70,7 @@
         <div class="wrap">
           <div class="hero-card">
             <div class="hero-copy">
-              <span class="eyebrow">松延动力 Bumi × 帕拉卡 KeepWork 校园整体方案</span>
+              <span class="eyebrow">Bumi × KeepWork 校园整体方案</span>
               <h1>不做锁在柜子里的“长腿音箱”，<br>做走进日常课的<em>同龄机器学伴</em>。</h1>
               <p class="hero-lead">为什么很多学校买了机器人却只在开放日演一次？小布米方案用<strong>「老师手握小米遥控器 ↑↓←→ 隐式走位 ＋ 大屏 PPT 赋能 AI 课程互动助手 ＋ 角色面具做学生的学生」</strong>，让一台 94cm 双足人形机器人既能每天进<strong>语、数、外主科</strong>破冰互动，又能带动机房全班同步上<strong>具身智能通识课与代码编程课</strong>。</p>
               <div class="hero-pills">
@@ -180,14 +180,14 @@
         </div>
       </section>
 
-      <!-- 03 物理真机实拍视频 & Paracraft 3D 数字孪生视频 -->
+      <!-- 03 物理真机实拍视频 & 3D 数字孪生视频 -->
       <section class="band cinema deferred-band" id="videos" aria-labelledby="videos-heading">
         <div class="wrap">
           <div class="sec-head">
             <div>
               <span class="eyebrow">03 · 物理真机实拍 × 3D 数字孪生视频实证</span>
               <h2 id="videos-heading">真机有排面、仿真能普及：软硬一体的真实画面</h2>
-              <p>左边看松延动力小布米双足真机实测动作，右边看 Paracraft 3D 引擎数字孪生课堂——真正打通“1 台真机进校展演巡班 ＋ 机房 50 台电脑同步实训”。</p>
+              <p>左边看小布米双足真机实测动作，右边看 3D 引擎数字孪生课堂——真正打通“1 台真机进校展演巡班 ＋ 机房 50 台电脑同步实训”。</p>
             </div>
           </div>
 
@@ -456,7 +456,7 @@
         postHost('tool:always-on-top', { enabled: true });
       } else if (msg.type === 'host:get-tool-context') {
         const clip = data.realVideos[activeRealIdx];
-        const ctx = `当前查看：《小布米 Bumi 具身智能进校园整体方案 H5》（面向校长与渠道代理商）\n包含：01 语数外主科常态化互动（6幅实景拆解）· 02 Three.js 3D 实景教室仿真 · 03 物理真机视频（当前：${clip?.title}）与 Paracraft 3D 数字孪生视频 · 04 16节具身智能通识课 + 12节 NPL 代码编程课。`;
+        const ctx = `当前查看：《小布米 Bumi 具身智能进校园整体方案 H5》（面向校长与渠道代理商）\n包含：01 语数外主科常态化互动（6幅实景拆解）· 02 Three.js 3D 实景教室仿真 · 03 物理真机视频（当前：${clip?.title}）与 3D 数字孪生视频 · 04 16节具身智能通识课 + 12节 NPL 代码编程课。`;
         postHost('tool:tool-context', { requestId: msg.requestId, context: ctx });
       }
     });
