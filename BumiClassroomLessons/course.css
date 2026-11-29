@@ -152,6 +152,11 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   content-visibility: auto;
   contain-intrinsic-size: auto none auto 740px;
 }
+/* Lay out the video controls before the browser follows a direct link to them. */
+#videos:has(#real-bumi-player:target) {
+  content-visibility: visible;
+}
+#real-bumi-player { scroll-margin-top: 110px; }
 
 /* Reusable Badges & Buttons */
 .eyebrow {

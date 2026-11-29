@@ -428,7 +428,11 @@
     };
     const targetId = legacyMap[raw] || raw;
     const el = document.getElementById(targetId);
-    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (el && targetId === 'real-bumi-player') {
+      el.scrollIntoView({ behavior: 'instant', block: 'center' });
+    } else if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
   }
 
   window.addEventListener('hashchange', scrollToHash);
