@@ -60,6 +60,7 @@
 
   function renderShowcase() {
     const firstReal = data.realVideos[0];
+    const autoplayDemo = location.hash === '#real-bumi-player' && firstReal.id === 'remote-walk';
     const targetAttr = embedded ? ' target="_blank" rel="noopener noreferrer"' : '';
     const worldUrl = 'https://keepwork.com/api/raw/official/apps/tools/AIChat/tools/Paracraft/ParacraftTool.html?pid=5316902';
 
@@ -198,7 +199,7 @@
             </div>
             <div class="real-stage">
               <div class="video-frame">
-                <video id="real-bumi-player" controls playsinline preload="metadata"
+                <video id="real-bumi-player" controls playsinline ${autoplayDemo ? 'autoplay muted' : ''} preload="metadata"
                        poster="${esc(firstReal.poster)}" src="${esc(firstReal.url)}"
                        aria-label="${esc(firstReal.title)}"></video>
               </div>
@@ -402,6 +403,11 @@
       if (titleEl) titleEl.textContent = item.title;
       if (descEl) descEl.textContent = item.desc;
       if (player) {
+        if (player.autoplay && item.id !== 'remote-walk') {
+          player.autoplay = false;
+          player.defaultMuted = false;
+          player.muted = false;
+        }
         player.poster = item.poster;
         player.src = item.url;
         player.setAttribute('aria-label', item.title);
@@ -430,6 +436,10 @@
     const el = document.getElementById(targetId);
     if (el && targetId === 'real-bumi-player') {
       el.scrollIntoView({ behavior: 'instant', block: 'center' });
+      if (data.realVideos[activeRealIdx]?.id === 'remote-walk') {
+        el.muted = true;
+        el.play().catch(() => {}); // Native controls remain available if autoplay is restricted.
+      }
     } else if (el) {
       el.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
