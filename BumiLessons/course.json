@@ -5,5 +5,6 @@
   "subjects": ["AI课", "机器人"],
   "grades": ["小学五至六年级为基线，分层覆盖 K12"],
   "levels": ["初级", "中级", "高级"],
-  "keywords": ["Bumi", "小布米", "具身智能", "机器人", "仿真"]
+  "keywords": ["Bumi", "小布米", "具身智能", "机器人", "仿真"],
+  "thumbnailUrl": "https://cdn.keepwork.com/keepwork/cdn/official-courses/bumi-lessons-cover.webp"
 }

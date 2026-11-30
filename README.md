@@ -4,6 +4,7 @@
 
 - [超级学生 AI 通识课](AIDirectorLessons/README.md) 面向三至九年级，56 课均提供教师与学生入口。
 - [超级个体培训课](SuperIndividualLessons/index.html) 从共享通识「什么是第二大脑」开始，用科学展讲解 LLM Wiki、数字分身和人机协作，再进入学生、学校老师或 IT 企业员工与管理者的四节实操课。[课程说明](SuperIndividualLessons/README.md)
+- [用小布米上好语数外主科课](BumiClassroomLessons/index.html) 赋能 AI 课程互动助手：用小米遥控器方向键悄悄控走位、大屏 PPT 定交互规则、戴面具做“学生的学生”（费曼学习法），详解英语、语文、数学课堂互动与害羞（SHY）学生破冰。[课程说明](BumiClassroomLessons/README.md)
 - [和小布米一起理解具身智能](BumiLessons/README.md) 包含 8 个单元、16 课时的教师教案、学生学习单及互动实验。
 - [和小布米一起学 NPL 代码编程](BumiLessons-H5-Codes/index.html) 将编程面板的 12 个示例组织为课程，提供学生学习单、教师教案、代码复制与观察记录。[使用说明](BumiLessons-H5-Codes/README.md)
 
