@@ -126,8 +126,8 @@
                 <h3>语文 · 《太阳》（13 页互动课件）</h3>
                 <p>内置 1.5 亿千米星际旅程竞速、130 万地球体积参照、5500℃ 钢铁汽化熔炉、水循环因果链动画；小布米扮“科学展小编辑”亮错稿请学生纠错，并站到标尺旁由学生实测 94cm 身高写第一人称展签当场读回。</p>
                 <div class="btn-row">
-                  <a class="btn primary sm" href="examples/chinese.html#p1">▶ 课堂互动放映</a>
-                  <a class="btn sm" href="examples/chinese.html">📋 备课详案与下载</a>
+                  <a class="btn primary sm" href="examples/chinese.html?v=20261204-v3#p1">▶ 课堂互动放映</a>
+                  <a class="btn sm" href="examples/chinese.html?v=20261204-v3">📋 备课详案与下载</a>
                 </div>
               </div>
             </article>
@@ -141,8 +141,8 @@
                 <h3>数学 · 《观察简单组合体》（12 页互动课件）</h3>
                 <p>内置可拖拽 3D 正交平滑旋转积木台、遮挡半透明 X-Ray 透视、双色 2×2 左视图预测板与 A/B 双模型同步取证器；小布米先驻停正面待学生预测再绕至左脚印实证，根治左视图左右颠倒顽疾。</p>
                 <div class="btn-row">
-                  <a class="btn primary sm" href="examples/math.html#p1">▶ 课堂互动放映</a>
-                  <a class="btn sm" href="examples/math.html">📋 备课详案与下载</a>
+                  <a class="btn primary sm" href="examples/math.html?v=20261204-v3#p1">▶ 课堂互动放映</a>
+                  <a class="btn sm" href="examples/math.html?v=20261204-v3">📋 备课详案与下载</a>
                 </div>
               </div>
             </article>
@@ -156,8 +156,8 @@
                 <h3>英语 · 《My feelings》（13 页互动课件）</h3>
                 <p>内置微表情雷达、Let’s talk 静音配音跟读剧场、抱书帮倒忙反例动画；94cm 小布米扮新交换生走到紫衣 SHY 学生桌旁启动“指卡→合问→单问”三级破冰，再用两张同开场白的海报暗卡练活真实交际。</p>
                 <div class="btn-row">
-                  <a class="btn primary sm" href="examples/english.html#p1">▶ 课堂互动放映</a>
-                  <a class="btn sm" href="examples/english.html">📋 备课详案与下载</a>
+                  <a class="btn primary sm" href="examples/english.html?v=20261204-v3#p1">▶ 课堂互动放映</a>
+                  <a class="btn sm" href="examples/english.html?v=20261204-v3">📋 备课详案与下载</a>
                 </div>
               </div>
             </article>

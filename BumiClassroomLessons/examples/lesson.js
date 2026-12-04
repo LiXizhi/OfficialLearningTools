@@ -8,6 +8,10 @@
   const { pages, highlights } = lesson;
   const channel = 'aichat.external-tool.v1';
   const embedded = parent !== window && /^https?:$/.test(location.protocol);
+  const lessonPlanUrl = /^https?:$/i.test(location.protocol)
+    ? new URL(id + '-design.md', location.href).href
+    : '';
+  let canComposeSend = false;
 
   function sendHost(type, fields = {}) {
     if (!embedded) return;
@@ -195,6 +199,7 @@
           <p class="ov-lead">${esc(lesson.goal)}</p>
           <div class="btn-row no-print">
             <a class="btn primary" href="#p1">▶ 开始课堂大屏互动放映（共 ${pages.length} 页）</a>
+            ${embedded && canComposeSend ? `<button type="button" class="btn warm" id="activate-ai-overview-btn">🧠 在当前对话激活本课教案</button>` : ''}
             <a class="btn warm" href="${hashFor(highlights[0].start)}">🤖 排练高光互动 1（P${highlights[0].start}）</a>
             <a class="btn" href="${id}-design.docx" download>📄 教学设计 · Word</a>
             <a class="btn" href="${id}.pptx" download>📊 学生课件 · PPTX</a>
@@ -362,7 +367,14 @@
             ${p.robot ? `<span class="pill robot">🤖 小布米出场：${esc(p.robot)}</span>` : ''}
             ${p.demo ? `<span class="pill demo">✨ 交互演示动画</span>` : ''}
           </div>
-          <button type="button" class="btn sm" id="speak-body-btn">🔊 朗读本页核心句</button>
+          <div class="btn-row">
+            ${embedded && canComposeSend
+              ? (p.robot
+                ? `<button type="button" class="btn warm sm" id="activate-ai-btn">🤖 召唤小布米进入角色互动</button>`
+                : `<button type="button" class="btn primary sm" id="activate-ai-btn">👩‍🏫 AI 助教讲解本页</button>`)
+              : ''}
+            <button type="button" class="btn sm" id="speak-body-btn">🔊 朗读本页核心句</button>
+          </div>
         </div>
 
         <h1>${esc(p.title)}</h1>
@@ -485,6 +497,28 @@
       return;
     }
 
+    if (event.target.closest('#activate-ai-overview-btn')) {
+      sendHost('tool:compose-send', {
+        requestId: 'lesson-activate-' + Date.now(),
+        text: `请激活当前课程《${lesson.title}》并加载本课教案，准备开始上课。`,
+        waitForCompletion: false
+      });
+      return;
+    }
+
+    if (event.target.closest('#activate-ai-btn') && current > 0) {
+      const p = pages[current - 1];
+      const promptText = p.robot
+        ? `请激活当前课程，读取屏幕上的第 ${current} 页内容，直接让小布米以「${p.robot}」进入角色扮演互动模式开始互动。`
+        : `请激活当前课程，读取屏幕上的第 ${current} 页内容并正常讲课。`;
+      sendHost('tool:compose-send', {
+        requestId: 'lesson-activate-' + Date.now(),
+        text: promptText,
+        waitForCompletion: false
+      });
+      return;
+    }
+
     if (event.target.closest('#speak-body-btn') && current > 0) {
       speakText(pages[current - 1].body);
       return;
@@ -524,33 +558,86 @@
     }
   });
 
+  function collectLiveScreenState() {
+    const live = [];
+    const demoStatus = main.querySelector('.demo-status')?.textContent?.trim();
+    if (demoStatus) live.push('当前实验台实时反馈：' + demoStatus);
+    const introDraft = main.querySelector('#student-intro-draft')?.value?.trim();
+    if (introDraft) live.push('学生当前输入的展签草稿：“' + introDraft + '”');
+    const predBtns = [...main.querySelectorAll('#pred-grid [data-pcell]')];
+    if (predBtns.length === 4) {
+      const bits = predBtns.map(b => b.getAttribute('aria-pressed') === 'true' ? '1' : '0');
+      live.push(`学生当前 2×2 左视图涂格：[${bits.slice(0, 2).join('')}/${bits.slice(2, 4).join('')}]`);
+    }
+    const matches = [...main.querySelectorAll('[data-match]')].map(s => `${s.dataset.match.toUpperCase()}=${s.value || '未选'}`);
+    if (matches.length) live.push('学生当前模型C配对：' + matches.join('，'));
+    const card1Open = main.querySelector('#mcard-1.revealed');
+    const card2Open = main.querySelector('#mcard-2.revealed');
+    if (main.querySelector('#mcard-1')) {
+      live.push(`屏幕暗卡状态：暗卡1=${card1Open ? '已翻开' : '未翻开锁定'}，暗卡2=${card2Open ? '已翻开' : '未翻开锁定'}`);
+    }
+    const posterArt = main.querySelector('#poster-art')?.textContent?.trim();
+    if (posterArt) live.push('班级海报画板状态：' + posterArt);
+    return live;
+  }
+
   window.addEventListener('message', e => {
     const m = e.data;
     if (!embedded || e.source !== parent || m?.channel !== channel) return;
-    if (m.type === 'host:always-on-top-support' && m.supported) {
-      sendHost('tool:always-on-top', { enabled: true });
+    if (m.type === 'host:always-on-top-support') {
+      const nextCompose = Boolean(m.composeSendSupported);
+      if (nextCompose !== canComposeSend) {
+        canComposeSend = nextCompose;
+        render();
+      }
+      if (m.supported) sendHost('tool:always-on-top', { enabled: true });
     } else if (m.type === 'host:get-tool-context') {
       const p = pages[current - 1];
+      const pageMode = current === 0 ? 'overview' : p?.robot ? 'roleplay' : 'lecture';
+      const modeDirective = pageMode === 'roleplay'
+        ? [
+            `【本页授课模式：小布米角色扮演互动模式（角色：${p.robot}）】`,
+            `【角色开场白】“${p.robotLine || p.body}”`,
+            `【角色扮演要求】请立即以第一人称扮演小布米（「${p.robot}」）向学生说话并发起互动！严禁用第三人称念教师备注，严禁提前剧透正确答案${p.secret ? `（暗卡秘密原因“${p.secret}”必须等学生先开口问出 What’s the matter? 后才能揭晓！）` : ''}。`,
+            ...(p.dialogues?.length ? p.dialogues.map(([branch, line]) => `【课堂分支·${branch}】${line}`) : [])
+          ]
+        : pageMode === 'lecture'
+        ? [
+            '【本页授课模式：正常课堂讲课模式】',
+            '【正常讲课要求】本页为常规授课页（非角色扮演），请以自然亲切的课堂主讲口吻，对照已加载教案与下方屏幕实时内容讲解本页重点，引导学生观察屏幕交互演示并抛出本页任务后停下交还老师。'
+          ]
+        : ['【本页视图：教师备课与40分钟详案总览】可确认本课教案已加载绑定，简述两次小布米互动高光页码，等待老师进入第1页开始上课。'];
       const context = [
         `${lesson.book} · 《${lesson.title}》（小布米进班 40 分钟示范课）`,
+        ...(lessonPlanUrl ? [`配套教案地址：${lessonPlanUrl}`] : []),
         `核心目标：${lesson.goal}`,
-        p ? `当前投屏：P${current}/${pages.length} · ${p.phase} · ${p.title}（${p.time} 分钟）` : '当前视图：教师备课与完整详案工作台',
+        p ? `当前屏幕页码：P${current}/${pages.length} · ${p.phase} · ${p.title}（${p.time} 分钟）` : '当前屏幕页码：教师备课与完整详案工作台（#overview）',
+        ...modeDirective,
         ...(p
           ? [
-              `大屏正文：${p.body}`,
-              `学生任务：${p.task}`,
-              ...(p.demoSummary ? [`H5交互演示：${p.demoSummary}`] : []),
-              `教师预设：${p.teacher}`,
-              `完成标志：${p.advance}`,
-              ...(p.robot ? [`小布米角色：${p.robot}`] : []),
-              ...(p.modelLine ? [`十秒示范：${p.modelLine}`] : []),
-              ...(p.secret ? [`暗卡原因：${p.secret}`] : []),
-              ...(p.reply ? [`角色回应：${p.reply}`] : []),
-              `AI助教协同：${aiTeachingCue(p)}`
+              `屏幕核心正文：${p.body}`,
+              `本页学生任务：${p.task}`,
+              ...(p.cards?.length ? [`屏幕提示句卡：${p.cards.join(' ｜ ')}`] : []),
+              ...(p.demoSummary ? [`右侧H5交互演示：${p.demoSummary}`] : []),
+              ...collectLiveScreenState(),
+              ...(p.modelLine ? [`验证后受托十秒示范：${p.modelLine}`] : []),
+              ...(p.secret ? [`学生发问后才揭晓的暗卡原因：${p.secret}`] : []),
+              ...(p.reply ? [`建议合适后的角色回应：${p.reply}`] : []),
+              `参考授课提示（勿直接照念标签）：${p.teacher}`,
+              `完成标志：${p.advance}`
             ]
           : [lesson.context, ...lesson.objectives, lesson.focus])
       ].join('\n');
-      sendHost('tool:tool-context', { requestId: m.requestId, context });
+      sendHost('tool:tool-context', {
+        requestId: m.requestId,
+        context,
+        ...(lessonPlanUrl ? { lessonPlanUrl } : {}),
+        courseTitle: `${lesson.subject}《${lesson.title}》`,
+        pageNo: current,
+        totalPages: pages.length,
+        pageMode,
+        ...(p?.robot ? { robotRole: p.robot } : {})
+      });
     }
   });
 
