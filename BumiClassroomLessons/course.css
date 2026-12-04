@@ -843,8 +843,39 @@ dialog.lightbox::backdrop {
 }
 .lightbox-inner p { font-size: 13.5px; color: #cbd5e1; }
 
+/* Three-Subject Teacher Example Cards */
+.examples-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+.example-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+}
+.example-card img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-bottom: 1px solid var(--line);
+}
+.example-body {
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+}
+.example-body h3 { font-size: 18.5px; }
+.example-body p { font-size: 14px; color: var(--muted); line-height: 1.58; flex: 1; }
+
 @media (max-width: 960px) {
-  .hero-card, .scene-pair, .real-stage, .sim-video-grid, .curricula-grid {
+  .hero-card, .scene-pair, .real-stage, .sim-video-grid, .curricula-grid, .examples-grid {
     grid-template-columns: minmax(0, 1fr);
   }
   .kpi-strip, .cases-tags {
@@ -882,4 +913,9 @@ dialog.lightbox::backdrop {
   body { background: #fff; font-size: 10pt; }
   .band { padding-block: 18px; }
   .hero-card, .subject-panel, .course-pack, .delivery-card { break-inside: avoid; box-shadow: none; }
+}
+
+/* Keep course links reachable in the small, pinned classroom preview. */
+@media (max-height: 540px), (max-width: 680px) {
+  .mast { position: static; }
 }

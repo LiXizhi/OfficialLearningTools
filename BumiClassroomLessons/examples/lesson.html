@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>选择小布米五年级语数外教师示范课</title>
+  <link rel="stylesheet" href="lesson.css?v=20261204-v2">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="back-link" href="../index.html#examples">‹ 返回小布米进校园整体方案</a>
+      <strong>五年级上册 · 小布米赋能语数外教师示范课（每课 40 分钟）</strong>
+    </div>
+  </header>
+  <main id="lesson">
+    <section class="ov-hero" style="grid-template-columns:1fr">
+      <div>
+        <span class="pill robot">🤖 教师备课详案 ＋ 大屏 H5 交互动画 ＋ 小布米走位排练</span>
+        <h1>选择一节五年级示范课</h1>
+        <p class="ov-lead">每节课均配齐 40 分钟逐页详案、H5 动态交互实验/3D 观察台、小布米小米遥控器走位与语音排练沙盘，以及可下载的 Word 教学设计、PPTX 课件和 AIChat 标准教案。</p>
+      </div>
+    </section>
+    <div class="grid-3" style="margin-top:20px">
+      <article class="card spot-card">
+        <span class="pill">统编语文 · 五上第五单元</span>
+        <h3>语文 · 《太阳》</h3>
+        <p>含 1.5 亿千米星际旅程竞速、130 万地球体积参照、5500℃ 钢铁汽化熔炉、水循环因果链动画，以及小布米“科学展小编辑审错稿 + 94cm 实测身高读写”两次互动。</p>
+        <div class="btn-row" style="margin-top:12px">
+          <a class="btn primary sm" href="chinese.html#p1">直接放映课件 ›</a>
+          <a class="btn sm" href="chinese.html">查看备课详案</a>
+        </div>
+      </article>
+      <article class="card spot-card">
+        <span class="pill">人教数学 · 五上第一单元</span>
+        <h3>数学 · 《观察简单组合体》</h3>
+        <p>含可拖拽 3D 正交旋转积木台、遮挡半透明透视、双色 2×2 左视图预测板、A/B 双胞胎悬案同步取证，以及小布米“换位观察员 + 左脚印取证”两次互动。</p>
+        <div class="btn-row" style="margin-top:12px">
+          <a class="btn primary sm" href="math.html#p1">直接放映课件 ›</a>
+          <a class="btn sm" href="math.html">查看备课详案</a>
+        </div>
+      </article>
+      <article class="card spot-card">
+        <span class="pill">人教 PEP 英语 · 五上 Unit 2</span>
+        <h3>英语 · 《My feelings》</h3>
+        <p>含微表情雷达、Let’s talk 分角色静音跟读剧场、SHY 害羞学生三级零压力开口阶梯，以及小布米“新交换生进组 + 双暗卡翻牌听因给建议”两次互动。</p>
+        <div class="btn-row" style="margin-top:12px">
+          <a class="btn primary sm" href="english.html#p1">直接放映课件 ›</a>
+          <a class="btn sm" href="english.html">查看备课详案</a>
+        </div>
+      </article>
+    </div>
+  </main>
+  <script>
+    const subject = new URLSearchParams(location.search).get('subject');
+    if (['chinese', 'math', 'english'].includes(subject)) location.replace(subject + '.html' + location.hash);
+  </script>
+</body>
+</html>

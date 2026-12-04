@@ -79,7 +79,8 @@
                 <span class="pill warm">🤖 真机 ＋ 全班 3D 数字孪生</span>
               </div>
               <div class="btn-row">
-                <a class="btn primary" href="#core-subjects">先看语数外主科怎么用 ↓</a>
+                <a class="btn primary" href="#examples">进入三科教师示范课</a>
+                <a class="btn" href="#core-subjects">先看语数外主科怎么用 ↓</a>
                 <a class="btn" href="#sim-3d">体验 3D 实景教室遥控</a>
                 <a class="btn" href="#videos">看真机与仿真视频</a>
               </div>
@@ -105,6 +106,64 @@
         </div>
       </section>
 
+      <section class="band" id="examples" aria-labelledby="examples-heading">
+        <div class="wrap">
+          <div class="sec-head">
+            <div>
+              <span class="eyebrow">00 · 五年级上册语数外 40 分钟教师示范课（开箱即用）</span>
+              <h2 id="examples-heading">三节完整进班示范课：配齐 H5 交互动画、走位排练沙盘与详案</h2>
+              <p>每节课不仅提供可下载的 Word 详案、PPTX 课件与 AIChat 标准教案，更内置大屏交互式科学/3D/语篇动画与小布米小米遥控器走位排练台。</p>
+            </div>
+          </div>
+          <div class="examples-grid">
+            <article class="example-card">
+              <img src="assets/chinese-verb-debug.webp" width="1280" height="720" loading="lazy" alt="小学语文课堂小布米进班互动示意">
+              <div class="example-body">
+                <div class="btn-row">
+                  <span class="pill">统编语文 · 五上第15课</span>
+                  <span class="pill warm">🤖 编辑审稿 ＋ 94cm实测</span>
+                </div>
+                <h3>语文 · 《太阳》（13 页互动课件）</h3>
+                <p>内置 1.5 亿千米星际旅程竞速、130 万地球体积参照、5500℃ 钢铁汽化熔炉、水循环因果链动画；小布米扮“科学展小编辑”亮错稿请学生纠错，并站到标尺旁由学生实测 94cm 身高写第一人称展签当场读回。</p>
+                <div class="btn-row">
+                  <a class="btn primary sm" href="examples/chinese.html#p1">▶ 课堂互动放映</a>
+                  <a class="btn sm" href="examples/chinese.html">📋 备课详案与下载</a>
+                </div>
+              </div>
+            </article>
+            <article class="example-card">
+              <img src="assets/math-feynman-numberline.webp" width="1280" height="720" loading="lazy" alt="小学数学课堂小布米空间观察与讲题示意">
+              <div class="example-body">
+                <div class="btn-row">
+                  <span class="pill">人教数学 · 五上第一单元</span>
+                  <span class="pill warm">🤖 换位观察 ＋ 双胞胎破案</span>
+                </div>
+                <h3>数学 · 《观察简单组合体》（12 页互动课件）</h3>
+                <p>内置可拖拽 3D 正交平滑旋转积木台、遮挡半透明 X-Ray 透视、双色 2×2 左视图预测板与 A/B 双模型同步取证器；小布米先驻停正面待学生预测再绕至左脚印实证，根治左视图左右颠倒顽疾。</p>
+                <div class="btn-row">
+                  <a class="btn primary sm" href="examples/math.html#p1">▶ 课堂互动放映</a>
+                  <a class="btn sm" href="examples/math.html">📋 备课详案与下载</a>
+                </div>
+              </div>
+            </article>
+            <article class="example-card">
+              <img src="assets/english-shy-alien.webp" width="1280" height="720" loading="lazy" alt="小学英语课堂小布米平视治愈害羞学生开口">
+              <div class="example-body">
+                <div class="btn-row">
+                  <span class="pill">人教 PEP · 五上 Unit 2</span>
+                  <span class="pill shy">💜 SHY破冰 ＋ 双暗卡翻牌</span>
+                </div>
+                <h3>英语 · 《My feelings》（13 页互动课件）</h3>
+                <p>内置微表情雷达、Let’s talk 静音配音跟读剧场、抱书帮倒忙反例动画；94cm 小布米扮新交换生走到紫衣 SHY 学生桌旁启动“指卡→合问→单问”三级破冰，再用两张同开场白的海报暗卡练活真实交际。</p>
+                <div class="btn-row">
+                  <a class="btn primary sm" href="examples/english.html#p1">▶ 课堂互动放映</a>
+                  <a class="btn sm" href="examples/english.html">📋 备课详案与下载</a>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
       <!-- 01 语数外主科常态化互动（最前面！） -->
       <section class="band tinted" id="core-subjects" aria-labelledby="subjects-heading">
         <div class="wrap">
