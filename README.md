@@ -2,6 +2,8 @@
 
 帕拉卡官方课程源码。下载仓库，打开下列目录内的 `index.html` 即可浏览课程。
 
+- [山城 AI 探险队](AIExplorerJuniorLessons/index.html) 面向小学一、二年级。10 节绘本互动课，每课 35 分钟，支持教师大屏带班和平板自玩。
+
 - [超级学生 AI 通识课](AIDirectorLessons/README.md) 面向三至九年级，56 课均提供教师与学生入口。
 - [超级个体培训课](SuperIndividualLessons/index.html) 从共享通识「什么是第二大脑」开始，用科学展讲解 LLM Wiki、数字分身和人机协作，再进入学生、学校老师或 IT 企业员工与管理者的四节实操课。[课程说明](SuperIndividualLessons/README.md)
 - [用小布米上好语数外主科课](BumiClassroomLessons/index.html) 赋能 AI 课程互动助手：用小米遥控器方向键悄悄控走位、大屏 PPT 定交互规则、戴面具做“学生的学生”（费曼学习法），详解英语、语文、数学课堂互动与害羞（SHY）学生破冰。[课程说明](BumiClassroomLessons/README.md)

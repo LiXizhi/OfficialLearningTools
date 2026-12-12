@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#faf6e9" />
+    <title>山城 AI 探险队 · 十站互动课</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="course.css" />
+    <script defer src="lessons.js"></script>
+    <script defer src="studio.js"></script>
+    <script defer src="draw.js"></script>
+    <script defer src="labs.js"></script>
+    <script defer src="course.js"></script>
+  </head>
+  <body>
+    <a
+      href="#main"
+      class="skip"
+      onclick="
+        document.getElementById('main').focus();
+        return false;
+      "
+      >跳到课程内容</a
+    >
+    <header>
+      <div class="shell top">
+        <a class="brand" href="#map" aria-label="山城 AI 探险队，回地图"
+          ><span class="brand-mark" aria-hidden="true"
+            ><svg viewBox="0 0 40 40">
+              <path d="M4 13 36 6M20 10v7" fill="none" stroke="currentColor" stroke-width="2.4" />
+              <rect x="8" y="16" width="25" height="17" rx="6" fill="currentColor" />
+              <path d="M13 20h6v6h-6zm10 0h6v6h-6z" fill="#216a5b" /></svg></span
+          >山城 AI 探险队</a
+        >
+        <nav aria-label="课程工具">
+          <a id="mapLink" href="#map">探险地图</a
+          ><button id="settingsBtn" aria-expanded="false" aria-controls="settings">
+            <span aria-hidden="true">☼</span> 播放设置
+          </button>
+        </nav>
+        <div id="settings" hidden><button id="soundToggle"></button><button id="motionToggle"></button></div>
+      </div>
+    </header>
+    <main id="main" tabindex="-1"></main>
+    <footer>
+      <div class="shell">山城 AI 探险队 <span>小学一、二年级人工智能互动课</span></div>
+    </footer>
+  </body>
+</html>
