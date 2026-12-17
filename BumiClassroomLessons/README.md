@@ -4,6 +4,7 @@
 
 ## 页面与素材（2026-12-17）
 
+- [WebParacraft 机器人课堂](index.html#world-5380789) 收录 [bumi-classroom · 5380789](https://webparacraft.keepwork.com/?pid=5380789) 的 4 段实操录屏。选择录屏可从头播放，进入世界后点「开始学习」，用左右键或拖动画面切换教室。下方课程包继续使用原配套世界 5316902。
 - [三科示范课](index.html#examples) 提供 3 段带字幕的静音课件录屏，分别进入《太阳》第 7 页、数学第 9 页、英语第 10 页。保留整课放映、教案和下载入口。
 - [主科活动](index.html#core-subjects) 用 6 幅教学示意图介绍准备、互动和追问，另有时间安排示例和 24 个活动构想。
 - [网页 3D 教室](index.html#sim-3d) 只控制网页中的虚拟角色。[沙盒短片](index.html#sandbox) 展示桌面版仿真组件，使用全景、跟拍和主视角观察小黄鸭的位置变化。
@@ -12,6 +13,7 @@
 
 ## 内容依据
 
+- 2026-12-17 录制 WebParacraft 世界 5380789 第 12 版（2026-12-13，世界提交 `ee6c16beb85a4f1e12a9f87175132e7e8b3a3424`）。`assets/classroom-5380789-{joystick,policy,npl,assembly}` 是从实际运行画布录下的静音画面，分别演示从讲堂进入实验室操纵摇杆、观察实时推理数据、运行虚拟 NPL 示例、在客厅改变配色并观察组装。每段都有 MP4、WebM 与 JPG，未调用真机。
 - AIChat 的备课、试讲、当前页互动及课后复盘依据 apps 仓库 `bec82d0651`、`72fcd293f9` 和 `skills/classroom-interaction-assistant/SKILL.md`。
 - 桌面端依据 keepworkExtension 仓库 `cab9a8a`、`3fd3514`，见 `docs/bumi-classroom-simulator.md` 和 `apps/aichat-rust/docs/remote-control-keys.md`。网页圆心挥手和实体 RC003 的 OK 键行为不同。
 - `assets/classroom-{chinese,math,english,sandbox}` 各含一组 MP4、WebM 与 JPG。录制来源为本目录下的 `examples/lesson-demos.js` 和桌面端 `public/bumi-classroom-scene.js`、`public/bumi-sandbox.js`，录制时聚焦互动区域并加提示字幕。四段均为软件演示，未连接真机。页面优先使用 MP4，缺少 H.264 解码时选用 WebM。更新页面时请保留同目录下的全部版本。

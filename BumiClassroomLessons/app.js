@@ -97,7 +97,8 @@
               <h1>小布米进课堂，<br>让学生<em>讲给机器人听</em></h1>
               <p class="hero-lead">“太阳和地球相差约 130 万倍，比的是直径还是体积？”在《太阳》这节课上，小布米请学生帮忙改展签。学生翻回课文找证据，再把修改理由讲给它听。</p>
               <div class="btn-row">
-                <a class="btn primary" href="#examples">看三科互动课</a>
+                <a class="btn primary" href="#world-5380789">看机器人课堂</a>
+                <a class="btn" href="#examples">看三科互动课</a>
                 <a class="btn" href="#videos">看课堂实拍</a>
                 <a class="btn" href="#sandbox">看沙盒演示</a>
               </div>
@@ -119,6 +120,40 @@
               </div>
             `).join('')}
           </div>
+        </div>
+      </section>
+
+      <section class="band world-band" id="world-5380789" aria-labelledby="world-heading">
+        <div class="wrap">
+          <div class="sec-head">
+            <div>
+              <span class="eyebrow">WebParacraft · 世界 5380789</span>
+              <h2 id="world-heading">跟小布米走进机器人课堂</h2>
+              <p>点「开始学习」，用左右方向键或拖动画面逛教室。中间是 AI 讲堂，左边是 AI 实验室，右边是家庭客厅。</p>
+            </div>
+            <a class="btn primary" href="${esc(data.classroomWorld.url)}" target="_blank" rel="noopener noreferrer">进入 3D 机器人课堂 ↗</a>
+          </div>
+          <div class="world-studio">
+            <div class="world-choices" role="group" aria-label="选择并播放课堂录屏">
+              ${data.classroomWorld.clips.map((clip, i) => `
+                <button type="button" data-world-clip="${i}" aria-pressed="${i === 0}" aria-controls="world-screen">
+                  <img src="assets/classroom-5380789-${esc(clip.id)}.jpg" width="128" height="72" loading="lazy" alt="">
+                  <span><b>${esc(clip.title)}</b><small>▶ ${clip.seconds} 秒</small></span>
+                </button>
+              `).join('')}
+            </div>
+            <div id="world-screen">
+              ${data.classroomWorld.clips.map((clip, i) => {
+                const base = 'assets/classroom-5380789-' + clip.id;
+                return `<article data-world-screen="${i}" ${i ? 'hidden' : ''}>
+                  ${player({ id: 'world-' + clip.id, title: '机器人课堂录屏 · ' + clip.title, poster: base + '.jpg', url: base + '.mp4' })}
+                  <h3>${esc(clip.question)}</h3>
+                  <p>${esc(clip.task)}</p>
+                </article>`;
+              }).join('')}
+            </div>
+          </div>
+          <p class="world-note">四段静音录屏均为虚拟演示，未连接真机。点击世界左上角的 AI 书本图标，还可以查看价值观、知识、技能和思维四个主题。</p>
         </div>
       </section>
 
@@ -285,7 +320,7 @@
               <h2 id="courses-heading">小布米具身智能通识课（16 节）＆ NPL 代码编程课（12 节）</h2>
               <p>通识课从观察身体结构开始，编程课从读懂第一条指令开始。两套课程均有教师材料和学生学习单。</p>
             </div>
-            <a class="btn" href="${esc(worldUrl)}" target="_blank" rel="noopener noreferrer">🌐 在线打开 3D 小布米仿真世界 ↗</a>
+            <a class="btn" href="${esc(worldUrl)}" target="_blank" rel="noopener noreferrer">打开配套仿真世界 5316902 ↗</a>
           </div>
 
           <div class="curricula-grid">
@@ -410,7 +445,7 @@
           postHost('tool:course-page', { page: id });
         }
       }, { rootMargin: '-30% 0px -55% 0px' });
-      ['hero', 'examples', 'core-subjects', 'sim-3d', 'videos', 'ai-courses', 'solution'].forEach(id => {
+      ['hero', 'world-5380789', 'examples', 'core-subjects', 'sim-3d', 'videos', 'ai-courses', 'solution'].forEach(id => {
         const el = document.getElementById(id);
         if (el) secObserver.observe(el);
       });
@@ -418,6 +453,24 @@
   }
 
   root.addEventListener('click', event => {
+    const choice = event.target.closest('[data-world-clip]');
+    if (choice) {
+      const selected = choice.dataset.worldClip;
+      root.querySelectorAll('[data-world-clip]').forEach(btn => {
+        btn.setAttribute('aria-pressed', String(btn === choice));
+      });
+      root.querySelectorAll('[data-world-screen]').forEach(panel => {
+        const clip = panel.querySelector('video');
+        panel.hidden = panel.dataset.worldScreen !== selected;
+        if (panel.hidden) clip.pause();
+        else {
+          if (clip.readyState) clip.currentTime = 0;
+          clip.play().catch(() => {});
+        }
+      });
+      return;
+    }
+
     const zoomBtn = event.target.closest('[data-zoom]');
     if (zoomBtn) {
       const img = zoomBtn.closest('figure')?.querySelector('img');
@@ -452,6 +505,8 @@
     const targetId = legacyMap[raw] || raw;
     const el = document.getElementById(targetId);
     if (el?.matches('video')) {
+      const panel = el.closest('[data-world-screen]');
+      if (panel) root.querySelector(`[data-world-clip="${panel.dataset.worldScreen}"]`).click();
       const section = el.closest('details');
       if (section) section.open = true;
       el.scrollIntoView({ behavior: 'instant', block: 'center' });
@@ -483,7 +538,7 @@
       if (msg.type === 'host:always-on-top-support' && msg.supported) {
         postHost('tool:always-on-top', { enabled: true });
       } else if (msg.type === 'host:get-tool-context') {
-        const ctx = `小布米进校园方案。三科示范课与课件录屏、6 个活动示意、网页 3D 教室、桌面沙盒、真机实拍和遥控说明、16 节通识与 12 节 NPL 编程。最近播放：${activeVideoTitle}。`;
+        const ctx = `小布米进校园方案。WebParacraft 机器人课堂 5380789（摇杆、实时推理、NPL 虚拟编程、配色与组装）、三科示范课与课件录屏、6 个活动示意、网页 3D 教室、桌面沙盒、真机实拍和遥控说明、16 节通识与 12 节 NPL 编程。最近播放：${activeVideoTitle}。`;
         postHost('tool:tool-context', { requestId: msg.requestId, context: ctx });
       }
     });

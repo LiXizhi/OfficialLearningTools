@@ -795,6 +795,52 @@ dialog.lightbox::backdrop {
 }
 .lightbox-inner p { font-size: 13.5px; color: #cbd5e1; }
 
+/* WebParacraft classroom recordings */
+.world-band { background: #e6efe9; border-top: 1px solid var(--line); }
+.world-studio {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(272px, 29%);
+  gap: clamp(16px, 2.5vw, 32px);
+  align-items: start;
+}
+.world-choices { display: grid; gap: 12px; grid-column: 2; grid-row: 1; }
+.world-choices button {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 9px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  color: var(--ink);
+  background: var(--card);
+  text-align: left;
+  line-height: 1.5;
+}
+.world-choices img { width: 40%; border-radius: 8px; aspect-ratio: 16 / 9; }
+.world-choices small { display: block; margin-top: 4px; color: var(--muted); }
+.world-choices button:hover { border-color: var(--brand); }
+.world-choices button[aria-pressed=true] { background: var(--brand-dark); color: white; }
+.world-choices button[aria-pressed=true] small { color: var(--lime); }
+#world-screen { grid-column: 1; grid-row: 1; }
+#world-screen h3 { font-size: clamp(19px, 2.2vw, 24px); margin: 18px 0 8px; }
+#world-screen p { font-size: 15px; }
+.world-note { margin-top: 18px; border-top: 1px solid #c6d6cd; padding-top: 14px; font-size: 14px; color: var(--muted); }
+@media (max-width: 900px) {
+  .world-studio { display: flex; flex-direction: column; align-items: stretch; }
+  .world-choices { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .world-choices button { font-size: 14px; gap: 8px; }
+  .world-choices img { width: min(34%, 100px); }
+  .world-choices small { font-size: 12px; margin: 0; }
+}
+@media (max-width: 520px) {
+  .world-choices img { display: none; }
+  .world-choices button { padding: 8px 12px; }
+}
+@media print {
+  .world-choices { display: none; }
+  .world-studio { display: block; }
+}
+
 /* Three-Subject Teacher Example Cards */
 .examples-grid {
   display: grid;

@@ -7,6 +7,24 @@ window.bumiShowcaseData = {
     { num: '28 节专课', label: '16 节通识 ＋ 12 节编程', desc: '从观察机器人关节到编写迎宾程序' }
   ],
 
+  classroomWorld: {
+    url: 'https://webparacraft.keepwork.com/?pid=5380789',
+    clips: [
+      { id: 'joystick', title: '摇杆走格子', seconds: 12,
+        question: '要在第几格转弯？',
+        task: '从 AI 讲堂进入左侧实验室，选「摇杆」。小布米从橙色格出发，先向右走，再转向。暂停画面，请同桌画出它走过的路线。' },
+      { id: 'policy', title: '实时推理', seconds: 11,
+        question: '转弯时，两个速度怎样变化？',
+        task: '在同一块方格地面上选「推理」。观察右上角的目标序号、行走速度和转向速度，对比直行与转弯时的读数。' },
+      { id: 'npl', title: 'NPL 虚拟编程', seconds: 9,
+        question: '删掉等待指令，哪一步会提前？',
+        task: '在「NPL 编程」中先选「虚拟仿真」。读一遍前进、等待、左转和站立的示例，再点「运行」。观察小布米的动作和右下角的输出。' },
+      { id: 'assembly', title: '配色与组装', seconds: 19,
+        question: '哪一条手臂是蓝色的？',
+        task: '到右侧家庭客厅，先为左右臂分别选色，再点「组装」。拖动进度条，看看七组部件怎样拼合。面对小布米时，试着用它自己的左右来回答。' }
+    ]
+  },
+
   examples: [
     { id: 'chinese', subject: '语文', title: '太阳', pages: 13, page: 7, seconds: 9,
       question: '“130 万倍”比的是什么？',
