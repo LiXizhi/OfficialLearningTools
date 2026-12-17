@@ -44,7 +44,32 @@
   }
 
   let simHandle = null;
-  let activeRealIdx = 0;
+  let activeVideoTitle = '尚未播放';
+
+  const probe = document.createElement('video');
+  const preferWebM = !probe.canPlayType('video/mp4; codecs="avc1.42E01E"') &&
+    probe.canPlayType('video/webm; codecs="vp9"');
+
+  function player(clip) {
+    const src = preferWebM && clip.url.startsWith('assets/classroom-')
+      ? clip.url.replace(/\.mp4$/, '.webm') : clip.url;
+    const id = clip.id === 'remote-walk' ? 'real-bumi-player' : 'video-' + clip.id;
+    return `<div class="video-frame">
+      <video id="${esc(id)}" controls playsinline preload="none" poster="${esc(clip.poster)}"
+             src="${esc(src)}" aria-label="${esc(clip.title)}"></video>
+      <p class="load-error" hidden>视频未能加载，<a href="${esc(clip.url)}" target="_blank" rel="noopener noreferrer">打开原片</a></p>
+    </div>`;
+  }
+
+  function videoCards(clips) {
+    return `<div class="video-gallery">${clips.map(clip => `
+      <article class="video-card">
+        ${player(clip)}
+        ${clip.label ? `<span class="clip-label">${esc(clip.label)}</span>` : ''}
+        <h3>${esc(clip.title)}</h3>
+        <p>${esc(clip.desc)}</p>
+      </article>`).join('')}</div>`;
+  }
 
   function renderFigure(src, title, caption, alt, opts = {}) {
     const cls = opts.contain ? ' class="contain-art"' : '';
@@ -59,8 +84,6 @@
   }
 
   function renderShowcase() {
-    const firstReal = data.realVideos[0];
-    const autoplayDemo = location.hash === '#real-bumi-player' && firstReal.id === 'remote-walk';
     const targetAttr = embedded ? ' target="_blank" rel="noopener noreferrer"' : '';
     const worldUrl = 'https://keepwork.com/api/raw/official/apps/tools/AIChat/tools/Paracraft/ParacraftTool.html?pid=5316902';
 
@@ -71,26 +94,19 @@
           <div class="hero-card">
             <div class="hero-copy">
               <span class="eyebrow">Bumi × KeepWork 校园整体方案</span>
-              <h1>不做锁在柜子里的“长腿音箱”，<br>做走进日常课的<em>同龄机器学伴</em>。</h1>
-              <p class="hero-lead">为什么很多学校买了机器人却只在开放日演一次？小布米方案用<strong>「老师手握小米遥控器 ↑↓←→ 隐式走位 ＋ 大屏 PPT 赋能 AI 课程互动助手 ＋ 角色面具做学生的学生」</strong>，让一台 94cm 双足人形机器人既能每天进<strong>语、数、外主科</strong>破冰互动，又能带动机房全班同步上<strong>具身智能通识课与代码编程课</strong>。</p>
-              <div class="hero-pills">
-                <span class="pill">📚 语数外主科高频使用</span>
-                <span class="pill shy">💜 治愈内向（SHY）学生开口</span>
-                <span class="pill warm">🤖 真机 ＋ 全班 3D 数字孪生</span>
-              </div>
+              <h1>小布米进课堂，<br>让学生<em>讲给机器人听</em></h1>
+              <p class="hero-lead">“太阳和地球相差约 130 万倍，比的是直径还是体积？”在《太阳》这节课上，小布米请学生帮忙改展签。学生翻回课文找证据，再把修改理由讲给它听。</p>
               <div class="btn-row">
-                <a class="btn primary" href="#examples">进入三科教师示范课</a>
-                <a class="btn" href="#core-subjects">先看语数外主科怎么用 ↓</a>
-                <a class="btn" href="#sim-3d">体验 3D 实景教室遥控</a>
-                <a class="btn" href="#videos">看真机与仿真视频</a>
+                <a class="btn primary" href="#examples">看三科互动课</a>
+                <a class="btn" href="#videos">看课堂实拍</a>
+                <a class="btn" href="#sandbox">看沙盒演示</a>
               </div>
             </div>
             ${renderFigure(
               'assets/hero-classroom-synergy.webp',
-              '全景课堂三端联动：大屏 AI 课程互动助手 ＋ 老师小米方向键遥控 ＋ 94cm 小布米过道平视互动',
-              '三端极简分工：大屏 PPT 定情境与 AI 规则 · 老师单手按方向键稳控走位 · 小布米走入课桌当迷糊小学弟',
-              '全景课堂插画：前方大屏运行 AI 课程互动助手情境地图，老师在侧边手持黑色小米蓝牙遥控器按方向键，94cm 白色双足机器人小布米走在课桌过道与小学生平视互动。',
-              { eager: true }
+              '课堂场景示意',
+              '课堂示意图 · 教师控制小布米走位，大屏展示问题，学生给出解释。',
+              '教师手握遥控器，小布米站在课桌之间，学生面向大屏。', { eager: true }
             )}
           </div>
 
@@ -110,57 +126,37 @@
         <div class="wrap">
           <div class="sec-head">
             <div>
-              <span class="eyebrow">00 · 五年级上册语数外 40 分钟教师示范课（开箱即用）</span>
-              <h2 id="examples-heading">三节完整进班示范课：配齐 H5 交互动画、走位排练沙盘与详案</h2>
-              <p>每节课不仅提供可下载的 Word 详案、PPTX 课件与 AIChat 标准教案，更内置大屏交互式科学/3D/语篇动画与小布米小米遥控器走位排练台。</p>
+              <span class="eyebrow">五年级教师示范课 · 每节 40 分钟</span>
+              <h2 id="examples-heading">看一段课件演示，试讲其中一页</h2>
+              <p>每段静音录屏都来自下方课件。可以直接跳到互动页，也可以从头放映，或下载 PPT 和 Word 教案。</p>
             </div>
           </div>
           <div class="examples-grid">
-            <article class="example-card">
-              <img src="assets/chinese-verb-debug.webp" width="1280" height="720" loading="lazy" alt="小学语文课堂小布米进班互动示意">
-              <div class="example-body">
-                <div class="btn-row">
-                  <span class="pill">统编语文 · 五上第15课</span>
-                  <span class="pill warm">🤖 编辑审稿 ＋ 94cm实测</span>
+            ${data.examples.map(item => {
+              const href = 'examples/' + item.id + '.html?v=20261204-v3';
+              const base = 'assets/classroom-' + item.id;
+              return `<article class="example-card">
+                ${player({ id: item.id, title: item.subject + '课件录屏 · ' + item.title, poster: base + '.jpg', url: base + '.mp4' })}
+                <div class="example-body">
+                  <div class="example-meta"><span>${esc(item.subject)} · ${esc(item.title)}</span><span>${item.seconds} 秒</span></div>
+                  <h3>${esc(item.question)}</h3>
+                  <p>${esc(item.task)}</p>
+                  <a class="btn primary sm" href="${href}#p${item.page}">试一试第 ${item.page} 页 →</a>
+                  <div class="example-links">
+                    <a href="${href}#p1">完整放映 · ${item.pages} 页</a>
+                    <a href="${href}">教案与下载</a>
+                  </div>
                 </div>
-                <h3>语文 · 《太阳》（13 页互动课件）</h3>
-                <p>内置 1.5 亿千米星际旅程竞速、130 万地球体积参照、5500℃ 钢铁汽化熔炉、水循环因果链动画；小布米扮“科学展小编辑”亮错稿请学生纠错，并站到标尺旁由学生实测 94cm 身高写第一人称展签当场读回。</p>
-                <div class="btn-row">
-                  <a class="btn primary sm" href="examples/chinese.html?v=20261204-v3#p1">▶ 课堂互动放映</a>
-                  <a class="btn sm" href="examples/chinese.html?v=20261204-v3">📋 备课详案与下载</a>
-                </div>
-              </div>
-            </article>
-            <article class="example-card">
-              <img src="assets/math-feynman-numberline.webp" width="1280" height="720" loading="lazy" alt="小学数学课堂小布米空间观察与讲题示意">
-              <div class="example-body">
-                <div class="btn-row">
-                  <span class="pill">人教数学 · 五上第一单元</span>
-                  <span class="pill warm">🤖 换位观察 ＋ 双胞胎破案</span>
-                </div>
-                <h3>数学 · 《观察简单组合体》（12 页互动课件）</h3>
-                <p>内置可拖拽 3D 正交平滑旋转积木台、遮挡半透明 X-Ray 透视、双色 2×2 左视图预测板与 A/B 双模型同步取证器；小布米先驻停正面待学生预测再绕至左脚印实证，根治左视图左右颠倒顽疾。</p>
-                <div class="btn-row">
-                  <a class="btn primary sm" href="examples/math.html?v=20261204-v3#p1">▶ 课堂互动放映</a>
-                  <a class="btn sm" href="examples/math.html?v=20261204-v3">📋 备课详案与下载</a>
-                </div>
-              </div>
-            </article>
-            <article class="example-card">
-              <img src="assets/english-shy-alien.webp" width="1280" height="720" loading="lazy" alt="小学英语课堂小布米平视治愈害羞学生开口">
-              <div class="example-body">
-                <div class="btn-row">
-                  <span class="pill">人教 PEP · 五上 Unit 2</span>
-                  <span class="pill shy">💜 SHY破冰 ＋ 双暗卡翻牌</span>
-                </div>
-                <h3>英语 · 《My feelings》（13 页互动课件）</h3>
-                <p>内置微表情雷达、Let’s talk 静音配音跟读剧场、抱书帮倒忙反例动画；94cm 小布米扮新交换生走到紫衣 SHY 学生桌旁启动“指卡→合问→单问”三级破冰，再用两张同开场白的海报暗卡练活真实交际。</p>
-                <div class="btn-row">
-                  <a class="btn primary sm" href="examples/english.html?v=20261204-v3#p1">▶ 课堂互动放映</a>
-                  <a class="btn sm" href="examples/english.html?v=20261204-v3">📋 备课详案与下载</a>
-                </div>
-              </div>
-            </article>
+              </article>`;
+            }).join('')}
+          </div>
+          <div class="teacher-guide">
+            <h3>用 AIChat 备课、试讲和复盘</h3>
+            <ol>
+              <li><b>课前试讲</b>打开《太阳》第 7 页，说“请扮演小布米读一遍错稿，等我找出问题”。试讲可以反复修改台词。</li>
+              <li><b>课堂提问</b>正式开课后，用「小布米互动」让它按当前页提一个问题。给学生留出翻书和回答的时间。</li>
+              <li><b>课后复盘</b>问“哪些回答说明学生分清了体积和直径？”对照本次课堂记录，把还需要追问的地方写进下一次教案。</li>
+            </ol>
           </div>
         </div>
       </section>
@@ -169,9 +165,9 @@
         <div class="wrap">
           <div class="sec-head">
             <div>
-              <span class="eyebrow">01 · 语数外主科常态化进班（核心差异化卖点）</span>
-              <h2 id="subjects-heading">主科老师每天都能用：6 大实景切入点，让课堂活起来</h2>
-              <p>借用费曼学习法（以教促学），给小布米戴上低成本卡纸角色面具扮演“有点迷糊的小学弟”，让学生抢着纠错、开口指路、给机器人讲题。</p>
+              <span class="eyebrow">01 · 语数外主科</span>
+              <h2 id="subjects-heading">六个可以带进教室的活动</h2>
+              <p>以下插画展示教学构想。教师可以用课桌、纸卡和屏幕演示，也可以在留出足够空间后安排真机走位。</p>
             </div>
           </div>
 
@@ -205,7 +201,7 @@
           </div>
 
           <div class="rhythm-bar" id="rhythm-details">
-            <strong>⏱️ 任课老师零负担：40 分钟主科“黄金三节点”出场法（全课仅动用 16 分钟，不抢教学进度）</strong>
+            <strong>40 分钟课堂的三次互动示例 · 可按教学进度调整</strong>
             <div class="rhythm-cols">
               ${data.rhythm.map(r => `
                 <div class="rhythm-item">
@@ -230,70 +226,53 @@
         <div class="wrap">
           <div class="sec-head">
             <div>
-              <span class="eyebrow">02 · 交互式 3D 实景教室仿真</span>
-              <h2 id="sim-heading">动手试一试：按右下角小米遥控器，把小布米开到学生课桌旁</h2>
-              <p>可切换「英语 / 语文 / 数学」三种课堂装扮与大屏画面；点击紫色地面光圈或按方向键走到紫衣害羞同学桌旁，观察她抬头举起黄色铅笔的变化。</p>
+              <span class="eyebrow">02 · 网页互动</span>
+              <h2 id="sim-heading">在 3D 教室里排练走位</h2>
+              <p>选一门课，点击地面或按屏幕方向键移动小布米。试试切到跟拍视角，再按圆心挥手。这里的遥控器只控制网页里的虚拟角色。</p>
             </div>
           </div>
           <div id="classroom-3d-mount"></div>
+          <article class="sandbox-demo" id="sandbox">
+            ${player(data.sandbox)}
+            <div>
+              <span class="eyebrow">桌面端沙盒 · 仿真录屏 · 11 秒</span>
+              <h3>${esc(data.sandbox.title)}</h3>
+              <p>${esc(data.sandbox.desc)}</p>
+              <p><b>在桌面端试一试</b>　用 Keepwork SVIP 账号打开「视图 → 虚拟教室」，将场景切到「沙盒」。还可以在图形化编程里选择「仅虚拟」，用前进、转向和等待积木排练路线。</p>
+            </div>
+          </article>
         </div>
       </section>
 
-      <!-- 03 物理真机实拍视频 & 3D 数字孪生视频 -->
       <section class="band cinema deferred-band" id="videos" aria-labelledby="videos-heading">
         <div class="wrap">
           <div class="sec-head">
             <div>
-              <span class="eyebrow">03 · 物理真机实拍 × 3D 数字孪生视频实证</span>
-              <h2 id="videos-heading">真机有排面、仿真能普及：软硬一体的真实画面</h2>
-              <p>左边看小布米双足真机实测动作，右边看 3D 引擎数字孪生课堂——真正打通“1 台真机进校展演巡班 ＋ 机房 50 台电脑同步实训”。</p>
+              <span class="eyebrow">03 · 课堂与真机实拍</span>
+              <h2 id="videos-heading">听一段课堂对话，看一次真机走位</h2>
+              <p>现场录像展示改稿、选课和走位。<a href="#examples">三科课件录屏</a>和<a href="#sandbox">沙盒仿真</a>可在上方单独观看。</p>
             </div>
           </div>
-
-          <div class="real-theater">
-            <div class="video-pills" role="group" aria-label="切换小布米物理真机实拍视频">
-              ${data.realVideos.map((v, i) => `
-                <button type="button" data-real-video="${i}" aria-pressed="${i === 0}">${esc(v.label)}</button>
-              `).join('')}
+          ${videoCards(data.classroomVideos)}
+          <div class="remote-guide">
+            <h3>小米 RC003 在桌面课堂里的用法</h3>
+            <p>配对电脑后，先确认桌宠、菜单和真机连接状态。Windows 用 TV 键返回，Mac 可用 TV 或返回键。</p>
+            <div class="spec-list">
+              <div class="spec-item"><b>课件翻页</b><span>退出菜单和输入框，隐藏桌宠，让前台 PPT 或 WPS 接收方向键。</span></div>
+              <div class="spec-item"><b>真机走位</b><span>连接真机、显示桌宠并确认行走步态。上下键前进后退，左右键单按转向、双击侧移。</span></div>
+              <div class="spec-item"><b>课堂菜单</b><span>短按菜单键，上下选择，按 OK 确认。可选「讲解这页内容」，连好机器人后还可选「挥手」。</span></div>
+              <div class="spec-item"><b>停步与朗读</b><span>真机已连接且桌宠可见时，菜单外按 OK 请求停步。朗读中按一次暂停，再按一次继续并再次请求停步。</span></div>
             </div>
-            <div class="real-stage">
-              <div class="video-frame">
-                <video id="real-bumi-player" controls playsinline ${autoplayDemo ? 'autoplay muted' : ''} preload="metadata"
-                       poster="${esc(firstReal.poster)}" src="${esc(firstReal.url)}"
-                       aria-label="${esc(firstReal.title)}"></video>
-              </div>
-              <div class="real-meta">
-                <span class="pill lime">小布米 Bumi · 物理真机实拍</span>
-                <h3 id="real-video-title">${esc(firstReal.title)}</h3>
-                <p id="real-video-desc">${esc(firstReal.desc)}</p>
-                <div class="spec-list">
-                  <div class="spec-item"><b>≈ 94 cm / 12 kg</b><span>同龄身高，单人轻松搬运进班</span></div>
-                  <div class="spec-item"><b>21+ 自由度双足</b><span>非轮式底盘，拟人步态与舞蹈</span></div>
-                  <div class="spec-item"><b>小米遥控器</b><span>按方向键控制小布米走位</span></div>
-                  <div class="spec-item"><b>高性价比普及定位</b><span>告别动辄数十万的锁柜展品</span></div>
-                </div>
-              </div>
-            </div>
+            <p>真机活动请由教师在旁看护，保持场地空旷，发出停步指令后现场确认。沙盒中的障碍物只影响虚拟角色。</p>
           </div>
-
-          <div class="hw-strip">
-            ${data.hardwareCards.map((hw, idx) => renderFigure(
-              hw.image, hw.title, hw.caption, hw.title, { contain: idx === 2 }
-            )).join('')}
-          </div>
-
-          <div class="sim-video-grid">
-            ${data.simVideos.map(sv => `
-              <article class="sim-video-card">
-                <div><span class="pill lime">${esc(sv.badge)}</span></div>
-                <div class="video-frame">
-                  <video controls playsinline preload="metadata" poster="${esc(sv.poster)}" src="${esc(sv.url)}" aria-label="${esc(sv.title)}"></video>
-                </div>
-                <h3>${esc(sv.title)}</h3>
-                <p>${esc(sv.desc)}</p>
-              </article>
-            `).join('')}
-          </div>
+          <details class="archive">
+            <summary>帕拉卡仿真录屏 · 行走与动作回放（2 段）</summary>
+            ${videoCards(data.simVideos)}
+          </details>
+          <details class="archive">
+            <summary>厂商真机参考视频 · 行走、挥手等动作（7 段）</summary>
+            ${videoCards(data.actionVideos)}
+          </details>
         </div>
       </section>
 
@@ -302,9 +281,9 @@
         <div class="wrap">
           <div class="sec-head">
             <div>
-              <span class="eyebrow">04 · 体系化标准课程底座（信息科技课 / AI 通识课 / 社团课）</span>
+              <span class="eyebrow">04 · 信息科技课、AI 通识课与社团课</span>
               <h2 id="courses-heading">小布米具身智能通识课（16 节）＆ NPL 代码编程课（12 节）</h2>
-              <p>除语数外日常互动外，随方案完整配套 28 节体系化课程——每节课均含教师大屏课件、浏览器 3D 虚拟小布米世界与学生探究学习单，老师拿来就能开课。</p>
+              <p>通识课从观察身体结构开始，编程课从读懂第一条指令开始。两套课程均有教师材料和学生学习单。</p>
             </div>
             <a class="btn" href="${esc(worldUrl)}" target="_blank" rel="noopener noreferrer">🌐 在线打开 3D 小布米仿真世界 ↗</a>
           </div>
@@ -345,12 +324,16 @@
         <div class="wrap">
           <div class="sec-head">
             <div>
-              <span class="eyebrow">05 · 轻量化快速进校方案</span>
-              <h2 id="solution-heading">无需机房改造、无需本地服务器：一校一案即插即用</h2>
-              <p>用最易立项的轻量化软硬一体组合，同时满足校长关心的“日常主科教研亮点、全校人工智能普及课、示范校公开课与赛事展演”三大刚需。</p>
+              <span class="eyebrow">05 · 进校配置</span>
+              <h2 id="solution-heading">从网页试课到真机进班</h2>
+              <p>按课堂目标选设备。先用浏览器演练提问，再决定是否需要桌面伴讲、遥控器和真机。</p>
             </div>
           </div>
 
+          <div class="hardware-pair">
+            ${renderFigure(data.actionVideos[0].poster, '小布米真机', '小布米双足机器人 · 身高约 94 厘米，课堂可用标尺实测。', '小布米双足人形机器人实物图')}
+            ${renderFigure('assets/bumi-stand.webp', '虚拟小布米', '3D 模型 · 机房里可以分组观察关节、尝试配色并记录实验。', '虚拟小布米站姿', { contain: true })}
+          </div>
           <div class="delivery-grid">
             ${data.deliveryPillars.map(p => `
               <article class="delivery-card">
@@ -374,7 +357,7 @@
 
           <footer class="site-foot">
             <span>小布米（Bumi）× KeepWork AI 课程互动助手 · 具身智能进校园整体介绍页</span>
-            <span>涵盖：语数外主科课堂 · 3D 实景教室仿真 · 真机与数字孪生视频 · 16 节通识课 ＋ 12 节编程课</span>
+            <span>2026-12-17 更新 · 桌面端功能以安装版本、账号权限及已连接设备为准</span>
           </footer>
         </div>
       </section>
@@ -405,13 +388,14 @@
       }
     }
 
-    // Mutual video pause so two videos never play audio simultaneously
-    const allVideos = [...root.querySelectorAll('video')];
-    allVideos.forEach(v => {
-      v.addEventListener('play', () => {
-        allVideos.forEach(other => {
-          if (other !== v && !other.paused) other.pause();
-        });
+    for (const video of root.querySelectorAll('video')) {
+      const warning = video.nextElementSibling;
+      video.addEventListener('error', () => { warning.hidden = false; });
+      video.addEventListener('loadeddata', () => { warning.hidden = true; });
+    }
+    root.querySelectorAll('.archive').forEach(section => {
+      section.addEventListener('toggle', () => {
+        if (!section.open) section.querySelectorAll('video').forEach(v => v.pause());
       });
     });
 
@@ -426,7 +410,7 @@
           postHost('tool:course-page', { page: id });
         }
       }, { rootMargin: '-30% 0px -55% 0px' });
-      ['core-subjects', 'sim-3d', 'videos', 'ai-courses', 'solution'].forEach(id => {
+      ['hero', 'examples', 'core-subjects', 'sim-3d', 'videos', 'ai-courses', 'solution'].forEach(id => {
         const el = document.getElementById(id);
         if (el) secObserver.observe(el);
       });
@@ -449,32 +433,6 @@
       return;
     }
 
-    const realBtn = event.target.closest('[data-real-video]');
-    if (realBtn) {
-      const idx = Number(realBtn.dataset.realVideo);
-      const item = data.realVideos[idx];
-      if (!item) return;
-      activeRealIdx = idx;
-      root.querySelectorAll('[data-real-video]').forEach((b, i) => b.setAttribute('aria-pressed', String(i === idx)));
-      const player = document.getElementById('real-bumi-player');
-      const titleEl = document.getElementById('real-video-title');
-      const descEl = document.getElementById('real-video-desc');
-      if (titleEl) titleEl.textContent = item.title;
-      if (descEl) descEl.textContent = item.desc;
-      if (player) {
-        if (player.autoplay && item.id !== 'remote-walk') {
-          player.autoplay = false;
-          player.defaultMuted = false;
-          player.muted = false;
-        }
-        player.poster = item.poster;
-        player.src = item.url;
-        player.setAttribute('aria-label', item.title);
-        player.play().catch(() => {});
-      }
-      return;
-    }
-
     if (event.target.closest('#print-showcase-btn')) {
       window.print();
     }
@@ -493,16 +451,27 @@
     };
     const targetId = legacyMap[raw] || raw;
     const el = document.getElementById(targetId);
-    if (el && targetId === 'real-bumi-player') {
+    if (el?.matches('video')) {
+      const section = el.closest('details');
+      if (section) section.open = true;
       el.scrollIntoView({ behavior: 'instant', block: 'center' });
-      if (data.realVideos[activeRealIdx]?.id === 'remote-walk') {
+      if (targetId === 'real-bumi-player') {
         el.muted = true;
-        el.play().catch(() => {}); // Native controls remain available if autoplay is restricted.
+        el.play().catch(() => {});
       }
     } else if (el) {
       el.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
   }
+
+  root.addEventListener('play', event => {
+    const player = event.target;
+    if (!player.matches('video')) return;
+    activeVideoTitle = player.getAttribute('aria-label');
+    root.querySelectorAll('video').forEach(other => {
+      if (other !== player && !other.paused) other.pause();
+    });
+  }, true);
 
   window.addEventListener('hashchange', scrollToHash);
 
@@ -514,8 +483,7 @@
       if (msg.type === 'host:always-on-top-support' && msg.supported) {
         postHost('tool:always-on-top', { enabled: true });
       } else if (msg.type === 'host:get-tool-context') {
-        const clip = data.realVideos[activeRealIdx];
-        const ctx = `当前查看：《小布米 Bumi 具身智能进校园整体方案 H5》（面向校长与渠道代理商）\n包含：01 语数外主科常态化互动（6幅实景拆解）· 02 Three.js 3D 实景教室仿真 · 03 物理真机视频（当前：${clip?.title}）与 3D 数字孪生视频 · 04 16节具身智能通识课 + 12节 NPL 代码编程课。`;
+        const ctx = `小布米进校园方案。三科示范课与课件录屏、6 个活动示意、网页 3D 教室、桌面沙盒、真机实拍和遥控说明、16 节通识与 12 节 NPL 编程。最近播放：${activeVideoTitle}。`;
         postHost('tool:tool-context', { requestId: msg.requestId, context: ctx });
       }
     });

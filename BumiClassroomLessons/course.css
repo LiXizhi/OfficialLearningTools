@@ -156,8 +156,8 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   content-visibility: auto;
   contain-intrinsic-size: auto none auto 740px;
 }
-/* Lay out the video controls before the browser follows a direct link to them. */
-#videos:has(#real-bumi-player:target) {
+/* Keep nested deep links in layout while offscreen. */
+.deferred-band:has(:target) {
   content-visibility: visible;
 }
 #real-bumi-player { scroll-margin-top: 110px; }
@@ -596,112 +596,60 @@ details.cases-drawer summary {
 }
 .mi-subbtns button:hover { background: #2d3642; border-color: #64748b; }
 
-/* 03 Physical & Virtual Video Cinema Section */
-.real-theater {
-  background: var(--dark-card);
-  border: 1px solid var(--dark-line);
-  border-radius: 22px;
-  padding: clamp(18px, 2.8vw, 28px);
-  margin-bottom: 24px;
-}
-.video-pills {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 16px;
-}
-.video-pills button {
-  padding: 7px 14px;
-  border-radius: 999px;
-  border: 1px solid #35544d;
-  background: #12211e;
-  color: #cfe0db;
-  font-size: 13.5px;
-  font-weight: 650;
-}
-.video-pills button:hover { border-color: var(--lime); color: #fff; }
-.video-pills button[aria-pressed="true"] {
-  background: var(--lime);
-  border-color: var(--lime);
-  color: #142212;
-}
-
-.real-stage {
+/* Lesson previews, desktop walkthrough and classroom recordings */
+.video-frame { background: #081411; overflow: hidden; border-radius: 14px; }
+.video-frame video { width: 100%; aspect-ratio: 16 / 9; object-fit: contain; }
+.video-frame .load-error { padding: 10px 14px; font-size: 14px; color: white; }
+.load-error a, .cinema a { color: var(--lime); }
+.sandbox-demo {
   display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
-  gap: 22px;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
   align-items: center;
+  gap: clamp(18px, 3vw, 36px);
+  padding: clamp(16px, 2.5vw, 28px);
+  margin-top: 28px;
+  background: var(--brand-soft);
+  border-radius: var(--radius);
 }
-.video-frame {
-  border-radius: 16px;
-  overflow: hidden;
-  background: #070e0c;
-  border: 1px solid var(--dark-line);
-}
-.video-frame video {
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
-  background: #070e0c;
-}
-.video-frame video[src$="/bumi-remote-walk.mp4"] {
-  display: block;
-  height: min(65vh, 32rem);
-  object-fit: contain;
-}
-.real-meta h3 {
-  font-family: var(--display);
-  font-size: clamp(20px, 2.5vw, 26px);
-  color: #fff;
-  margin: 10px 0 8px;
-}
-.real-meta p {
-  color: #b8cbc4;
-  font-size: 14.5px;
-  margin-bottom: 16px;
-}
-.spec-list {
+.sandbox-demo h3 { font-size: clamp(22px, 2vw, 28px); }
+.sandbox-demo p { color: var(--muted); margin-top: 10px; font-size: 15px; }
+.hardware-pair {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
+  gap: 18px;
+  margin-bottom: 22px;
 }
-.spec-item {
-  padding: 10px 12px;
-  border-radius: 12px;
-  background: #12211e;
-  border: 1px solid #29433d;
-}
-.spec-item b { display: block; font-size: 15px; color: var(--lime); }
-.spec-item span { font-size: 12.2px; color: #adc0b9; }
-
-.hw-strip {
+.hardware-pair img { object-fit: contain; padding: 14px; background: #f8fbfa; aspect-ratio: 2.4; }
+.video-gallery {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
-  margin-bottom: 32px;
-}
-.hw-strip .zoom-figure img.contain-art {
-  object-fit: contain;
-  background: radial-gradient(circle at 50% 60%, #243c36, #101e1b);
-  padding: 8px;
-}
-
-.sim-video-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 20px;
 }
-.sim-video-card {
+.video-card { min-width: 0; }
+.video-card h3 { font-size: 19px; margin: 8px 0; }
+.video-card p, .remote-guide p { color: #c0d2cc; font-size: 14px; }
+.clip-label { display: block; color: var(--lime); font-size: 13px; font-weight: 700; margin-top: 16px; }
+.remote-guide {
   background: var(--dark-card);
   border: 1px solid var(--dark-line);
-  border-radius: 20px;
-  padding: 18px;
-  display: flex;
-  flex-direction: column;
+  border-radius: var(--radius);
+  margin-block: 30px;
+  padding: clamp(18px, 3vw, 30px);
+}
+.remote-guide h3 { margin-bottom: 8px; font-size: 22px; }
+.spec-list {
+  margin-block: 18px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
 }
-.sim-video-card h3 { font-size: 18.5px; color: #fff; }
-.sim-video-card p { font-size: 13.8px; color: #b7cac3; line-height: 1.6; }
+.spec-item { padding: 14px 18px; border-radius: 12px; background: #10231f; }
+.spec-item b { display: block; color: var(--lime); }
+.spec-item span { font-size: 14px; color: #dbeae5; }
+.archive { border-top: 1px solid #36564d; }
+.archive summary { padding-block: 16px; cursor: pointer; font-weight: bold; }
+.archive .video-gallery { padding-block: 8px 24px; }
+.archive .video-gallery:has(:nth-child(2):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
 /* 04 Finale Curricula: General Embodied AI + NPL Coding */
 .curricula-grid {
@@ -862,12 +810,14 @@ dialog.lightbox::backdrop {
   display: flex;
   flex-direction: column;
 }
-.example-card img {
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
-  border-bottom: 1px solid var(--line);
-}
+.example-card .video-frame { border-radius: 0; border-bottom: 1px solid var(--line); }
+.example-meta, .example-links { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; }
+.example-meta { color: var(--brand); font-size: 14px; font-weight: bold; }
+.example-links { font-size: 14px; margin-top: 4px; }
+.teacher-guide { background: var(--brand-soft); padding: clamp(18px, 3vw, 28px); margin-top: 24px; border-radius: var(--radius); }
+.teacher-guide ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; padding: 0; margin: 16px 0 0; list-style: none; }
+.teacher-guide li { color: var(--muted); font-size: 15px; }
+.teacher-guide b { display: block; margin-bottom: 4px; color: var(--brand); font-size: 16px; }
 .example-body {
   padding: 18px 20px;
   display: flex;
@@ -878,31 +828,39 @@ dialog.lightbox::backdrop {
 .example-body h3 { font-size: 18.5px; }
 .example-body p { font-size: 14px; color: var(--muted); line-height: 1.58; flex: 1; }
 
+@media (min-width: 961px) and (max-width: 1140px) {
+  .hero-copy h1 { font-size: 34px; }
+  .example-body { padding: 16px; }
+}
+
 /* Keep the course title intact when the chapter links need their own row. */
-@media (max-width: 1220px) {
+@media (max-width: 1240px) {
   html { scroll-padding-top: 112px; }
   .mast-inner { flex-direction: column; align-items: flex-start; gap: 6px; }
   .sec-nav { width: 100%; justify-content: space-between; }
 }
 
 @media (max-width: 960px) {
-  .hero-card, .scene-pair, .real-stage, .sim-video-grid, .curricula-grid, .examples-grid {
+  .hero-card, .scene-pair, .video-gallery, .archive .video-gallery:has(:nth-child(2):last-child), .teacher-guide ol, .sandbox-demo, .curricula-grid, .examples-grid {
     grid-template-columns: minmax(0, 1fr);
   }
   .kpi-strip, .cases-tags {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .hw-strip, .lesson-art-row, .delivery-grid, .rhythm-cols {
+  .lesson-art-row, .delivery-grid, .rhythm-cols {
     grid-template-columns: minmax(0, 1fr);
   }
 }
 
 @media (max-width: 640px) {
   .brand { gap: 6px; }
+  .hero-copy .btn { font-size: 13px; padding: 8px 10px; }
+  .brand-text strong { font-size: 14px; }
+  .hero-copy h1 { font-size: clamp(23px, 6vw, 28px); }
   .brand-mark { padding-inline: 8px; }
   .brand-text small { display: none; }
   .sec-nav a { padding-inline: 12px; }
-  .kpi-strip, .unit-grid, .cases-tags, .spec-list {
+  .kpi-strip, .unit-grid, .cases-tags, .spec-list, .hardware-pair {
     grid-template-columns: minmax(0, 1fr);
   }
   .sim3d-stage { aspect-ratio: 4 / 3; min-height: 310px; }

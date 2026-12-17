@@ -1,43 +1,55 @@
 // 《小布米 Bumi · 具身智能进校园产品与全科课程方案》一镜到底 H5 数据（面向校长与渠道代理商）
 window.bumiShowcaseData = {
   kpis: [
-    { num: '94cm · ≈12kg', label: '小学生坐姿平视高度', desc: '消除成人讲台压迫感，单人可轻松抱进任何班级' },
-    { num: '↑↓←→ 极简控场', label: '小米蓝牙遥控器隐式操控', desc: '任课老师 10 分钟上手，不低头看屏幕也能稳控走位' },
-    { num: 'PPT + AI 助教', label: '赋能「AI 课程互动助手」', desc: '每页课件自带交互规则，普通教师零代码改造日常课' },
-    { num: '主科 + 28 节专课', label: '1 台真机 + 全班 3D 孪生', desc: '语数外主科高频互动，机房全班同步学通识与编程' }
+    { num: '3 节示范课', label: '每节 40 分钟', desc: '从一个问题切入，查看课件和教师详案' },
+    { num: '6 个场景', label: '语文、数学、英语', desc: '每科两种活动，说明教师和学生各做什么' },
+    { num: '3 种视角', label: '桌面端虚拟教室', desc: '切换全景、跟拍和主视角，比较观察结果' },
+    { num: '28 节专课', label: '16 节通识 ＋ 12 节编程', desc: '从观察机器人关节到编写迎宾程序' }
+  ],
+
+  examples: [
+    { id: 'chinese', subject: '语文', title: '太阳', pages: 13, page: 7, seconds: 9,
+      question: '“130 万倍”比的是什么？',
+      task: '小布米把展签写成了“直径”。请学生在原句中点出错词，改成“体积”，再解释为什么要保留“大约”。' },
+    { id: 'math', subject: '数学', title: '观察简单组合体', pages: 12, page: 9, seconds: 10,
+      question: '从哪一面能看出区别？',
+      task: '两组积木从正面看轮廓相同。让学生先选一个观察方向，再同时旋转两个模型，指出高的一列在哪边。' },
+    { id: 'english', subject: '英语', title: 'My feelings', pages: 13, page: 10, seconds: 14,
+      question: '两个人都在发愁，都要借笔吗？',
+      task: '先问 “What’s the matter?” 再翻卡。一位同学的绿笔干了，另一位和搭档意见不同。请学生分别给出建议。' }
   ],
 
   coreSubjects: [
     {
       id: 'english',
       badge: '主科场景 01 · 小学英语',
-      title: '把教室变实景英文小镇，让最害羞（SHY）的孩子也敢开口',
-      summary: '用全身反应法（TPR）和“外星交换生”角色面具，把高焦虑的“被老师点名抽查”变成零压力的“教外星小学弟认路认文具”。',
+      title: '英语 · 给新同学指路，教他认文具',
+      summary: '在课桌上摆好地标卡。学生发出英文指令，教师控制小布米走位，同伴判断路线是否正确。',
       simMode: 'english',
       simBtn: '在下方 3D 教室体验英语课装扮 ↓',
       cards: [
         {
-          tag: '全班 TPR 指路沙盘',
-          title: '四个小组变英文街区，开口说对才走对',
+          tag: '英语指路',
+          title: '从公园到图书馆，在哪儿转弯？',
           image: 'assets/english-town-navigation.webp',
-          alt: '小学英语实景互动：前方大屏展示英文小镇地图，四个大组课桌摆放 Library、Park、Hospital、Post Office 桌牌，学生开口用英语指路，老师在侧边按小米遥控器方向键操控小布米沿过道走向对应课桌。',
-          caption: '学生说对 “Go straight, turn right at the Park”，老师按遥控器方向键带小布米精准打卡',
+          alt: '课堂场景示意图 · 英语指路',
+          caption: '把图书馆、公园、医院和邮局四张桌牌摆在不同位置。',
           bullets: [
-            ['🖥️ 大屏联动', '投屏 3D 英文街区地图与句型支架，AI 课程互动助手听懂指令即点亮对应建筑'],
-            ['🎮 隐式遥控', '老师单手握小米遥控器按 ↑ →，让小布米沿课桌过道走到对应地标组'],
-            ['🧒 课堂效果', '全班紧盯机器人在自己课桌间转弯，方位介词与祈使句当堂内化']
+            ['教师准备', '在屏幕上标出起点和终点，暂时遮住路线。'],
+            ['课堂互动', '一名学生说 “Go straight. Turn right at the park.”，老师按指令走位。'],
+            ['课后追问', '请同桌指出转弯处，再试着说出返程路线。']
           ]
         },
         {
-          tag: 'SHY 内向学生破冰',
-          title: '戴上外星触角面具，专治后排不敢举手',
+          tag: '同伴对话',
+          title: '给“外星交换生”介绍一件文具',
           image: 'assets/english-shy-alien.webp',
-          alt: '小布米头戴绿色外星人触角发箍走到内向害羞的小女孩课桌旁，视线与坐着的女孩齐平并歪头请教，女孩微笑着举起文具盒用英语教小布米认识铅笔。',
-          caption: '94cm 平视高度 ＋“迫降地球不认识文具”人设，内向女孩主动举起铅笔当小老师',
+          alt: '课堂场景示意图 · 同伴对话',
+          caption: '学生先举起实物，再选择和同桌一起说或自己说。',
           bullets: [
-            ['🎭 角色面具', '低成本卡纸外星触角一戴，立刻切换“刚来地球、听不懂快语速”的呆萌学弟'],
-            ['🎮 精准巡班', '老师遥控小布米溜达到平时不敢开口的 SHY 学生桌旁停步歪头'],
-            ['🧒 费曼开口', '孩子不再怕答错被笑话，轻声说出 “This is my pencil” 收获全场掌声']
+            ['教师准备', '教师给小布米戴上纸质触角，扮演第一次见到文具的新同学。'],
+            ['课堂互动', '小布米问 “What’s this?”，学生可以先指卡，再说 “This is my pencil.”'],
+            ['课后追问', '把铅笔换成橡皮，请同伴接着问。']
           ]
         }
       ]
@@ -45,33 +57,33 @@ window.bumiShowcaseData = {
     {
       id: 'chinese',
       badge: '主科场景 02 · 小学语文',
-      title: '戴古人面具移步换景，用“故意走错步态”吃透字词微差',
-      summary: '把抽象的游记游踪、古诗意境与近义动词，变成教室过道里看得见、能找茬、能触发大屏造景的具身剧场。',
+      title: '语文 · 换一个观察点，换一个动词',
+      summary: '把几排课桌设为不同的观察点，请学生读出对应的句子，再用动作解释词义。',
       simMode: 'chinese',
       simBtn: '在下方 3D 教室切换李白面具 ↓',
       cards: [
         {
-          tag: '古诗游记 · 移步换景',
-          title: '小布米戴李白面具游庐山，走一步换一景',
+          tag: '古诗与游记',
+          title: '站在山脚和山顶，看到的有什么不同？',
           image: 'assets/chinese-libai-mask.webp',
-          alt: '小学语文古诗课堂：大屏展示庐山瀑布水墨画卷，小布米戴着纸质李白冠冕与胡须面具沿课桌过道拾级而上，讲台上摆放可随堂替换的外星人面具。',
-          caption: '过道第 1 排到第 6 排映射山脚至山巅，讲台备多套卡纸面具随堂秒换角色',
+          alt: '课堂场景示意图 · 古诗与游记',
+          caption: '分组选择观察点，给同一幅山水图配上两段解说。',
           bullets: [
-            ['🖥️ 大屏联动', '水墨山水长卷随小布米步数逐级展开，AI 课程互动助手以少年李白口吻邀诗'],
-            ['🎮 隐式遥控', '学生朗诵出下一句，老师按 ↑ 前进一格并在节点触发仰望手势'],
-            ['🧒 课堂效果', '直观理解《望庐山瀑布》《爬天都峰》“移步换景”与观察视角转换']
+            ['教师准备', '用纸质头饰扮演诗人，教师依次展示远景和近景。'],
+            ['课堂互动', '每换一个位置，请学生读一句诗或描写一处景物。'],
+            ['课后追问', '找出句中提示观察位置的词，解释为什么选它。']
           ]
         },
         {
-          tag: '字词辨析 · 找茬剧场',
-          title: '念“蹑手蹑脚”却大踏步？全班抢着纠错造景',
+          tag: '动词辨析',
+          title: '读到“蹑手蹑脚”，该怎么走？',
           image: 'assets/chinese-verb-debug.webp',
-          alt: '小学语文词语辨析与看图写话课堂：学生朗读蹑手蹑脚，小布米故意大踏步走过引发全班欢笑指正；大屏随学生说出的鹅毛大雪实时生成飘雪特效。',
-          caption: '故意反向走位激发纠错欲；AI 捕捉学生说出的比喻句实时在大屏生成漫天飞雪',
+          alt: '课堂场景示意图 · 动词辨析',
+          caption: '同一句话试演两次，比较动作和词义。',
           bullets: [
-            ['🖥️ 听词造景', '小组口头作文说出“鹅毛大雪、金黄麦浪”，大屏瞬间绽放对应动态景致'],
-            ['🎮 反差演示', '学生读“小心翼翼”，老师故意连按快走制造反差，邀请内向学生当小导演重走'],
-            ['🧒 课堂效果', '用身体动作锚定近义动词微差，让孩子亲眼看见“好词好句真能改变世界”']
+            ['教师准备', '大屏显示两个词组，先不解释差别。'],
+            ['课堂互动', '教师演示大步走，请学生判断与哪一个词组更相符。'],
+            ['课后追问', '请学生当导演，说明步子大小、速度和声音怎样变。']
           ]
         }
       ]
@@ -79,33 +91,33 @@ window.bumiShowcaseData = {
     {
       id: 'math',
       badge: '主科场景 03 · 小学数学',
-      title: '教室地砖变活体坐标系，用费曼讲题攻克应用题重灾区',
-      summary: '利用小布米恒定步幅与精准转向，把几何旋转、相向追及与植树问题变成全班现场测量、现场 Debug 的实景实验。',
+      title: '数学 · 在方格和数轴上验证猜想',
+      summary: '先用纸面方格确定路线，再在空地上标记起点和终点。实测每次移动的距离，比较预测和结果。',
       simMode: 'math',
       simBtn: '在下方 3D 教室体验数学迷宫 ↓',
       cards: [
         {
-          tag: '几何方向 · 现场 Debug',
-          title: '4×4 地砖编程迷宫，说反顺逆时针当场撞桌歪头',
+          tag: '方向与旋转',
+          title: '在 4 × 4 方格里，哪一步转错了？',
           image: 'assets/math-coding-maze.webp',
-          alt: '小学数学图形与运动课堂：教室地面贴有彩色 4x4 坐标方格与路障锥桶，学生口述平移与顺时针旋转 90 度指令，小布米转向错误对着课桌歪头困惑，全班笑着纠错。',
-          caption: '学生口头下达平移与旋转角度指令，走错即直观暴露方向误区，全班协作修正',
+          alt: '课堂场景示意图 · 方向与旋转',
+          caption: '在纸面或仿真中检查方向，先停在障碍标记前。',
           bullets: [
-            ['🖥️ 大屏同步', '投屏 4×4 方格地图与实时坐标点，AI 课程互动助手复述确认学生数学口令'],
-            ['🎮 忠实执行', '学生说反顺/逆时针时，老师按遥控器忠实转向路障旁触发“歪头困惑”'],
-            ['🧒 课堂效果', '一次欢笑纠错胜过十道枯燥填空，彻底分清平移格数与旋转方向']
+            ['教师准备', '用箭头标出小布米的朝向，让学生口述转向和格数。'],
+            ['课堂互动', '同伴按口令移动棋子。遇到分歧，回到上一个格子重新演示。'],
+            ['课后追问', '说出转弯前后的朝向，区分转向和向旁边移动。']
           ]
         },
         {
-          tag: '行程相遇 ＆ 费曼讲题',
-          title: '真人数轴相向而行 ＋ 桌边求教“5 段路种 6 棵树”',
+          tag: '间隔与端点',
+          title: '五段路，两端都种树，需要几棵？',
           image: 'assets/math-feynman-numberline.webp',
-          alt: '小学数学行程问题与植树问题课堂：过道贴有数轴刻度，一名学生与小布米分别从两端相向行走，大屏实时绘制路程时间折线交点；小布米在害羞男孩桌旁请教两端植树问题。',
-          caption: '把“速度和 × 时间”演出来；再让小布米当迷糊小学弟请内向学生讲明白“加 1”原理',
+          alt: '课堂场景示意图 · 间隔与端点',
+          caption: '在数轴上数间隔，再数端点。',
           bullets: [
-            ['🖥️ 动态折线', '大屏同步绘制学生与小布米运动轨迹交点，抽象数量关系一目了然'],
-            ['🎮 桌边求教', '遥控小布米停在内向学生桌边求助：“5 段路为什么不是 5 棵树呀？”'],
-            ['🧒 以教促学', '学生指着练习本给机器人讲懂间隔与端点，知识留存率成倍提升']
+            ['教师准备', '用胶带标出五段等长的路，先标好起点。'],
+            ['课堂互动', '小布米问“走了五段，为什么有六个点？”请学生逐段贴上树卡。'],
+            ['课后追问', '去掉起点的一棵树，解释间隔数和树的数量各有什么变化。']
           ]
         }
       ]
@@ -113,117 +125,105 @@ window.bumiShowcaseData = {
   ],
 
   rhythm: [
-    { time: '00–03 分钟 · 破冰登场', title: '戴面具抛悬念', desc: '小布米走入过道挥手求助，瞬间拉满全班专注度。' },
-    { time: '12–22 分钟 · 难点演练', title: '过道沙盘 ＋ SHY 破冰', desc: '集中解决本课最难的空间概念或请内向学生当小老师。' },
-    { time: '37–40 分钟 · 总结激励', title: '优胜组庆祝律动', desc: '其余 24 分钟安静驻停讲台侧方，绝不喧宾夺主抢教学进度。' }
+    { time: '00–03 分钟', title: '提出问题', desc: '小布米展示一张待修改的展签，学生先独立判断。' },
+    { time: '12–22 分钟', title: '查找证据', desc: '学生读课文、圈出比较对象，在屏幕上改稿并说明理由。' },
+    { time: '37–40 分钟', title: '换个例子', desc: '学生用一个数字和熟悉的参照物介绍小布米，互相检查表达是否准确。' }
   ],
 
   useCases24: [
     '01 迷糊学徒费曼讲题', '02 TPR 肢体动作锚定', '03 活体空间几何参照', '04 戴面具情境 NPC',
     '05 关节重心科学教具', '06 巡游悬念随机点名', '07 踱步视觉倒计时器', '08 课中 1 分钟唤醒操',
-    '09 小组夺冠胜利舞蹈', '10 幽默歪头安静提醒', '11 外星学伴零焦虑口语', '12 害羞儿童桌边破冰',
+    '09 小组夺冠胜利舞蹈', '10 幽默歪头安静提醒', '11 外星学伴口语练习', '12 同伴结对问答',
     '13 倾听朗读点头喝彩', '14 班级情绪树洞伙伴', '15 跨组传信任务信使', '16 步长非标单位测量',
     '17 真人数轴相向追及', '18 近义动词步态找茬', '19 好词造景巡堂采风', '20 口头算法指令验证',
     '21 小组高频错因播报', '22 课堂金句复盘颁奖', '23 校园开放日迎宾导览', '24 跨学科戏剧节谢幕'
   ],
 
-  realVideos: [
+  sandbox: {
+    id: 'sandbox', title: '换个视角看小黄鸭',
+    desc: '跟着小布米向前走，切到主视角看前方。再从全景把小黄鸭拖到右边，沿原方向走一次。',
+    poster: 'assets/classroom-sandbox.jpg', url: 'assets/classroom-sandbox.mp4'
+  },
+
+  classroomVideos: [
     {
-      id: 'remote-walk',
-      label: '小米遥控器走位',
-      title: '用小米遥控器让小布米转身、迈步',
-      desc: '14 秒实拍。先看电脑上的方向键控制界面，再看手按遥控器时小布米怎样转身、迈步。',
-      url: 'https://cdn.keepwork.com/keepwork/cdn/bumi-classroom-lessons/assets/4b2e6b5043/bumi-remote-walk.mp4',
-      poster: 'assets/bumi-remote-walk.jpg'
+      id: 'sun-lesson-highlight', label: '课堂实拍 · 20 秒',
+      title: '《太阳》里的错词',
+      desc: '老师指出“体积”和“直径”混淆了，听 AI 助教怎样接话改稿。',
+      url: 'https://cdn.keepwork.com/keepwork/cdn/bumi-classroom-lessons/assets/highlights-20261209/sun-lesson.mp4?v=short-highlights',
+      poster: 'https://cdn.keepwork.com/keepwork/cdn/bumi-classroom-lessons/assets/highlights-20261209/sun-lesson.jpg?v=short-highlights'
     },
     {
+      id: 'classroom-demo-highlight', label: '现场演示 · 12 秒',
+      title: '从虚拟教室进入课件',
+      desc: '看现场的真机和大屏上的课桌布局，再从示范课列表选中《太阳》。',
+      url: 'https://cdn.keepwork.com/keepwork/cdn/bumi-classroom-lessons/assets/highlights-20261209/classroom-demo.mp4?v=short-highlights',
+      poster: 'https://cdn.keepwork.com/keepwork/cdn/bumi-classroom-lessons/assets/highlights-20261209/classroom-demo.jpg?v=short-highlights'
+    },
+    {
+      id: 'remote-walk', label: '真机实拍 · 14 秒',
+      title: '按下方向键，小布米怎样走？',
+      desc: '观察遥控器按键与转身、迈步的对应关系。片中为早期界面，当前按键说明见下方。',
+      url: 'https://cdn.keepwork.com/keepwork/cdn/bumi-classroom-lessons/assets/4b2e6b5043/bumi-remote-walk.mp4',
+      poster: 'assets/bumi-remote-walk.jpg'
+    }
+  ],
+
+  actionVideos: [
+    {
       id: 'overview',
-      label: '🎬 实机综合演示',
-      title: '小布米（Bumi）双足真机全场景实拍',
-      desc: '身高约 94cm、21+ 自由度轻量化双足人形设计，步态轻巧稳健，单人即可携行进班开展常态教学与校园展演。',
+      title: '小布米真机动作集锦', desc: '先看整体外形，再观察行走和手臂动作。',
       url: 'https://image.noetixrobotics.com/pc/bumi_video_h5.mp4',
       poster: 'https://cdn.keepwork.com/official/docs/2026/xile-financing-bp-v2/xile-financing-bp-v2-assets/bumi-real.webp'
     },
     {
       id: 'walk',
-      label: '🚶 双足稳态行走',
-      title: '真机双足拟人步态行走实测',
-      desc: '内置强化学习预训练行走控制策略，平地前进、后退、转向响应干脆，适配普通教室木地板与走廊地面。',
+      title: '双足行走', desc: '观察左右脚交替落地时，身体重心怎样变化。',
       url: 'https://image.noetixrobotics.com/pc/bumi_xingzou.mp4',
       poster: 'https://cdn.keepwork.com/official/docs/2026/xile-financing-bp-v2/xile-financing-bp-v2-assets/bumi-real.webp'
     },
     {
       id: 'dance',
-      label: '🥁 英歌舞律动',
-      title: '真机非遗英歌舞与全身协调律动',
-      desc: '支持高表现力全身关节律动，可用于课堂优胜组庆祝激励、课间唤醒操及校园科技艺术节重磅开场。',
+      title: '英歌舞动作', desc: '留意手臂和步伐怎样配合。',
       url: 'https://image.noetixrobotics.com/pc/bumi_yinggewu.mp4',
       poster: 'https://cdn.keepwork.com/official/docs/2026/xile-financing-bp-v2/xile-financing-bp-v2-assets/bumi-real.webp'
     },
     {
       id: 'wave',
-      label: '👋 挥手问好',
-      title: '真机课堂破冰挥手打招呼',
-      desc: '课前 3 分钟走下讲台向同学们挥手致意，一秒拉近同龄学伴距离。',
+      title: '挥手', desc: '观察肩关节和肘关节分别怎样运动。',
       url: 'https://image.noetixrobotics.com/pc/bumi_huishou.mp4',
       poster: 'https://cdn.keepwork.com/official/docs/2026/xile-financing-bp-v2/xile-financing-bp-v2-assets/bumi-real.webp'
     },
     {
       id: 'shake',
-      label: '🤝 礼貌握手',
-      title: '真机走到课桌旁与“小老师”握手致谢',
-      desc: '当内向学生成功教会小布米一个单词或一道数学题后，伸手与学生礼貌握手，赋予满满仪式感。',
+      title: '握手', desc: '观察手臂从抬起到收回的动作顺序。',
       url: 'https://image.noetixrobotics.com/pc/bumi_woshou.mp4',
       poster: 'https://cdn.keepwork.com/official/docs/2026/xile-financing-bp-v2/xile-financing-bp-v2-assets/bumi-real.webp'
     },
     {
       id: 'highfive',
-      label: '🙌 击掌激励',
-      title: '真机与答题小组击掌庆祝',
-      desc: '用走下讲台的真实击掌代替传统口头表扬，让全班小组讨论热情高涨。',
+      title: '击掌', desc: '比较击掌和挥手的手臂轨迹。',
       url: 'https://image.noetixrobotics.com/pc/bumi_jizhang.mp4',
       poster: 'https://cdn.keepwork.com/official/docs/2026/xile-financing-bp-v2/xile-financing-bp-v2-assets/bumi-real.webp'
     },
     {
       id: 'standup',
-      label: '⚡ 平地自主起身',
-      title: '真机一键平地自主起身演示',
-      desc: '全身多关节协同发力平稳站起，亦可在科学/信息课中直观展示重心与力矩平衡原理。',
+      title: '从地面起身', desc: '观察起身时哪些部位先接触地面。',
       url: 'https://image.noetixrobotics.com/pc/bumi_zhanqilai.mp4',
       poster: 'https://cdn.keepwork.com/official/docs/2026/xile-financing-bp-v2/xile-financing-bp-v2-assets/bumi-real.webp'
     }
   ],
 
-  hardwareCards: [
-    {
-      image: 'https://cdn.keepwork.com/official/docs/2026/xile-financing-bp-v2/xile-financing-bp-v2-assets/bumi-real.webp',
-      title: '小布米 Bumi 双足人形真机',
-      caption: '高性价比双足人形具身机器人（非轮式玩具），兼顾日常进班教学、公开课示范与省市级科创赛事展演。'
-    },
-    {
-      image: 'https://cdn.keepwork.com/official/docs/2026/xile-financing-bp-v2/xile-financing-bp-v2-assets/teacher-voice-pen.webp',
-      title: '教室 AI 语音遥控器 ＋ 大屏 AI 课程互动助手',
-      caption: '方向键点动控制走位、按住语音键直接对话发指令，无缝联动教室智慧大屏与固定视觉定位。'
-    },
-    {
-      image: 'assets/bumi-stand.webp',
-      title: '22 骨骼同构数字孪生机身',
-      caption: '物理真机与浏览器 3D 虚拟世界采用 1:1 同名关节与运动模型，实现“机房人人仿真、课堂真机验证”。'
-    }
-  ],
-
   simVideos: [
     {
-      badge: '3D 数字孪生视频 01',
-      title: '小布米虚拟仿真：双足行走控制与 7 槽自由配色',
-      desc: '无需昂贵显卡工作站，学校普通电脑机房浏览器直开：全班 50 名学生每人操控一台虚拟小布米实验步速、转向与部位涂装，彻底解决“1 台真机全班排长队”痛点。',
+      id: 'walk-sim', title: '行走控制与机身配色',
+      desc: '在帕拉卡世界里改变行走速度和方向，再给小布米的不同部件配色。',
       url: 'https://cdn.keepwork.com/official/docs/2026/paracraft-microduck/paracraft-microduck-assets/bumi-walk.mp4',
       poster: 'https://cdn.keepwork.com/official/docs/2026/xile-financing-bp-v2/xile-financing-bp-v2-assets/bumi-sim.webp'
     },
     {
-      badge: '3D 数字孪生视频 02',
-      title: '小布米虚拟仿真：30Hz 真人动捕动作回放与状态切换',
-      desc: '内置舞蹈、跳跃、倒地起身等真人重定向运动学轨迹，支持 0.5×–2× 快慢放对照观察，带学生像真正的研究者一样分辨“AI 平衡模型行走”与“动作数据回放”。',
+      id: 'motion-sim', title: '动作回放与慢放观察',
+      desc: '放慢已有的动作数据，观察抬脚、落地和重心变化。回放画面不能用来判断实时平衡能力。',
       url: 'https://cdn.keepwork.com/official/docs/2026/paracraft-microduck/paracraft-microduck-assets/bumi-motion-replay.mp4',
       poster: 'https://cdn.keepwork.com/keepwork/cdn/bumi-lessons/e5770abee64a32/assets/bumi-course/lesson-14/human-bumi-retarget.webp'
     }
@@ -232,20 +232,20 @@ window.bumiShowcaseData = {
   aiCurricula: [
     {
       id: 'bumi-lessons',
-      kicker: '体系化标准课包 A · 8 单元 / 16 课时',
-      title: '《小布米 Bumi 具身智能通识课》',
+      kicker: '课程 A · 8 单元 / 16 课时',
+      title: '《和小布米一起理解具身智能》',
       grade: '适用学段：小学五至六年级为基线，分层覆盖 K12 人工智能通识课',
       cover: 'https://cdn.keepwork.com/keepwork/cdn/official-courses/bumi-lessons-cover.webp',
-      desc: '紧扣教育部中小学人工智能通识教育指南，不讲空洞概念：带学生在 3D 仿真世界里亲手观察关节结构、对比人为判断与强化学习行走模型、做控制变量公平实验，最后举办班级具身智能体验展。',
+      desc: '学生在 3D 仿真世界里亲手观察关节结构、对比人为判断与强化学习行走模型、做控制变量公平实验，最后举办班级具身智能体验展。',
       units: [
         'U1 身体与虚拟世界（01–02课）',
         'U2 指令与人的判断（03–04课）',
         'U3 已有模型与行走（05–06课）',
-        'U4 姿态与快慢放数据（07–08课）',
-        'U5 行走仿真 vs 动作回放（09–10课）',
+        'U4 动作数据（07–08课）',
+        'U5 执行方式与状态（09–10课）',
         'U6 像研究者一样验证（11–12课）',
-        'U7 从人的真实需要出发（13–14课）',
-        'U8 可信演示与体验展（15–16课）'
+        'U7 从人的需要出发（13–14课）',
+        'U8 作品与分享（15–16课）'
       ],
       localUrl: '../BumiLessons/index.html',
       cdnUrl: 'https://cdn.keepwork.com/keepwork/cdn/bumi-lessons/index.html',
@@ -256,22 +256,22 @@ window.bumiShowcaseData = {
     },
     {
       id: 'bumi-code-lessons',
-      kicker: '体系化标准课包 B · 12 节实操编程课（每课 40 分钟）',
+      kicker: '课程 B · 12 节实操编程课（每课 40 分钟）',
       title: '《和小布米一起学 NPL 代码编程》',
       grade: '适用学段：小学高段至初中信息科技课 / 机器人编程社团课',
       cover: 'https://cdn.keepwork.com/keepwork/cdn/bumi-lessons/preview.webp',
-      desc: '采用国际主流 PRIMM（预测—运行—探究—修改—创作）教学法，在浏览器内边读代码边驱动 3D 小布米完成定步巡航、转向走方阵、条件判断、个性化换装与结课舞蹈编排。',
+      desc: '读一段示例代码，预测小布米的动作，运行后只改一个条件，再记录结果。教师卡和学生卡可按课打印。',
       units: [
-        '01–03课 顺序执行、步长测量与精准停靠',
-        '04–06课 左右转向角度与循环走出正多边形',
-        '07–09课 变量计数、距离条件判断与安全边界',
-        '10–12课 7 槽部位配色编程、动作回放编排与路演'
+        '01–03 课 顺序、转向与循环',
+        '04–06 课 速度变量、状态判断与路线设计',
+        '07–09 课 部件配色、回放控制与迎宾脚本',
+        '10–12 课 列表巡逻、舞台编排与速度比较'
       ],
       localUrl: '../BumiLessons-H5-Codes/classroom.html',
       cdnUrl: 'https://cdn.keepwork.com/keepwork/cdn/bumi-lessons-h5-codes/classroom.html',
       primaryLabel: '打开 12 课互动编程课堂 →',
-      subLocalUrl: '../BumiLessons-H5-Codes/index.html?v=f558898c19b6',
-      subCdnUrl: 'https://cdn.keepwork.com/keepwork/cdn/bumi-lessons-h5-codes/index.html?v=f558898c19b6',
+      subLocalUrl: '../BumiLessons-H5-Codes/index.html',
+      subCdnUrl: 'https://cdn.keepwork.com/keepwork/cdn/bumi-lessons-h5-codes/index.html',
       subLabel: '查看 12 课教案与可打印学生卡'
     }
   ],
@@ -295,20 +295,11 @@ window.bumiShowcaseData = {
   ],
 
   deliveryPillars: [
-    {
-      step: '硬件标配 · 有排面更实用',
-      title: '小布米双足人形真机 ＋ 教室语音遥控套件',
-      desc: '一校配置 1–2 台小布米即可支撑全校公开课巡班、日常主科轮流借用与校园开放日展演；每间常态教室仅需一只小米蓝牙语音遥控器即可联动。'
-    },
-    {
-      step: '软件云台 · 免机房重改造',
-      title: 'KeepWork「AI 课程互动助手」＋ 3D 孪生世界',
-      desc: '云端即开即用，无需采购昂贵本地服务器机柜；主科老师用现有 PPT 即可指挥 AI 助教，信息课机房普通浏览器直接运行 3D 虚拟小布米。'
-    },
-    {
-      step: '课程全包 · 开箱即排课',
-      title: '语数外主科互动模板 ＋ 16 节通识 ＋ 12 节编程',
-      desc: '从主科“费曼学伴 + SHY 害羞学生破冰”示范课件，到 28 节配齐教师大屏与学生学习单的具身智能/NPL 编程课，一次性解决“买回机器人不会开课”难题。'
-    }
+    { step: '01 · 浏览器试课', title: '先选一节课',
+      desc: '用电脑和大屏打开示范课。教师可以代读小布米的台词，让学生先作答。网页排练无需连接机器人。' },
+    { step: '02 · 桌面端备课', title: '用自己的 PPT 或 WPS',
+      desc: '在 AIChat 教师工作台选择「用 PPT / WPS 上课」，按提示授权查看当前页。只展示课堂需要的窗口。' },
+    { step: '03 · 真机进班', title: '先在空地排练',
+      desc: '使用有效的 Keepwork SVIP 账号，在桌面端通过蓝牙或 Wi-Fi 连接小布米。小米 RC003 单独与电脑配对，也可用控制面板操作。' }
   ]
 };
