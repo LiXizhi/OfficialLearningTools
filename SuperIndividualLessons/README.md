@@ -32,7 +32,9 @@ An editorial illustration-story triptych for a Chinese lesson about future AI co
 - 独立页按身份保存浏览位置、看过示范、实操自评和企业交付物选择。课堂库里的沙箱通过课程专属缓存保存相同字段；缺少缓存支持时使用页面内进度。旧版 v3 记录保留。
 - 课程悬浮时，当前身份、任务和验收标准可供主聊天助教使用。学员自己复制、粘贴并发送话术。
 
-2026-11-20 起，通识不再播放科学展短片；`foundation_player.js`、`film/` 与 `assets/films/` 作为源文件保留，页面不再加载。
+2026-11-20 起，通识不再播放科学展短片；`foundation_player.js`、`film/` 与 `assets/films/` 作为源文件保留，页面不再加载。仓库保留剧照，MP4 归档在 CDN。
+
+[科学展短片 1](https://cdn.keepwork.com/keepwork/cdn/super-individual-lessons/assets/films/346c67d/exhibit-1.mp4) · [科学展短片 2](https://cdn.keepwork.com/keepwork/cdn/super-individual-lessons/assets/films/346c67d/exhibit-2.mp4) · [科学展短片 3](https://cdn.keepwork.com/keepwork/cdn/super-individual-lessons/assets/films/346c67d/exhibit-3.mp4) · [科学展短片 4](https://cdn.keepwork.com/keepwork/cdn/super-individual-lessons/assets/films/346c67d/exhibit-4.mp4)
 
 `data.js` 维护身份路线的材料和作品标准。`app.js` 管理课程导航、进度及课堂桥接。`scene.js` 提供身份实操课的模拟界面。
 

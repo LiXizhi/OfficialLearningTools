@@ -160,23 +160,23 @@ window.bumiShowcaseData = {
   sandbox: {
     id: 'sandbox', title: '换个视角看小黄鸭',
     desc: '跟着小布米向前走，切到主视角看前方。再从全景把小黄鸭拖到右边，沿原方向走一次。',
-    poster: 'assets/classroom-sandbox.jpg', url: 'assets/classroom-sandbox.mp4'
+    poster: 'assets/classroom-sandbox.jpg', recording: 'classroom-sandbox'
   },
 
   classroomVideos: [
     {
       id: 'sun-lesson-highlight', label: '课堂实拍 · 20 秒',
-      title: '《太阳》里的错词',
-      desc: '老师指出“体积”和“直径”混淆了，听 AI 助教怎样接话改稿。',
+      title: '小布米当“小编辑”：语文《太阳》课例实拍',
+      desc: '20 秒现场原声。老师指出稿件混淆了体积和直径，AI 助教接话改稿。',
       url: 'https://cdn.keepwork.com/keepwork/cdn/bumi-classroom-lessons/assets/highlights-20261209/sun-lesson.mp4?v=short-highlights',
-      poster: 'https://cdn.keepwork.com/keepwork/cdn/bumi-classroom-lessons/assets/highlights-20261209/sun-lesson.jpg?v=short-highlights'
+      poster: 'assets/highlights-20261209/sun-lesson.jpg?v=short-highlights'
     },
     {
       id: 'classroom-demo-highlight', label: '现场演示 · 12 秒',
-      title: '从虚拟教室进入课件',
-      desc: '看现场的真机和大屏上的课桌布局，再从示范课列表选中《太阳》。',
+      title: '从现场真机到大屏上的 3D 教室',
+      desc: '12 秒现场原声。看 3D 教室的课桌布局，再从示范课列表选中《太阳》。',
       url: 'https://cdn.keepwork.com/keepwork/cdn/bumi-classroom-lessons/assets/highlights-20261209/classroom-demo.mp4?v=short-highlights',
-      poster: 'https://cdn.keepwork.com/keepwork/cdn/bumi-classroom-lessons/assets/highlights-20261209/classroom-demo.jpg?v=short-highlights'
+      poster: 'assets/highlights-20261209/classroom-demo.jpg?v=short-highlights'
     },
     {
       id: 'remote-walk', label: '真机实拍 · 14 秒',

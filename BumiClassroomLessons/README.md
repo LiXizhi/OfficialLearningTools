@@ -16,7 +16,7 @@
 - 2026-12-17 录制 WebParacraft 世界 5380789 第 12 版（2026-12-13，世界提交 `ee6c16beb85a4f1e12a9f87175132e7e8b3a3424`）。`assets/classroom-5380789-{joystick,policy,npl,assembly}` 是从实际运行画布录下的静音画面，分别演示从讲堂进入实验室操纵摇杆、观察实时推理数据、运行虚拟 NPL 示例、在客厅改变配色并观察组装。每段都有 MP4、WebM 与 JPG，未调用真机。
 - AIChat 的备课、试讲、当前页互动及课后复盘依据 apps 仓库 `bec82d0651`、`72fcd293f9` 和 `skills/classroom-interaction-assistant/SKILL.md`。
 - 桌面端依据 keepworkExtension 仓库 `cab9a8a`、`3fd3514`，见 `docs/bumi-classroom-simulator.md` 和 `apps/aichat-rust/docs/remote-control-keys.md`。网页圆心挥手和实体 RC003 的 OK 键行为不同。
-- `assets/classroom-{chinese,math,english,sandbox}` 各含一组 MP4、WebM 与 JPG。录制来源为本目录下的 `examples/lesson-demos.js` 和桌面端 `public/bumi-classroom-scene.js`、`public/bumi-sandbox.js`，录制时聚焦互动区域并加提示字幕。四段均为软件演示，未连接真机。页面优先使用 MP4，缺少 H.264 解码时选用 WebM。更新页面时请保留同目录下的全部版本。
+- `assets/classroom-{chinese,math,english,sandbox}` 各含一组 MP4、WebM 与 JPG。录制来源为本目录下的 `examples/lesson-demos.js` 和桌面端 `public/bumi-classroom-scene.js`、`public/bumi-sandbox.js`，录制时聚焦互动区域并加提示字幕。四段均为软件演示，未连接真机。页面优先使用 MP4，缺少 H.264 解码时选用 WebM。8 段录屏的 MP4 存放在 `https://cdn.keepwork.com/keepwork/cdn/bumi-classroom-lessons/assets/346c67d/`，文件名与本地 WebM 仅扩展名不同。仓库保留 WebM 与 JPG，两段课堂实拍和走位视频的 CDN 地址见 `data.js`。
 
 ## 五年级语数外教师示范课（H5 交互动画 ＋ 走位排练沙盘 ＋ 全套详案）
 

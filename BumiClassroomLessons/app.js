@@ -51,13 +51,15 @@
     probe.canPlayType('video/webm; codecs="vp9"');
 
   function player(clip) {
-    const src = preferWebM && clip.url.startsWith('assets/classroom-')
-      ? clip.url.replace(/\.mp4$/, '.webm') : clip.url;
+    const mp4 = clip.recording
+      ? 'https://cdn.keepwork.com/keepwork/cdn/bumi-classroom-lessons/assets/346c67d/' + clip.recording + '.mp4'
+      : clip.url;
+    const src = preferWebM && clip.recording ? 'assets/' + clip.recording + '.webm' : mp4;
     const id = clip.id === 'remote-walk' ? 'real-bumi-player' : 'video-' + clip.id;
     return `<div class="video-frame">
       <video id="${esc(id)}" controls playsinline preload="none" poster="${esc(clip.poster)}"
              src="${esc(src)}" aria-label="${esc(clip.title)}"></video>
-      <p class="load-error" hidden>视频未能加载，<a href="${esc(clip.url)}" target="_blank" rel="noopener noreferrer">打开原片</a></p>
+      <p class="load-error" hidden>视频未能加载，<a href="${esc(mp4)}" target="_blank" rel="noopener noreferrer">打开原片</a></p>
     </div>`;
   }
 
@@ -144,9 +146,9 @@
             </div>
             <div id="world-screen">
               ${data.classroomWorld.clips.map((clip, i) => {
-                const base = 'assets/classroom-5380789-' + clip.id;
+                const recording = 'classroom-5380789-' + clip.id;
                 return `<article data-world-screen="${i}" ${i ? 'hidden' : ''}>
-                  ${player({ id: 'world-' + clip.id, title: '机器人课堂录屏 · ' + clip.title, poster: base + '.jpg', url: base + '.mp4' })}
+                  ${player({ id: 'world-' + clip.id, title: '机器人课堂录屏 · ' + clip.title, poster: 'assets/' + recording + '.jpg', recording })}
                   <h3>${esc(clip.question)}</h3>
                   <p>${esc(clip.task)}</p>
                 </article>`;
@@ -169,9 +171,9 @@
           <div class="examples-grid">
             ${data.examples.map(item => {
               const href = 'examples/' + item.id + '.html?v=20261204-v3';
-              const base = 'assets/classroom-' + item.id;
+              const recording = 'classroom-' + item.id;
               return `<article class="example-card">
-                ${player({ id: item.id, title: item.subject + '课件录屏 · ' + item.title, poster: base + '.jpg', url: base + '.mp4' })}
+                ${player({ id: item.id, title: item.subject + '课件录屏 · ' + item.title, poster: 'assets/' + recording + '.jpg', recording })}
                 <div class="example-body">
                   <div class="example-meta"><span>${esc(item.subject)} · ${esc(item.title)}</span><span>${item.seconds} 秒</span></div>
                   <h3>${esc(item.question)}</h3>
