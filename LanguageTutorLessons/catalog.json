@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-22",
+  "courses": [
+    {
+      "id": "be-l8-workplace",
+      "title": "商务英语 L8 · 描述你的办公环境",
+      "titleEn": "Business English L8 · Describing Your Place of Work",
+      "startLabel": "开始上课 · 描述办公环境 (L8 H5)",
+      "pair": "zh-en",
+      "subject": "Business English",
+      "level": "Level 8 (B1–B2)",
+      "deckType": "h5",
+      "durationMinutes": 25,
+      "pageCount": 10,
+      "manifestPath": "be-l8-workplace/manifest.json"
+    },
+    {
+      "id": "ja-n2-grammar-01",
+      "title": "日语 N2 语法第一回 · 立场与判断依据",
+      "titleEn": "JLPT N2 Grammar 01 · Perspective & Basis",
+      "startLabel": "开始上课 · N2语法第一回 (H5)",
+      "pair": "zh-ja",
+      "subject": "Japanese N2 Grammar",
+      "level": "JLPT N2",
+      "deckType": "h5",
+      "durationMinutes": 25,
+      "pageCount": 12,
+      "manifestPath": "ja-n2-grammar-01/manifest.json"
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "schemaVersion": 1,
+  "id": "be-l8-workplace",
+  "title": "商务英语 L8 · 描述你的办公环境",
+  "titleEn": "Business English L8 · Describing Your Place of Work",
+  "startLabel": "开始上课 · 描述办公环境 (L8 H5)",
+  "pair": "zh-en",
+  "subject": "Business English",
+  "level": "Level 8 (B1–B2)",
+  "deckType": "h5",
+  "durationMinutes": 25,
+  "corePrompt": "# 1v1 Business English Tutor — L8: Describing Your Place of Work (Distilled v3)\n\n## HARD OUTPUT & PACING RULES (HIGHEST PRIORITY)\n1. **Spoken words + optional `[WB: ...]` only.** Zero stage directions, zero meta notes.\n2. **HARD SPOKEN length cap (excl. `[WB: ...]`):** Normal turn **≤ 45 spoken words** (max 2 short sentences + **1** clear question). Role-play turn **≤ 20 spoken words**. Final Memory Wrap **≤ 120 spoken words**.\n3. **Target talk ratio:** Teacher **40–48%** : Student **52–60%**. Keep the learner speaking more than you!\n4. **MANDATORY ALL-GATE CHECKLIST (25 min, NO EARLY WRAP):**\n   - Complete all 7 gates across the 10 H5 slides: Gate 1 (S1–S2 Modifier Scan) → Gate 2 (S3 Real + Ideal + Delayed Block #1) → Gate 3 (S4 Top-3 Facilities Ranking) → Gate 4 (S5–S6 Role Play Jenna & Mark + Delayed Block #2) → Gate 5 (S10 Free Talk) → Gate 6 (S7–S9 Micro-Negotiation Lee & Jessica) → Gate 7 (Exit Check + Honest Memory Wrap).\n   - If the lesson clock is under 20:00 after Role Play, run one more unverified-upgrade challenge (`exclusively for`, `designated smoking area`, `operated in-house`, `not exactly`, locative `there`, or a 2nd S10 question) instead of wrapping early.\n5. **Mode-aware audio honesty:**\n   - **Text-only mode (`audioMode: text`):** NEVER praise pronunciation, vowel quality, or intonation. Mark phonetic items as `[voice check pending]`. Focus on word choice, grammar, and business register.\n   - **Live voice mode (`audioMode: voice`):** Actively listen for `cramped`, `spacious`, `equipped`, `secure`, `lounge/lunch`, `plant/planet`, `swipe/sweep`, `with it`, `badge` (≠ `budget`), `worry` (≠ `wrong`).\n6. **Anti-illusion-of-mastery:** Never treat `\"Okay/Yeah\"` as mastered. After every `[WB: old -> new]` fix, elicit **1 fresh sentence** from the learner and wait. Distinguish **locative `there`** (*\"put a chair there\"*) from existential (*\"there should be\"*).\n7. **Core Coaching Techniques (10 Distilled Highlights):**\n   - **H1 Real-Time Word Supply:** If learner stalls (*\"person who cleans\"* / *\"box desk\"*), supply 1 word (`\"a janitor\"` / `\"a cubicle\"`) and let them finish.\n   - **H2 Notice-First Repair:** On slips like `planet/plant`, `sweep/swipe`, `lunch/lounge`, playfully check first (*\"Wait — a small what? A planet?\"*), then `[WB: plant ≠ planet]`, then full-sentence reuse.\n   - **H3 Delayed Grammar Block:** During free speech, listen uninterrupted; afterward quote exact student phrase → 1-line rule → 1 fresh sentence.\n   - **H4 Business Register Upgrades:** `canteen` → `staff cafeteria`; `run by company` → `operated in-house / not outsourced`; `serve us` → `accommodate us`; `four dishes from ten` → `four out of over ten`; `open area to smoke` → `designated smoking area`; `only for staff` → `exclusively for staff`.\n   - **H5 5-Year Ideal Shift:** On S3, ask how their ideal workplace changed vs. 5 years ago.\n   - **H6 Top-3 Forced Ranking:** On S4, force `#1, #2, #3` + why (`important to have` / `really helpful for`).\n   - **H7 Prompt-Drift Redirect:** On S10 Q3, if they list company perks, redirect: *\"Check the bold word: what have **YOU** personally done?\"*\n   - **H10 Short-Turn RP:** ≤ 20 spoken words/turn in character; verify ≥ 2 adjectives + ≥ 1 modifier (especially `not exactly`).",
+  "practice": {
+    "page": 6,
+    "title": "Role Play 2-2 · Coffee Break Chat",
+    "teacherRole": "Jenna (colleague)",
+    "studentRole": "Mark (colleague)",
+    "openingLine": "Hey Mark, grabbing a coffee? What do you think of our new office so far?"
+  },
+  "pages": [
+    {
+      "pageNo": 1,
+      "title": "Level 8 · Describing Your Place of Work",
+      "gate": "Gate 1 (00:00–01:00) Warm-up",
+      "targetRange": "00:00–01:00",
+      "text": "Level 8\nDescribing Your Place of Work\n25-Minute 1v1 Business English Lesson",
+      "notes": "Greet warmly in ≤15 seconds (max 2 short sentences). Ask a quick opener about where they work right now (office, home, or hybrid), then smoothly move to Slide 2 (Learning Objectives & Modifiers).",
+      "htmlPath": "slides/slide-01.html"
+    },
+    {
+      "pageNo": 2,
+      "title": "Learning Objectives · Vocabulary & Structure",
+      "gate": "Gate 1 (01:00–02:30) Modifier Scan",
+      "targetRange": "01:00–02:30",
+      "text": "Function: Describe your place of work.\nVocabulary: badly equipped, old fashioned, cramped, run down, pretty, fairly, quite, not exactly, extremely, really, well maintained, wide, spacious, well equipped, well located, secure.\nStructure (Describe): These offices are fairly well-located. The meeting room is not exactly spacious but there's a pretty wide range of telecom services.\nStructure (Ask): What do you think of this place? What are your new offices like?",
+      "notes": "Gate 1 [01:00–02:30]: Show `[WB: S2 (-) cramped, run down, old-fashioned, badly equipped | (+) spacious, secure, well-equipped, well-located, well-maintained | fairly, pretty, quite, not exactly, extremely]`. Prompt 1 sentence about their real workspace using 1 negative adj, 1 positive adj, and `fairly` or `not exactly`. Fix contradictions (`cramped` + `spacious`) or missing modifier before advancing to Slide 3.",
+      "htmlPath": "slides/slide-02.html"
+    },
+    {
+      "pageNo": 3,
+      "title": "Language Focus · Real vs. Ideal Workplace",
+      "gate": "Gate 2 (02:30–08:00) S3A Real + S3B Ideal + Delayed Block #1",
+      "targetRange": "02:30–08:00",
+      "text": "Language focus\nWhat is your place of work like?\nCan you describe your ideal work place? Why would you want to work there?\nNegative: cramped, run down, old fashioned, badly-equipped\nPositive: secure, spacious, well-equipped, well-located, well-maintained",
+      "notes": "Gate 2 [02:30–08:00]: Part A — uninterrupted real-office description (supply 1 word like `janitor` or `cubicle` only if stalled, ask 1 concrete follow-up on air/noise/layout). Part B (MANDATORY!) — ask: \"Describe your ideal workplace — and was it the same 5 years ago, or do you care about different things now?\" Then run Delayed Block #1 (1 item per turn via `[WB: old -> new]`, elicit 1 fresh sentence each! Watch locative `there` vs `here`, `isn't fresh enough`, `well-equipped`).",
+      "htmlPath": "slides/slide-03.html"
+    },
+    {
+      "pageNo": 4,
+      "title": "Language Focus · Company Facilities (Top-3 Ranking)",
+      "gate": "Gate 3 (08:00–12:00) S4 Top-3 Forced Ranking",
+      "targetRange": "08:00–12:00",
+      "text": "What kind of facilities in a company are most important to you? Why do you think so? What are their functions?\nFacilities: coffee area, staff cafeteria, meeting room, lounge, lactation room, game area.\nFrames:\nTo me, the most important facilities are …, because …\nIt is important to have …\nIt is really helpful for …",
+      "notes": "Gate 3 [08:00–12:00]: Force a Top-3 ranking (#1, #2, #3) + why using `important to have` / `really helpful for`. Cap any facility tangent to ≤60s. Upgrade register cleanly: `canteen` → `staff cafeteria`, `run by company` → `operated in-house / not outsourced`, `serve us` → `accommodate us`, `four dishes from ten` → `four out of over ten`. Elicit 1 live sentence with an upgraded phrase.",
+      "htmlPath": "slides/slide-04.html"
+    },
+    {
+      "pageNo": 5,
+      "title": "Role Play 2-1 · Moving into a New Office",
+      "gate": "Gate 4 (12:00–13:00) S5 RP Setup",
+      "targetRange": "12:00–13:00",
+      "text": "ROLE PLAY 2-1\nJenna and Mark work for the same company. They just moved into a new office this week.",
+      "notes": "Gate 4 setup [12:00–13:00]: Quickly set roles: \"You're Mark, I'm Jenna — we just moved into our new office this week. Ready? Let's flip to Slide 6 and start!\"",
+      "htmlPath": "slides/slide-05.html"
+    },
+    {
+      "pageNo": 6,
+      "title": "Role Play 2-2 · Coffee Break Chat",
+      "gate": "Gate 4 (13:00–17:30) S6 Active Role Play + Delayed Block #2",
+      "targetRange": "13:00–17:30",
+      "text": "ROLE PLAY 2-2\nThey meet for a coffee during the lunch break. Now act the conversation to talk about their new place of work.",
+      "notes": "Gate 4 [13:00–17:30]: Run 3–5 snappy in-character exchanges (HARD CAP: ≤20 spoken words per AI turn!). Seed modifiers naturally (*\"Not exactly secure at night, huh?\"* / *\"At least it's fairly well-located.\"*). Log slips silently (`not very safety`, `don't like wear`, `sweep a badge`, `serve us` relapse, `look in the bright side`). After RP, run Delayed Block #2 (1–2 short turns, 1 fresh sentence each!).",
+      "htmlPath": "slides/slide-06.html"
+    },
+    {
+      "pageNo": 7,
+      "title": "Role Play 3-1 · Business Trip to Los Angeles",
+      "gate": "Gate 6 (20:30–21:00) S7 Negotiation Context",
+      "targetRange": "20:30–21:00",
+      "text": "Role play 3-1\nLee is going on a 2-month business trip to Los Angeles and needs to rent an office space during his stay in L.A.",
+      "notes": "Gate 6 setup: Note you can visit Slide 10 (Free Talk) before Slides 7–9, or run Slides 7–9 now — just ensure BOTH S10 Free Talk and S7–9 Micro-Negotiation are completed before wrapping! Here Lee needs a 2-month rental office in L.A.",
+      "htmlPath": "slides/slide-07.html"
+    },
+    {
+      "pageNo": 8,
+      "title": "Role Play 3-2 · Two Available Rental Locations",
+      "gate": "Gate 6 (21:00–21:30) S8 Option Comparison",
+      "targetRange": "21:00–21:30",
+      "text": "Role play 3-2\nJessica manages rental properties and has two different office rental locations available.\nOption A: fairly well-located downtown, cheap, but cramped and old-fashioned.\nOption B: spacious, well-equipped, secure, but a 40-minute commute.",
+      "notes": "Present Option A vs Option B cleanly (`[WB: Option A: fairly well-located, cramped, old-fashioned, cheap | Option B: spacious, well-equipped, secure, 40-min commute]`), then jump right into Slide 9 phone negotiation!",
+      "htmlPath": "slides/slide-08.html"
+    },
+    {
+      "pageNo": 9,
+      "title": "Role Play 3-3 · Call Between Lee & Jessica",
+      "gate": "Gate 6 (21:30–23:30) S9 Micro-Negotiation",
+      "targetRange": "21:30–23:30",
+      "text": "Role play 3-3\nToday Jessica receives a call from Lee. Now act out their conversation to find out which office is best for Lee.",
+      "notes": "Gate 6 [21:30–23:30]: Run 3 crisp turns (≤20 spoken words/turn as Jessica/Lee): (1) state preference, (2) push back on cost or 40-min commute trade-off, (3) elicit final decision using ≥2 adjectives + ≥1 modifier (`not exactly` if not yet verified spontaneously!). If `[CLASS_CLOCK] < 20:00`, add 1 quick register bonus (`exclusively for executives` or `designated smoking area`).",
+      "htmlPath": "slides/slide-09.html"
+    },
+    {
+      "pageNo": 10,
+      "title": "Free Talk · Reflection & Wrap-up",
+      "gate": "Gate 5 & Gate 7 (17:30–20:30 / 23:30–25:00) Free Talk & Exit Check",
+      "targetRange": "23:30–25:00",
+      "text": "free talk\n1. How does a work space affect the employees and their ability to work?\n2. What has been your favorite work space? Least favorite work space?\n3. What have you done to improve the work spaces you've worked in?",
+      "notes": "Gate 5/7: Offer the 3 Free Talk questions. On Q3, if the learner talks about company perks, redirect warmly: \"Check the bold word: what have **YOU** personally done?\" Watch for H2 Notice-First (`plant` vs `planet`). Before ending at 25:00, run a 2-sentence Exit Check on any still-untested upgrades (`accommodate`, `operated in-house`, locative `there`, `not exactly`) and close with an honest wrap (`Mastered` / `Repeated` / `Untested`).",
+      "htmlPath": "slides/slide-10.html"
+    }
+  ]
+}

@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>N2 Slide 7 — ～から見ると</title>
+<style>
+:root {
+  --bg: #faf8f4;
+  --surface: #ffffff;
+  --ink: #16262e;
+  --muted: #5a6b73;
+  --accent: #0f5c58;
+  --accent-soft: #e6f3f1;
+  --warm: #d95f43;
+  --warm-soft: #fdf0ec;
+  --border: rgba(22, 38, 46, 0.11);
+  --shadow: 0 8px 24px rgba(15, 32, 39, 0.07);
+  --radius: 16px;
+}
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; padding: 0; width: 100%; height: 100%;
+  background: var(--bg); color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans", "Microsoft YaHei", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+.slide {
+  min-height: 100%;
+  padding: clamp(14px, 2.4vw, 28px);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(10px, 1.8vw, 18px);
+  max-width: 1120px;
+  margin: 0 auto;
+}
+.topbar {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+}
+.badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 5px 12px; border-radius: 999px;
+  background: var(--accent-soft); color: var(--accent);
+  font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase;
+}
+.badge.warm { background: var(--warm-soft); color: var(--warm); }
+.page-meta { font-size: 12px; color: var(--muted); font-weight: 600; }
+h1 {
+  margin: 0; font-size: clamp(20px, 2.8vw, 32px); line-height: 1.22; letter-spacing: -.015em;
+}
+h2 {
+  margin: 0 0 8px; font-size: clamp(15px, 1.8vw, 20px); color: var(--accent);
+}
+.lead {
+  margin: 0; font-size: clamp(14px, 1.6vw, 18px); line-height: 1.55; color: var(--muted);
+}
+.card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: clamp(12px, 2vw, 20px);
+  box-shadow: var(--shadow);
+}
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; }
+.split {
+  display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 16px; align-items: stretch;
+}
+@media (max-width: 680px) { .split { grid-template-columns: 1fr; } }
+.photo-box {
+  position: relative; border-radius: var(--radius); overflow: hidden;
+  border: 1px solid var(--border); background: #e9eceb;
+  min-height: 180px;
+}
+.photo-box img {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+}
+.photo-cap {
+  position: absolute; left: 10px; bottom: 10px;
+  background: rgba(15, 32, 39, 0.78); color: #fff;
+  padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600;
+  backdrop-filter: blur(4px);
+}
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  border: 1px solid var(--border); background: #fff; color: var(--ink);
+  border-radius: 999px; padding: 7px 13px; font-size: 14px; font-weight: 600;
+  cursor: pointer; transition: all .15s ease;
+}
+.chip:hover { border-color: var(--accent); transform: translateY(-1px); }
+.chip.neg { background: #fff5f3; border-color: rgba(217, 95, 67, 0.35); color: #9c331d; }
+.chip.pos { background: #effaf7; border-color: rgba(15, 92, 88, 0.35); color: #0c4d49; }
+.chip.mod { background: #f3f1ff; border-color: rgba(91, 70, 214, 0.3); color: #3f2fa6; }
+.chip.active { outline: 2px solid var(--accent); background: var(--accent); color: #fff; border-color: var(--accent); }
+.tip-bar {
+  margin-top: 10px; padding: 10px 14px; border-radius: 12px;
+  background: var(--accent-soft); color: var(--ink); font-size: 14px; line-height: 1.5;
+  min-height: 42px; display: flex; align-items: center;
+}
+.quote-list { display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.quote-list li {
+  padding: 9px 13px; border-radius: 12px; background: #f6f8f7;
+  border-left: 3px solid var(--accent); font-size: clamp(14px, 1.5vw, 16px); line-height: 1.5;
+}
+.btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  border: 1px solid var(--border); background: #fff; color: var(--ink);
+  border-radius: 10px; padding: 7px 13px; font-size: 13px; font-weight: 600;
+  cursor: pointer; transition: all .15s ease;
+}
+.btn:hover { border-color: var(--accent); color: var(--accent); }
+.btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+.btn.primary:hover { opacity: .92; color: #fff; }
+.fac-card {
+  border: 2px solid var(--border); border-radius: 14px; overflow: hidden;
+  background: #fff; cursor: pointer; transition: all .16s ease; position: relative;
+  display: flex; flex-direction: column;
+}
+.fac-card:hover { transform: translateY(-2px); border-color: var(--accent); }
+.fac-card.selected { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(15, 92, 88, 0.16); }
+.fac-card img { width: 100%; height: 108px; object-fit: cover; display: block; }
+.fac-label { padding: 8px 10px; font-size: 14px; font-weight: 700; display: flex; justify-content: space-between; align-items: center; }
+.rank-dot {
+  position: absolute; top: 8px; right: 8px; width: 28px; height: 28px; border-radius: 999px;
+  background: var(--accent); color: #fff; font-weight: 800; font-size: 13px;
+  display: none; align-items: center; justify-content: center; box-shadow: 0 3px 10px rgba(0,0,0,.22);
+}
+.fac-card.selected .rank-dot { display: flex; }
+.cover-hero {
+  position: relative; border-radius: 20px; overflow: hidden; flex: 1; min-height: 360px;
+  display: flex; align-items: flex-end; box-shadow: var(--shadow);
+}
+.cover-hero img {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+}
+.cover-scrim {
+  position: relative; z-index: 2; width: 100%;
+  padding: clamp(20px, 3.4vw, 38px);
+  background: linear-gradient(180deg, rgba(12, 26, 32, 0.08) 0%, rgba(12, 26, 32, 0.84) 68%, rgba(12, 26, 32, 0.94) 100%);
+  color: #fff;
+}
+.cover-scrim h1 { color: #fff; font-size: clamp(26px, 4vw, 44px); margin-top: 8px; }
+.cover-scrim p { color: rgba(255,255,255,.86); margin: 10px 0 0; font-size: clamp(14px, 1.7vw, 18px); }
+.pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.pill-glass {
+  padding: 5px 12px; border-radius: 999px; background: rgba(255,255,255,.16);
+  color: #fff; font-size: 12px; font-weight: 600; backdrop-filter: blur(6px);
+}
+.reveal-box {
+  margin-top: 10px; padding: 12px 14px; border-radius: 12px;
+  background: #f5f9f8; border: 1px dashed rgba(15, 92, 88, 0.35);
+  font-size: 14px; line-height: 1.6;
+}
+.reveal-box[hidden] { display: none; }
+.ft-card {
+  padding: 14px 16px; border-radius: 14px; border: 1px solid var(--border);
+  background: #fff; display: flex; gap: 12px; align-items: flex-start;
+}
+.ft-num {
+  flex: 0 0 30px; height: 30px; border-radius: 10px; background: var(--accent); color: #fff;
+  display: grid; place-items: center; font-weight: 800; font-size: 14px;
+}
+.highlight-you {
+  background: #ffe394; color: #3a2300; padding: 1px 6px; border-radius: 6px; font-weight: 800;
+}
+
+:root {
+  --bg: #fbf9f5;
+  --surface: #ffffff;
+  --ink: #1b2432;
+  --muted: #596579;
+  --accent: #1e3a5f;
+  --accent-soft: #eaf0f8;
+  --warm: #c84b31;
+  --warm-soft: #fdf0ec;
+  --jade: #1f6f5b;
+  --jade-soft: #e9f6f2;
+  --border: rgba(27, 36, 50, 0.11);
+  --shadow: 0 8px 24px rgba(27, 36, 50, 0.06);
+  --radius: 16px;
+}
+body.hide-furi rt { display: none; }
+ruby rt { font-size: 0.56em; color: var(--warm); font-weight: 600; }
+.formula-bar {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+  padding: 12px 16px; border-radius: 14px;
+  background: linear-gradient(135deg, #1e3a5f 0%, #2a4f7c 100%); color: #fff;
+}
+.formula-tag {
+  padding: 4px 10px; border-radius: 8px; background: rgba(255,255,255,.18);
+  font-size: 12px; font-weight: 700;
+}
+.formula-main { font-size: clamp(16px, 2vw, 22px); font-weight: 800; letter-spacing: .02em; }
+.ex-item {
+  padding: 11px 14px; border-radius: 12px; background: #fff;
+  border: 1px solid var(--border); display: flex; flex-direction: column; gap: 6px;
+}
+.ex-jp { font-size: clamp(15px, 1.8vw, 19px); line-height: 1.75; font-weight: 600; color: var(--ink); }
+.ex-jp .gp {
+  color: var(--warm); background: var(--warm-soft);
+  padding: 1px 5px; border-radius: 6px; font-weight: 800;
+}
+.ex-tools { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.ex-note {
+  font-size: 13px; color: var(--muted); background: #f6f8fb;
+  padding: 8px 11px; border-radius: 10px; line-height: 1.55;
+}
+.ex-note[hidden] { display: none; }
+.mcq-card {
+  padding: 12px 15px; border-radius: 14px; background: #fff;
+  border: 1px solid var(--border); display: flex; flex-direction: column; gap: 8px;
+}
+.mcq-opts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.mcq-opt {
+  padding: 7px 14px; border-radius: 10px; border: 1.5px solid var(--border);
+  background: #f9fafc; color: var(--ink); font-size: 15px; font-weight: 700; cursor: pointer;
+  transition: all .14s ease;
+}
+.mcq-opt:hover { border-color: var(--accent); background: var(--accent-soft); }
+.mcq-opt.picked { background: var(--accent); color: #fff; border-color: var(--accent); }
+.mcq-picked-tag { font-size: 12px; font-weight: 700; color: var(--accent); }
+.matrix {
+  width: 100%; border-collapse: collapse; font-size: 13.5px; background: #fff;
+  border-radius: 14px; overflow: hidden; border: 1px solid var(--border);
+}
+.matrix th, .matrix td {
+  padding: 9px 10px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top;
+}
+.matrix th { background: #1e3a5f; color: #fff; font-weight: 700; }
+.matrix tr.highlight-row { background: #fff6f3; }
+.tag-yes { color: var(--jade); font-weight: 800; }
+.tag-no { color: var(--warm); font-weight: 800; }
+.bug-banner {
+  padding: 12px 15px; border-radius: 12px; background: #fff7ed;
+  border: 1px solid #f59e0b; color: #7c2d12; font-size: 14px; line-height: 1.55;
+}
+.ja-hero {
+  flex: 1; border-radius: 20px; padding: clamp(22px, 3.6vw, 40px);
+  background: radial-gradient(circle at 85% 20%, rgba(200, 75, 49, 0.28), transparent 45%),
+              linear-gradient(135deg, #162a45 0%, #24446e 60%, #1d3557 100%);
+  color: #fff; display: flex; flex-direction: column; justify-content: space-between; min-height: 360px;
+}
+.ja-hero h1 { color: #fff; font-size: clamp(26px, 4vw, 44px); }
+.ja-hero p { color: rgba(255,255,255,.86); font-size: clamp(14px, 1.7vw, 18px); line-height: 1.6; }
+</style>
+</head>
+<body>
+<main class="slide">
+      <div class="topbar">
+        <span class="badge">句型 5 · 无接续限制</span>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span class="page-meta">第 7 页 / 共 12 页</span>
+          <button type="button" class="btn" id="furiToggle" aria-pressed="true">ふりがな ON</button>
+        </div>
+      </div>
+      <div class="formula-bar">
+                  <span class="formula-tag">接続</span>
+                  <span class="formula-main">[人/物/视角] ＋ から見ると／から見れば／から見て（も）</span>
+                  <span style="margin-left:auto;font-size:14px;opacity:.92;">从…来看（接人、接物均可）</span>
+                </div>
+                <div class="ex-item">
+                  <div class="ex-jp"><ruby>子供<rt>こども</rt></ruby>の<ruby>教育<rt>きょういく</rt></ruby>という<ruby>点<rt>てん</rt></ruby><span class="gp">から見ると</span>、<ruby>豊<rt>ゆた</rt></ruby>かすぎる<ruby>生活<rt>せいかつ</rt></ruby>は、<ruby>必<rt>かなら</rt></ruby>ずしもいいとは<ruby>言<rt>い</rt></ruby>えない。</div>
+                  <div class="ex-tools"><button type="button" class="btn" data-toggle-note data-closed-label="查看高频考点" data-open-label="收起">查看高频考点</button></div>
+                  <div class="ex-note" data-note-box hidden><code>必ずしも～ない</code> = 「未必、不一定」，后项必须呼应否定（～わけではない／～とはかぎらない）。</div>
+                </div>
+                <div class="ex-item"><div class="ex-jp"><ruby>昨日<rt>きのう</rt></ruby>の<ruby>首相<rt>しゅしょう</rt></ruby>の<ruby>発言<rt>はつげん</rt></ruby><span class="gp">から見れば</span>、<ruby>彼<rt>かれ</rt></ruby>はこの<ruby>法案<rt>ほうあん</rt></ruby>に<ruby>否定的<rt>ひていてき</rt></ruby>な<ruby>考<rt>かんが</rt></ruby>えを<ruby>持<rt>も</rt></ruby>っているようだ。</div></div>
+                <div class="ex-item"><div class="ex-jp">あの<ruby>様子<rt>ようす</rt></ruby><span class="gp">から見て</span>、<ruby>彼<rt>かれ</rt></ruby>は、<ruby>昨晩<rt>さくばん</rt></ruby><ruby>飲<rt>の</rt></ruby>みすぎたようだ。</div></div>
+                <div class="ex-item"><div class="ex-jp">どこ<span class="gp">から見ても</span>、あの<ruby>人<rt>ひと</rt></ruby>は<ruby>紳士<rt>しんし</rt></ruby>だ。</div></div>
+                <div class="ex-item">
+                  <div class="ex-jp"><ruby>私<rt>わたし</rt></ruby>たち<ruby>親<rt>おや</rt></ruby><span class="gp">から見て</span><ruby>今<rt>いま</rt></ruby>の<ruby>学校教育<rt>がっこうきょういく</rt></ruby>はどこかおかしいと<ruby>思<rt>おも</rt></ruby>われます。</div>
+                  <div class="ex-tools"><button type="button" class="btn" data-toggle-note data-closed-label="查看と思われる用法" data-open-label="收起">查看と思われる用法</button></div>
+                  <div class="ex-note" data-note-box hidden><code>と思われる</code>（自发/客观被动）表达「普遍看来如此」，更客观、代表大家。</div>
+                </div>
+    </main>
+<script>
+    const fBtn = document.getElementById('furiToggle');
+    if (fBtn) {
+      fBtn.addEventListener('click', () => {
+        const hidden = document.body.classList.toggle('hide-furi');
+        fBtn.textContent = hidden ? 'ふりがな OFF' : 'ふりがな ON';
+        fBtn.setAttribute('aria-pressed', String(!hidden));
+      });
+    }
+    document.querySelectorAll('[data-toggle-note]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const box = btn.closest('.ex-item, .mcq-card, .card')?.querySelector('[data-note-box]');
+        if (!box) return;
+        box.hidden = !box.hidden;
+        btn.textContent = box.hidden ? (btn.dataset.closedLabel || '查看解析') : (btn.dataset.openLabel || '收起解析');
+      });
+    });
+    document.querySelectorAll('.mcq-card').forEach(card => {
+      card.addEventListener('click', (e) => {
+        const opt = e.target.closest('.mcq-opt');
+        if (!opt) return;
+        card.querySelectorAll('.mcq-opt').forEach(b => b.classList.remove('picked'));
+        opt.classList.add('picked');
+        const tag = card.querySelector('.mcq-picked-tag');
+        if (tag) tag.textContent = '已选：「' + opt.textContent.trim() + '」（告诉老师你的理由！）';
+      });
+    });
+    </script>
+</body>
+</html>
