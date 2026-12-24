@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>漫游课堂 · 1v1 语言私教</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="home">
+    <header class="brand"><span class="mark">◩</span> 漫游课堂 <small>AIChat × Paracraft</small></header>
+    <div class="intro">
+        <p class="eyebrow">LANGUAGE FIELD TRIPS</p>
+        <h1>今天，去哪里上课？</h1>
+        <p>跟着 AI 私教走进场景，和遇见的人练习对话。</p>
+    </div>
+    <div class="cards">
+        <button class="trip" data-key="en">
+            <span class="art city"><span class="stamp">EN</span></span>
+            <span class="detail"><small>商务英语 L8　·　25 分钟</small>
+            <strong>描述你的办公环境</strong>
+            <span>和 Jenna 喝咖啡，帮 Lee 在洛杉矶选办公室。</span>
+            <b>走进商务街区 <i>↗</i></b></span>
+        </button>
+        <button class="trip" data-key="ja">
+            <span class="art campus"><span class="stamp">日</span></span>
+            <span class="detail"><small>日语 N2　·　25 分钟</small>
+            <strong>立场与判断依据</strong>
+            <span>和葵逛校园摄影展，换个角度读懂一张照片。</span>
+            <b>走进校园展馆 <i>↗</i></b></span>
+        </button>
+    </div>
+    <footer>
+        <label id="engineChoice">WebParacraft
+            <select id="engine">
+                <option value="auto">自动 · 优先本地</option>
+                <option value="local">本地 · 8088</option>
+                <option value="online">在线</option>
+            </select>
+        </label>
+        可直接探索世界和预览课件。登录 AIChat 后开始 1v1 上课，麦克风由你开启。
+    </footer>
+</main>
+<section id="lesson" hidden>
+    <header class="bar">
+        <button id="leave" title="返回课程" aria-label="返回课程">←</button>
+        <div class="title"><small id="level"></small><strong id="title"></strong></div>
+        <span id="mode">课件预览</span>
+        <time id="timer">25:00</time>
+        <button id="pause" hidden>暂停</button>
+        <button id="chat">AIChat</button>
+        <button id="join" class="primary" disabled>连接中…</button>
+    </header>
+    <div class="stage">
+        <div id="viewport"></div>
+        <div id="loading"><span class="loader"></span><strong id="loadText"></strong><span>首次进入需要下载 WebParacraft 引擎，可先打开课件。</span>
+            <button id="retry" hidden>重新进入</button></div>
+        <aside class="guide">
+            <div><strong id="where"></strong> <span id="distance"></span></div>
+            <ol id="stops"></ol>
+            <div class="navigate">
+                <button id="jump" disabled>回到老师身边</button>
+                <button id="face" disabled>近看</button>
+            </div>
+            <small>点击画面后用 WASD 移动，拖动转向</small>
+            <div class="renderer"><span id="runtime"></span>
+                <button id="realWorld" aria-pressed="false" disabled>写实模式</button>
+            </div>
+        </aside>
+        <div id="task">
+            <div class="row"><span id="progress"></span><strong id="topic"></strong>
+                <button id="previous" aria-label="上一步">‹</button><button id="next" aria-label="下一步">›</button></div>
+            <p id="prompt"></p>
+            <div id="actions"></div>
+            <div id="choices"></div>
+        </div>
+        <section id="board" hidden>
+            <header><strong id="slideLabel"></strong><div class="row">
+                <button id="slidePrev" aria-label="上一项活动">‹</button>
+                <button id="slideNext" aria-label="下一项活动">›</button>
+            </div><button id="closeSlide">收起课件 ×</button></header>
+            <iframe id="slide" title="互动课件" sandbox="allow-scripts"></iframe>
+        </section>
+        <div id="caption" hidden><b id="actor"></b><span id="line"></span></div>
+        <div id="notice" role="status" hidden></div>
+    </div>
+    <form id="composer">
+        <button id="showSlide" type="button">课件 <span id="page"></span></button>
+        <button id="help" type="button" disabled>问老师</button>
+        <input id="answer" maxlength="2000" placeholder="连接私教后可打字或开麦" autocomplete="off" disabled>
+        <button id="send" class="primary" disabled>发送</button>
+        <select id="lang" aria-label="识别语言"></select>
+        <button id="voice" type="button" disabled>开麦</button>
+    </form>
+</section>
+<section id="drawer" hidden>
+    <header><strong>AIChat · 1v1 语言私教</strong><button id="closeChat">回到场景 ×</button></header>
+    <iframe id="tutor" title="AIChat 私教课堂" allow="microphone; autoplay"></iframe>
+</section>
+<script type="module" src="app.js"></script>
+</body>
+</html>

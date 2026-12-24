@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 305">
+<defs>
+<linearGradient id="sky" x2="0" y2="100%"><stop stop-color="#8bcfe7"/><stop offset="1" stop-color="#ffe9b9"/></linearGradient>
+<pattern id="glass" width="27" height="30" patternUnits="userSpaceOnUse"><path fill="#4d89a3" d="M0 0h27v30H0z"/><path fill="#c7efed" d="M1 2h23v24H1z"/><path fill="#99d4dd" d="M1 7h23v19H1z"/></pattern>
+<pattern id="shade" width="32" height="33" patternUnits="userSpaceOnUse"><path fill="#366585" d="M0 0h32v33H0z"/><path fill="#7ab2c7" d="M2 2h28v27H2z"/><path fill="#5788a6" d="M2 7h28v22H2z"/></pattern>
+<g id="tree"><path fill="#795843" d="M-5 0h10v-70H-5z"/><path fill="#14615d" d="M-38-56h13v-39h14v-16h22v16h15v39h12v26h-76z"/><path fill="#40967a" d="M-38-56h13v-39h14v-16h22v16h-11v25h-11v27h-27z"/><path fill="#99bd67" d="M-25-95h14v-16h22v16H-10v20h-15z"/></g>
+</defs>
+<path fill="url(#sky)" d="M0 0h640v305H0z"/>
+<circle fill="#fff6c8" cx="441" cy="86" r="47"/>
+<path fill="#fffaf0" d="M74 95v-9h30V72h28v-9h25v13h25v10h31v9zM275 49v-6h22V32h42v11h19v6zM497 117v-10h38V90h24v13h28v14z"/>
+<path fill="#80b2bb" d="M0 268V129h70v52h57v-20h103v-42h72v74h36v-58h31v-19h26v75h48v-41h44V74h58v105h95v89z"/>
+<path fill="#658b9d" d="M0 243V145h42v-26h37v97h170v-67h78v69h67v-53h80v71h166v69H0z"/>
+<g transform="matrix(1 .18 0 1 65 7)"><path fill="#ffefc6" d="M0 0h139v272H0z"/><path fill="url(#glass)" d="M9 13h122v220H9z"/><path fill="#fff9df" d="M0 30h139v6H0zM0 91h139v6H0zM0 151h139v6H0zM0 211h139v6H0z"/></g>
+<g transform="matrix(1 -.32 0 1 204 32)"><path fill="#275673" d="M0 0h76v270H0z"/><path fill="url(#shade)" d="M7 12h62v237H7z"/></g>
+<path fill="#f6d4a4" d="M65 7l73-24L280 8l-76 24z"/>
+<path fill="#2a4f61" d="M351 195l180-40 109 5v145H351z"/>
+<g transform="matrix(1 -.22 0 1 351 195)">
+<path fill="#fff2d7" d="M-9-7h201v126H-9z"/><path fill="#355467" d="M3 39h88v80H3zM99 39h77v80H99z"/>
+<path fill="#82b6b8" d="M9 45h36v64H9zM51 45h34v64H51zM105 45h65v37h-65z"/>
+<path fill="#ed7648" d="M-12 23h204l-14 21H-26z"/><path fill="#fff0c8" d="M5 23h16L7 44H-9zM39 23h16L41 44H25zM73 23h16L75 44H59zM107 23h16l-14 21H93zM141 23h16l-14 21h-16zM175 23h16l-14 21h-16z"/>
+<text x="47" y="15" font-size="17" fill="#314652" font-family="Arial,sans-serif" font-weight="bold" letter-spacing="4">COFFEE</text>
+</g>
+<path fill="#c69369" d="M543 153l97 19v133h-97z"/>
+<path fill="#e7c59b" d="M0 278l323-29 317 46v10H0z"/><path fill="#77909a" d="M120 305l176-52h31l87 52z"/>
+<use href="#tree" transform="translate(291 260) scale(.47)"/><use href="#tree" transform="translate(239 271) scale(.78)"/>
+<use href="#tree" transform="translate(86 302) scale(1.48)"/><use href="#tree" transform="translate(608 308) scale(1.7)"/>
+<path fill="#204653" d="M0 305v-49h54v14h70v35zM484 305v-23h80v-12h76v35z"/>
+</svg>

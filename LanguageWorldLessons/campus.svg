@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 305">
+<defs>
+<linearGradient id="sky" x2="0" y2="100%"><stop stop-color="#ffbf9d"/><stop offset="1" stop-color="#fff2c1"/></linearGradient>
+<pattern id="window" width="35" height="54" patternUnits="userSpaceOnUse"><path fill="#7b463f" d="M0 0h35v54H0z"/><path fill="#44546a" d="M4 0h28v49H4z"/><path fill="#96a9a6" d="M4 6h13v30H4zM19 6h13v30H19z"/></pattern>
+<g id="sakura">
+<path fill="#654149" d="M-7 0v-62h-14v-12h-15v-30h9v19h18v-45h18v32h20v-17h10v27H21v16H9V0z"/>
+<path fill="#cd5367" d="M-82-93v-34h17v-23h23v-15h23v-13h48v22h31v15h20v30H57v16H26v-16H2v16h-29v13h-31v-11z"/>
+<path fill="#f48e95" d="M-89-103v-30h24v-17h23v-15h23v-13h48v22h31v15h20v18H54v16H29v-13H12v-16H-8v20h-20v16h-33v-14h-16v11z"/>
+<path fill="#ffd1bb" d="M-65-134v-16h23v-15h23v-13h48v14H3v13h-39v17zM35-146h23v14H35zM-89-114v-19h22v19z"/>
+</g>
+</defs>
+<path fill="url(#sky)" d="M0 0h640v305H0z"/><circle fill="#fff7cd" cx="256" cy="89" r="57"/>
+<path fill="#fff2d7" d="M38 97h45v-9h40V78h35v10h37v9h24v6H38zM329 65h38V54h62v-7h44v13h27v9H329z"/>
+<path fill="#ba9291" d="M0 216l153-84 47 25 100-65 79 58 85-40 176 78v101H0z"/><path fill="#fff0dc" d="M241 130l59-38 58 43-37-14 2 9-27-13-25 16 2-11z"/>
+<path fill="#75898a" d="M0 149l71-20 133 66 107-22 57 25 272-79v186H0z"/>
+<path fill="#e2ae75" d="M0 247h640v58H0z"/><path fill="#ffe0a8" d="M25 305l237-61h84l-72 61z"/>
+<g transform="matrix(1 -.1 0 1 286 159)">
+<path fill="#f8dcab" d="M0 0h270v138H0z"/><path fill="url(#window)" d="M12 7h245v104H12z"/>
+<path fill="#b75540" d="M0 45h270v12H0zM0 100h270v10H0z"/>
+<path fill="#383e51" d="M-30 2h330v-12h-16v-14h-20v-15H9v15h-20v14h-19z"/>
+<path fill="#535e6a" d="M-10-11h290v-13h-16v-15H9v15h-19z"/>
+<path fill="#353d4c" d="M3-45h268v9H3z"/>
+<path fill="#ffdf9c" d="M75 20h105v118H75z"/><path fill="#ab4c38" d="M75 17h10v121H75zM170 17h10v121h-10z"/>
+<path fill="#484052" d="M94 75h67v63H94zM47 21h161L173 4l-45-36-46 36z"/>
+<path fill="#fff4cd" d="M92 11l36-31 36 31z"/>
+<text x="94" y="56" font-size="19" font-family="serif" font-weight="700" letter-spacing="4" fill="#834138">写真展</text>
+</g>
+<use href="#sakura" transform="translate(222 260) scale(.55)"/><use href="#sakura" transform="translate(158 272) scale(.8)"/>
+<use href="#sakura" transform="translate(28 308) scale(1.38)"/><use href="#sakura" transform="translate(586 301) scale(1.62)"/>
+<path fill="#445d55" d="M0 305v-25h36v-17h54v23h48v19zM454 305v-27h44v-20h41v11h28v-15h73v51z"/>
+<path fill="#fef0da" d="M156 95h7v6h-7zM201 126h5v6h-5zM499 145h8v8h-8zM318 268h9v8h-9zM232 279h9v5h-9zM134 195h8v7h-8zM454 221h8v6h-8z"/>
+</svg>
