@@ -70,7 +70,7 @@
     {
       "unit": "设计展演",
       "title": "什么时候能听懂问候？",
-      "goal": "验证 Skill 的作用范围，分清文字回复、动作回执与实际画面。",
+      "goal": "观察世界为 AIChat 提供的临时 Skill，分清普通回复、事件发送和展台动作。",
       "student": "index.html#student-7",
       "teacher": "index.html#teacher-7"
     },
