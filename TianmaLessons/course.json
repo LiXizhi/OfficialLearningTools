@@ -1,0 +1,85 @@
+{
+  "id": "tianma-lessons",
+  "title": "马踏飞燕 · 跟天马学具身智能",
+  "description": "4 个单元、8 课时。进入帕拉卡世界 5437872，测量 Go2 四足仿真的位移，比较指令顺序，设计铜奔马展演。含教案和学生学习单。",
+  "subjects": [
+    "AI课",
+    "机器人"
+  ],
+  "grades": [
+    "小学五至六年级"
+  ],
+  "levels": [
+    "初级",
+    "中级"
+  ],
+  "keywords": [
+    "天马",
+    "马踏飞燕",
+    "Go2",
+    "四足机器人",
+    "具身智能",
+    "仿真",
+    "Paracraft"
+  ],
+  "projectId": 5437872,
+  "lessonMinutes": 40,
+  "lessons": [
+    {
+      "unit": "观察造型",
+      "title": "谁托住了铜奔马？",
+      "goal": "从一个画面提出两种解释，分清看见的细节和推测的功能。",
+      "student": "index.html#student-1",
+      "teacher": "index.html#teacher-1"
+    },
+    {
+      "unit": "观察造型",
+      "title": "点头也算走路吗？",
+      "goal": "比较头部动画和四足步态，学会一次只改变一个条件。",
+      "student": "index.html#student-2",
+      "teacher": "index.html#teacher-2"
+    },
+    {
+      "unit": "测量运动",
+      "title": "按一次能走多远？",
+      "goal": "做三次重复实验，用平均值给出自己的预测。",
+      "student": "index.html#student-3",
+      "teacher": "index.html#teacher-3"
+    },
+    {
+      "unit": "测量运动",
+      "title": "转弯后，前方在哪？",
+      "goal": "用箭头表示朝向，比较两种指令顺序的结果。",
+      "student": "index.html#student-4",
+      "teacher": "index.html#teacher-4"
+    },
+    {
+      "unit": "理解控制",
+      "title": "停步和复位有什么不同？",
+      "goal": "分清暂停移动、自动停步、边界保护和返回起点。",
+      "student": "index.html#student-5",
+      "teacher": "index.html#teacher-5"
+    },
+    {
+      "unit": "理解控制",
+      "title": "谁在安排四条腿？",
+      "goal": "把目标、观察、策略和动作串成一个会反复运行的过程。",
+      "student": "index.html#student-6",
+      "teacher": "index.html#teacher-6"
+    },
+    {
+      "unit": "设计展演",
+      "title": "什么时候能听懂问候？",
+      "goal": "验证 Skill 的作用范围，分清文字回复、动作回执与实际画面。",
+      "student": "index.html#student-7",
+      "teacher": "index.html#teacher-7"
+    },
+    {
+      "unit": "设计展演",
+      "title": "当一次天马讲解员",
+      "goal": "编排一段可复现的展演，邀请另一组照着脚本操作。",
+      "student": "index.html#student-8",
+      "teacher": "index.html#teacher-8"
+    }
+  ]
+}

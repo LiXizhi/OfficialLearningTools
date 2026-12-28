@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>马踏飞燕 · 跟天马学具身智能 | 帕拉卡</title>
+<style>
+:root{--green:#11544c;--deep:#0c3734;--gold:#f7cc83;--ink:#193938;--line:#d3ded8;--soft:#e4eee8}
+*{box-sizing:border-box}
+body{margin:0;background:#f6f5ef;color:var(--ink);font:16px/1.7 system-ui,"Microsoft YaHei",sans-serif}
+button,input,textarea{font:inherit;color:inherit}button,a{cursor:pointer}button,a.btn{display:inline-block;background:white;border:1px solid var(--line);padding:8px 15px;border-radius:9px;text-decoration:none;font-weight:600}button:hover,a.btn:hover{box-shadow:0 0 0 2px #67a296}
+button[aria-pressed=true],.strong{background:var(--green);color:white;border-color:var(--green)}
+a{color:inherit;text-underline-offset:4px}header,main,footer,.bar{width:min(1160px,93%);margin:auto}
+.bar,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.bar{padding:18px 0}.brand{letter-spacing:.1em;font-size:14px}.mark{background:var(--green);color:var(--gold);padding:6px 9px;border-radius:50%;margin-right:8px}
+header{display:grid;grid-template-columns:44% 56%;background:var(--deep);color:#fff9e9;border-radius:21px;overflow:hidden}
+.intro{padding:clamp(20px,3vw,40px);align-self:center}
+.kicker{color:var(--gold);letter-spacing:.12em;font-size:14px;font-weight:bold}
+h1,h2,h3,p{margin:0 0 12px}h1{font:700 clamp(40px,4.5vw,64px)/1.3 "STKaiti","KaiTi",serif;letter-spacing:.08em}
+header p{font-size:15px;color:#d1e4dd}.intro a.btn{background:var(--gold);border-color:var(--gold);color:#203935;margin:2px 14px 10px 0}
+video{width:100%;display:block;align-self:center;max-height:460px;background:var(--deep)}
+.hint{font-size:14px;color:#4b6661;margin:14px auto 22px}
+main{display:grid;grid-template-columns:255px 1fr;gap:24px;align-items:start}
+aside{min-width:0;position:sticky;top:10px}nav button{border:0;background:none;text-align:left;width:100%;padding:8px 11px;font-weight:500}
+nav small{display:block;color:#58716b;font-size:13px;margin:14px 10px 5px;letter-spacing:.1em}nav span{font-size:13px;font-variant-numeric:tabular-nums;opacity:.8;margin-right:10px}
+article{background:white;padding:clamp(18px,3.2vw,42px);border-radius:18px;border:1px solid var(--line);min-width:0}
+h2{font-size:clamp(24px,3.2vw,34px);line-height:1.35}h3{font-size:19px;margin-top:26px}article .kicker{color:var(--green);margin-bottom:6px}
+.question{background:#f9f1df;border-left:4px solid #c99544;padding:14px 18px;margin:18px 0;font-weight:600}
+ol{padding-left:25px}li{padding:5px 0 6px 6px}li::marker{color:var(--green);font-weight:bold}
+label,.answer{display:block;margin:12px 0 5px}textarea,.answer{width:100%;border-radius:8px;border:1px solid var(--line);background:#fbfcfa;padding:10px 14px;text-align:left}
+textarea{resize:vertical;min-height:82px}textarea:focus{outline:2px solid var(--green)}
+.answer[aria-pressed=true]{background:var(--soft);color:var(--deep)}#feedback{margin-top:12px;color:var(--green);font-weight:bold}
+.plan{display:grid;grid-template-columns:90px 1fr;gap:14px;border-top:1px solid var(--line);padding:16px 0}.plan b{color:var(--green)}
+.end{border-top:1px solid var(--line);padding-top:18px;margin-top:24px}
+footer{padding:24px 0 42px;color:#526b66;font-size:14px}#paper,.print{display:none}
+@media(max-width:850px){header,main{grid-template-columns:minmax(0,1fr)}aside{position:static}nav{display:flex;overflow-x:auto;padding:4px}nav button{white-space:nowrap}nav small{display:none}.bar{gap:8px}.bar button{padding:6px 11px}.intro{padding:20px}main{gap:12px}.plan{grid-template-columns:1fr;gap:4px}}
+@media print{body{font-size:11pt;background:white}.bar,header,aside,.hint,.end,footer,textarea,#export{display:none}main{display:block;width:100%}article{border:none;padding:0}.print{display:block;white-space:pre-wrap;overflow-wrap:anywhere;min-height:48px;border-bottom:1px solid gray}h3{margin-top:12px}.answer{padding:3px 8px}.plan,label,li{break-inside:avoid}}
+</style></head>
+<body>
+<div class="bar"><b class="brand"><span class="mark">马</span>帕拉卡 · 具身智能实验室</b><div><button id="student">学生学习单</button> <button id="teacher">教师教案</button></div></div>
+<header><div class="intro"><div class="kicker">四足仿真　/　五至六年级　/　8 课</div>
+<h1>马踏飞燕</h1><p>按一次「前进」，四条腿怎么知道下一步往哪儿迈？跟着虚拟天马，从一只金色飞燕开始找答案。</p>
+<a class="btn" id="open" href="paracraft://cmd/loadworld%205437872">打开帕拉卡世界 ↗</a>
+<a target="_blank" rel="noopener" href="https://keepwork.com/pbl/project/5437872/">项目 5437872</a>
+</div><video preload="none" playsinline muted controls poster="stage.jpg" aria-label="仿真实录，依次展示站立、点头、前进、右转和左转"><source src="demo.webm" type="video/webm"><source src="demo.mp4" type="video/mp4"></video></header>
+<div class="bar hint"><div id="status">建议使用支持 MuJoCo 与 ONNX 的帕拉卡桌面版，输入 5437872 进入世界。没有客户端时可播放实录，标明观察来源。</div>
+<a href="https://webparacraft.keepwork.com/?pid=5437872" target="_blank" rel="noopener">网页版入口 ↗</a></div>
+<main><aside><div class="row"><b>课程目录</b><small>每课 40 分钟</small></div><nav></nav></aside><article></article></main>
+<footer class="row"><div>帕拉卡官方课程　·　虚拟展品采用 Go2 步态策略与原创青铜外观</div><a href="https://github.com/LiXizhi/OfficialLearningTools/tree/main/TianmaLessons" target="_blank" rel="noopener">课程源码与说明 ↗</a></footer>
+<script>
+const lessons=[
+["观察造型","谁托住了铜奔马？","飞燕看起来在马蹄下。它真的承受了重量吗？","从一个画面提出两种解释，分清看见的细节和推测的功能。",["把画面停在起点。找出鬃毛、关节和飞燕，各说一句你看见的细节。","让天马点头，再前进一次。只盯着飞燕，看看它和马蹄之间的空隙。","对照模型说明。这里的飞燕跟随身体移动，仿真计算的是四足与地面的接触。给展品重写一句解说。"],["画面证据｜我看见……","原先的推测｜我以为……","修改后的展签｜我能确认……"],"哪一句可以只看静止画面就确认？",["飞燕正在托起整匹马","金色飞燕出现在马蹄附近","仿真里只有一条腿承重"],1,"图像能显示位置。要判断受力，还需要模型里的接触信息。","先遮住标题，用投影定格侧面。请两组分别为“托住”和“跟随”找证据。","把一张纸放在铅笔下方，留一点空隙，从侧面和斜上方看。再回到画面，解释二维投影可能重叠。","展签必须写出一条可见细节和一条来自模型说明的事实，不能把仿真当成文物测量。"],
+["观察造型","点头也算走路吗？","同样是动起来，哪种动作会让天马离开起点？","比较头部动画和四足步态，学会一次只改变一个条件。",["复位，抄下左上角的米数。先预测点头和前进哪一个读数更大。","点头，等显示“站立”再读数。注意头与肩的相对位置。","复位，按一次前进。等站稳再读数，观察哪几条腿交替摆动。"],["预测和理由","点头后｜米数、头部和脚的变化","前进后｜米数、头部和脚的变化"],"怎样比较两个动作最公平？",["两次都从复位开始，站稳后读数","先走三次，再点头一次","点头时量距离，前进时看颜色"],0,"先统一起点和读数时刻，再比较动作造成的变化。","请一人做原地点头，一人向前走一步。让全班先选一个可以测量的指标。","在黑板上画两列，分别写头部姿态和离起点的距离。点头通过模型旋转实现，行走还会更新仿真位置。","能说出保持相同的条件，用两次实际读数说明结论。允许轻微漂移。"],
+["测量运动","按一次能走多远？","只测一次，能为下一组预测终点吗？","做三次重复实验，用平均值给出自己的预测。",["每次先复位，等待读数归零。只按一次前进，站稳后记下米数。","交换操作员，再做两次。每次都从起点出发，不要连按。","把三次读数相加再除以 3。请另一组试走，把结果与预测比较。"],["第一次、第二次、第三次（米）","平均值算式与预测（米）","验证值与预测差多少？"],"示例数据为 1.08、1.12、1.10 米。平均值是多少？",["3.30 米","1.12 米","1.10 米"],2,"三次合计 3.30 米，除以 3 得 1.10 米。示例数据不能代替实测。","给各组同样的三列表格。先让学生说明为什么连按三次无法得到三次独立测量。","提醒学生区分仿真米数和画面上的像素。追问三次完全一样说明了什么，能否推到真实路面。","检查三个原始值、算式、单位及新一次验证。不要按是否接近示例值打分。"],
+["测量运动","转弯后，前方在哪？","先转再走和先走再转，会停在同一个地方吗？","用箭头表示朝向，比较两种指令顺序的结果。",["以地面圆环和远山为参照画出起点与初始朝向。每个动作都等站稳。","路线甲为复位、左转、前进。标出终点和马头朝向，记下米数。","路线乙为复位、前进、左转。比较两个终点。再用右转重复其中一条路线。"],["甲｜参照物、朝向与距离","乙｜参照物、朝向与距离","我用哪条证据区分两个终点？"],"两组离起点的米数相同，可以断定什么？",["停在同一地点","离起点一样远","马头方向一样"],1,"圆周上许多点到圆心的距离相同。还要看方向才能定位。","准备一支铅笔当马头，在方格纸上分别演示两条路线。","让一组只报告米数，另一组猜终点。提醒大家相机会跟随主体，转向动作也没有保证恰好转过直角。","路线图标出起点、终点和方向，能解释为什么单个读数不足以确定位置。"],
+["理解控制","停步和复位有什么不同？","一座博物馆展台要怎样让天马停得合适？","分清暂停移动、自动停步、边界保护和返回起点。",["复位后前进，数到一时按停步。等站稳，看看位置是否归零。","复位后只按一次前进，等它自动停步。对比两次的距离。","继续分次前进，出现“请复位”就停止操作。记录读数，再复位。"],["手动停步后与自动停步后的读数","边界提示出现时的读数","我给参观者写的恢复办法"],"天马已经走到边缘，面板提示“请复位”。下一步做什么？",["再按一次前进","连续左转","按复位并检查起点读数"],2,"碰到展台的保护范围后需要复位。普通停步会保留当前位置。","请学生先给停步和复位各画一个图标，交换猜含义。","仿真在距中心超过约 3.25 米时发出停步命令，收步后读数可能略大。让学生区分触发时刻与完全停下的时刻。","用三次实测解释按钮含义。边界值只适用于这个虚拟展台。"],
+["理解控制","谁在安排四条腿？","只按一次前进，谁决定接下来每一小步？","把目标、观察、策略和动作串成一个会反复运行的过程。",["看演示，暂停在一只脚刚离地的时刻。预测它下一刻的位置，再播放验证。","打开世界，按前进。一个人报出目标，另一个人连续描述腿和身体的变化。","阅读模型卡。Go2 策略反复读取仿真状态，计算关节目标。物理引擎更新姿态，下一轮再读取新状态。用箭头连起来。"],["暂停时的预测和实际结果","我只发了什么目标？","循环里哪一项会成为下次输入？"],"关节运动后，下一轮策略需要什么？",["更新后的身体和关节状态","换一种外壳颜色","重新说一次你好"],0,"状态随运动改变。策略反复根据新的状态和运动目标计算下一步。","让三人分别扮演观察员、决策员和执行员，地面放一枚棋子作为位置标记。","观察员每次报告棋子位置，决策员根据与终点的距离指挥执行员移动。做两轮后遮住棋子，讨论反馈丢失的影响。","学生能画回到观察步骤的箭头，并区分点头动画和步态策略。"],
+["设计展演","什么时候能听懂问候？","为什么同一句“天马，你好！”在不同会话里有不同结果？","验证 Skill 的作用范围，分清文字回复、动作回执与实际画面。",["打开项目，先用按钮验证点头。没有安装 Skill 时，两人分别扮演会话和天马，用卡片模拟后两步。","在未选择天马 Skill 的普通会话输入“天马，你好！”。记录有没有天马指令发出，不能只看回复文字。","在配好本机连接的主会话选择「马踏飞燕 · 虚拟天马」，再说同一句。核对点头和回执。取消选择后再试。"],["按钮结果与实验方式（实测或角色扮演）","选中前、选中时、取消后的观察","我怎么证明这一轮真的执行了动作？"],"聊天里出现了“你好”，能证明天马点头了吗？",["一定能","还要核对动作回执和世界画面","说明接上了实体马"],1,"普通对话也会问好。专用命令由已激活的 Skill 处理，虚拟动作还需要对应世界在运行。","备课时检查桌面开发版、8099 端口、世界面板和 Skill 是否可用。没有配套版本就发三张卡，分别写会话、Skill、仿真世界。","会话递交原话，只有拿着激活卡的 Skill 才能核对指令并转交给世界。让学生试着递交一句包含引用的提问，观察是否应执行。","能说清激活条件与验证证据。扮演结果必须标明模拟，不得写成连接实测。"],
+["设计展演","当一次天马讲解员","怎样让观众在一分钟内看懂造型和四足控制？","编排一段可复现的展演，邀请另一组照着脚本操作。",["写一句开场，指出一个青铜造型细节。用点头迎宾，等站稳。","从复位开始，安排一次转向和一次前进。说明预期终点并读出实测距离。","让另一组按脚本复演，遇到偏差就改一处。用停步和复位收场，讲清仿真和真机的区别。"],["开场白和观众需要观察的细节","动作顺序、等待条件与预期终点","同伴实测反馈和我做的一处修改"],"哪一条说明最方便下一组复演？",["走一会儿，再随便转转","先让它表演一下","复位，左转至站立，再前进一次并记录米数"],2,"可复演的脚本要写出起点、顺序、等待条件和观察指标。","给每组一分钟展演时间，安排讲解、操作、记录三种角色。观众选择最想核实的一句话。","先内部排练，再交换脚本复演。若终点不同，比较起点、按键次数和等待时机。允许用演示视频配音，但要标明录像。","四项各一分。造型描述准确，操作可以复现，结论引用实测，有同伴反馈和修订。"]
+];
+const $=sel=>document.querySelector(sel);
+const key='paracraft.tianma.v1';
+let notes={},saved=false;
+try{notes=JSON.parse(localStorage.getItem(key)||'{}')||{};saved=true}catch{}
+function save(){
+    try{localStorage.setItem(key,JSON.stringify(notes));saved=true}catch{saved=false}
+    if($('#save')) $('#save').textContent=saved?'已保存在本机浏览器，换设备前请下载。':'记录只在本页保留，关闭前请下载。';
+}
+const num=i=>String(i+1).padStart(2,'0');
+let index=0,teacher=false;
+function go(i,role=teacher){
+    const hash='#'+(role?'teacher':'student')+'-'+(i+1);
+    if(location.hash===hash) render(); else location.hash=hash;
+}
+function render(){
+    const path=/^#(student|teacher)-([1-8])$/.exec(location.hash);
+    index=path?Number(path[2])-1:0;
+    teacher=path?.[1]==='teacher';
+    const [unit,title,ask,goal,steps,fields,quiz,choices,correct,explain,lead,guide,rubric]=lessons[index];
+    const record=notes[index]??={};
+    $('#teacher').setAttribute('aria-pressed',teacher);
+    $('#student').setAttribute('aria-pressed',!teacher);
+    $('nav').innerHTML=lessons.map(([u,t],i)=>(i%2?'':'<small>单元 '+(i/2+1)+'　'+u+'</small>')+
+        '<button aria-pressed="'+(index===i)+'"><span>'+num(i)+'</span>'+t+'</button>').join('');
+    document.querySelectorAll('nav button').forEach((b,i)=>b.onclick=()=>go(i));
+    const task='<ol>'+steps.map(s=>'<li>'+s+'</li>').join('')+'</ol>';
+    const plan=(label,s)=>'<div class="plan"><b>'+label+'</b><div>'+s+'</div></div>';
+    $('article').innerHTML='<div class="kicker">第 '+num(index)+' 课　/　'+unit+'　·　'+(teacher?'教师教案':'学生学习单')+'</div><h2>'+title+'</h2><p>'+goal+'</p><div class="question">'+ask+'</div>'+
+        (teacher?'<p>准备好项目 5437872、纸笔和投影。两人一组，操作员与记录员轮换。无法启动仿真时，只记录实录中可见的现象。</p>'+
+        plan('5 分钟<br>引入',lead)+plan('18 分钟<br>分组实验',task)+plan('10 分钟<br>全班讨论',guide)+plan('7 分钟<br>评价',rubric)+
+        '<h3>离堂题</h3>'+quiz+'<p><b>参考答案　'+choices[correct]+'</b></p>'+explain:
+        '<h3>01　动手试一试</h3>'+task+'<h3>02　我的实验记录</h3>'+
+        fields.map((s,i)=>'<label>'+s+'<textarea rows="2" maxlength="1500" data-field="'+i+'" placeholder="写下你的观察或读数"></textarea><span class="print"></span></label>').join('')+
+        '<div class="row"><small id="save"></small><button id="export">下载全部记录 ↓</button></div><h3>03　离堂挑战</h3>'+quiz+
+        choices.map(c=>'<button class="answer">'+c+'</button>').join('')+'<div id="feedback" role="status"></div>')+
+        '<div class="row end"><button id="other">'+(teacher?'查看本课学习单':'查看本课教案')+'</button><button id="print">'+(self===top?'打印本课':'新窗口打印 ↗')+'</button><button id="next" class="strong">'+(index===7?'回到第一课':'下一课')+' →</button></div>';
+    $('#next').onclick=()=>go((index+1)%8);
+    $('#other').onclick=()=>go(index,!teacher);
+    $('#print').onclick=()=>{
+        if(self===top) return window.print();
+        const copy=document.documentElement.cloneNode(true);
+        copy.querySelector('script').remove();
+        const url=URL.createObjectURL(new Blob(['<!doctype html>'+copy.outerHTML+'<script>window.print()<\/script>'],{type:'text/html;charset=utf-8'}));
+        window.open(url,'_blank','noopener');
+        setTimeout(()=>URL.revokeObjectURL(url),60000);
+    };
+    if(teacher)return;
+    document.querySelectorAll('textarea').forEach((el,i)=>{
+        el.value=record[i]||'';
+        el.nextElementSibling.textContent=el.value;
+        el.oninput=()=>{record[i]=el.value;el.nextElementSibling.textContent=el.value;save()};
+    });
+    function show(answer){
+        document.querySelectorAll('.answer').forEach((el,i)=>el.setAttribute('aria-pressed',answer===i));
+        $('#feedback').textContent=answer===correct?'答对了！'+explain:'再试一次。'+explain;
+    }
+    document.querySelectorAll('.answer').forEach((el,i)=>el.onclick=()=>{show(i);record.answer=i;save()});
+    if(Number.isInteger(record.answer))show(record.answer);
+    save();
+    $('#export').onclick=()=>{
+        const text=lessons.map((l,i)=>['第 '+(i+1)+' 课　'+l[1],...l[5].map((f,j)=>f+'　'+(notes[i]?.[j]||'未填写')),'离堂挑战　'+(l[7][notes[i]?.answer]||'未作答')].join('\n')).join('\n\n');
+        const a=document.createElement('a');
+        a.href=URL.createObjectURL(new Blob(['\ufeff马踏飞燕 · 实验记录　5437872\n\n'+text],{type:'text/plain;charset=utf-8'}));
+        a.download='马踏飞燕-实验记录.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);
+    };
+}
+$('#student').onclick=()=>go(index,false);
+$('#teacher').onclick=()=>go(index,true);
+window.onhashchange=()=>{render();$('article').scrollIntoView({block:'start'})};
+render();
+if(parent!==window){
+    const channel='aichat.external-tool.v1';
+    addEventListener('message',e=>{
+        if(e.source!==parent||e.data?.channel!==channel)return;
+        if(e.data.type==='host:course-world-ready')$('#open').onclick=event=>{
+            event.preventDefault();
+            parent.postMessage({channel,type:'tool:open-course-world',pid:'5437872'},'*');
+        };
+        if(e.data.type==='host:course-world-error')$('#status').textContent='未能打开内嵌世界。请在帕拉卡桌面版输入 5437872。';
+    });
+    parent.postMessage({channel,type:'tool:course-world-ready'},'*');
+}
+</script>
+</body></html>
