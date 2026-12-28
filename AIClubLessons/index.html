@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>风屿小镇 · Official AI 社团课</title>
+<link rel="stylesheet" href="club.css">
+<script defer src="course.js"></script>
+<script defer src="island.js"></script>
+<script defer src="growth.js"></script>
+<script defer src="studio.js"></script>
+<script defer src="peers.js"></script>
+<script defer src="web-world.js"></script>
+</head>
+<body>
+<header>
+ <div class="brand"><svg viewBox="0 0 48 48" width="42" aria-hidden="true"><path d="m3 27 21 11 21-11v9L24 47 3 36" fill="#118572"/><path d="M3 27 24 16l21 11-21 11" fill="#91cf58"/><path d="M24 28V3" stroke="#23455a" stroke-width="4" stroke-linecap="round"/><path d="M25 4 43 9 25 17" fill="#ff7651"/></svg><div>风屿小镇<small>Official AI 社团课</small></div></div>
+ <nav><button id="map">课程地图</button><button id="album">我的作品</button><button id="report">成长册</button></nav>
+ <button id="archives" title="备份、同步与换设备"><i></i>我的档案 · <span id="status">本机体验</span></button>
+</header>
+<main>
+ <div class="heading">
+   <div class="headline"><span id="chapter"></span><h1></h1><span class="time">45 分钟</span></div>
+   <div class="actions"><button id="pair">同桌联机</button><button id="save" class="primary">保存作品</button></div>
+ </div>
+ <div class="layout">
+  <section class="play">
+   <div class="board">
+    <span class="badge">我的创作岛</span>
+    <div class="history"><button id="undo" title="撤销" aria-label="撤销">↶</button><button id="redo" title="重做" aria-label="重做">↷</button></div>
+    <canvas width="920" height="610" id="island" tabindex="0" aria-label="海岛建造区。用方向键选格，回车放置，删除键清空格子"></canvas>
+    <div class="hint" id="hint" aria-live="polite"></div>
+   </div>
+   <div class="palette" role="group" aria-label="建造工具"></div>
+  </section>
+  <aside>
+   <div class="card">
+    <div class="eyebrow">本周邀请 <span id="progress"></span></div>
+    <h2 id="goal"></h2><p id="intro"></p>
+    <ul id="tasks"></ul>
+    <button class="primary wide" id="try"></button>
+    <div id="feedback" role="status"></div>
+   </div>
+   <div class="card friend">
+    <div class="profile"><div class="face"><b></b></div><div><strong id="role"></strong><small id="mode">游戏伙伴</small></div><button id="inspire">换个灵感</button></div>
+    <p id="dialogue" aria-live="polite"></p>
+    <form id="ask"><input id="prompt" aria-label="和伙伴说话" placeholder="问问 AI，接下来怎么玩？" maxlength="120"><button aria-label="发送" type="button">↑</button></form>
+   </div>
+   <button id="world" class="wide">进入 Web Paracraft <span>→</span></button>
+  </aside>
+ </div>
+ <footer><div id="weeks"></div><button id="plan">16 周教学计划 ↗</button></footer>
+</main>
+<dialog id="sheet" aria-labelledby="modalTitle"><div class="sheet-head"><h2 id="modalTitle"></h2><button id="close" aria-label="关闭">×</button></div><div id="content"></div></dialog>
+<div id="notice" role="status" hidden></div>
+<section id="worldPanel" hidden><div class="bar"><strong>Web Paracraft</strong><span id="worldStatus"></span><button id="capture">查看创作变化</button><button id="exitWorld">返回小镇</button></div><div id="game"></div></section>
+</body></html>

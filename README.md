@@ -2,6 +2,8 @@
 
 帕拉卡官方课程源码。下载仓库，打开下列目录内的 `index.html` 即可浏览课程。
 
+- [风屿小镇 · Official AI 社团课](AIClubLessons/index.html) 面向一至九年级。每周 45 分钟，前四周可体验。[16 周教师手册](AIClubLessons/Semester.md) · [联机与存档](AIClubLessons/README.md)
+
 - [山城 AI 探险队](AIExplorerJuniorLessons/index.html) 面向小学一、二年级。10 节绘本互动课，每课 35 分钟，支持教师大屏带班和平板自玩。
 
 - [超级学生 AI 通识课](AIDirectorLessons/README.md) 面向三至九年级，56 课均提供教师与学生入口。
