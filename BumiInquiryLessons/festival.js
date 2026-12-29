@@ -5,6 +5,17 @@
     const channel = 'aichat.external-tool.v1';
     const embedded = parent !== window;
     const stages = ['观察','比较','动手试一试','小布米求助','换个条件','离开前想一想'];
+    // Only the dedicated classroom viewer owns the route in guided mode.
+    if (embedded && location.hash === '#garden/1' &&
+        new URLSearchParams(location.search).get('guided') === 'garden' && window.startGardenGuide) {
+        window.startGardenGuide(channel, lessons.find(row => row.id === 'garden'), stages);
+        return;
+    }
+    const entry = /^#(route|shadow|beat|poster)\/1$/.exec(location.hash);
+    if (embedded && entry && new URLSearchParams(location.search).get('guided') === 'projection' && window.startGardenGuide) {
+        window.startGardenGuide(channel, lessons.find(row => row.id === entry[1]), stages);
+        return;
+    }
     let lesson, page=1, activity, origin, pin=false, compose=false;
     const states=new Map();
     function send(type, args={}) {

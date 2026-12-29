@@ -786,3 +786,54 @@ main#lesson {
   .card, .phase-group, .ov-hero, .worksheet-sheet { box-shadow: none; break-inside: avoid; }
   details { open: true; }
 }
+
+/* Only the opt-in projection is sized by AIChat's available presentation area. */
+body.projected {margin:0;padding:0;background:#f6f8fc;color:#172d49}
+.projected #lesson {width:100%;max-width:none;padding:0;margin:0}
+.deck-page {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch;
+  gap:3.2vw;padding:4vh 4vw;height:100vh;height:100dvh}
+.deck-page :is(figure,figcaption,h2,p) {margin:0;padding:0;line-height:1.4}
+.deck-display,.deck-cues,.deck-sun,.deck-clues {display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:clamp(8px,3vh,34px);min-width:0;min-height:0;line-height:1.36}
+.deck-cues {align-items:flex-start}
+.deck-display {background:#e1ebfa;border-radius:clamp(12px,2vw,35px);text-align:center;overflow:hidden;padding:2vh 1vw}
+.deck-display .deck-sun {height:100%;width:100%}
+.deck-display .deck-sun img {height:85%;max-width:95%;min-height:0;object-fit:contain}
+.deck-display .deck-model {width:90%;height:90%;object-fit:contain}
+.deck-display figcaption {font-size:clamp(14px,min(1.8vw,6.9vh),38px);font-weight:600;color:#304b70}
+.deck-display .deck-word {font-size:min(7.8vw,23vh);color:#274e8a;white-space:pre-line}
+.deck-display .deck-clues span {font-weight:650;font-size:clamp(16px,min(2.5vw,8.3vh),62px);padding:0 2vw}
+.deck-cues h2 {font-size:clamp(19px,min(3.25vw,11.5vh),84px);color:#1e4683}
+.deck-cues p {font-size:clamp(16px,min(2.54vw,8.2vh),64px);font-weight:550;color:#1e3657}
+.deck-measure {height:88%;width:90%;display:flex;align-items:flex-end;gap:12%;border-bottom:3px solid #4c6ba1}
+.deck-measure div {display:grid;place-items:center;background:#2c528f;color:white;width:44%;font-size:min(3vw,10vh);border-radius:.4em .4em 0 0}
+.deck-measure div+div {background:#13645a}
+.deck-views {display:flex;justify-content:center;align-items:center;gap:2vw;width:100%;font-weight:600}
+.deck-views figure {min-width:0;flex:1;display:grid;gap:2vh;justify-items:center;align-items:center}
+.deck-grid {display:grid;width:min(100%,22vw,49vh,calc(57vh * var(--shape,1)));border:1px solid #31658a}
+.deck-grid i {aspect-ratio:1;border:1.5px solid #31658a;background:white}
+.deck-grid .ink {background:#4ea994}
+.projected .deck-demo {width:min(1180px,96vw);margin:auto;padding:10px}
+.projected .deck-focus {color:#173c68;line-height:1.4;font-weight:700;font-size:clamp(18px,min(2.25vw,5vh),52px);text-align:center;padding:.2em .5em .5em}
+.projected .deck-interaction {width:100%;min-width:0}
+.projected .deck-demo :is(.demo-head strong,.demo-status,.demo-controls button) {font-size:clamp(16px,1.54vw,38px);line-height:1.35}
+.projected .deck-demo .demo-canvas-wrap :is(svg,canvas) {max-height:52vh;object-fit:contain}
+@media(min-aspect-ratio:5/4) {
+  .projected .deck-demo {width:98vw;max-width:none}
+  .projected .demo-panel:has(>.demo-canvas-wrap) {display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:1.4vh 1.8vw;align-content:center}
+  .projected .demo-panel:has(>.demo-canvas-wrap) > * {grid-column:2;margin:0;align-self:center}
+  .projected .demo-panel:has(>.demo-canvas-wrap) > .demo-canvas-wrap {grid-column:1;grid-row:1/9;align-self:center}
+  .projected .deck-demo .demo-canvas-wrap :is(svg,canvas) {max-height:73vh;width:auto;max-width:100%;margin:auto}
+}
+.projected .deck-demo button {min-height:48px;min-width:48px;touch-action:manipulation}
+@media(max-aspect-ratio:5/4) {
+  .deck-page {grid-template-columns:100%;grid-template-rows:minmax(0,1.1fr) minmax(0,1fr);padding:2vh 4vw;gap:2vh}
+  .deck-display,.deck-cues,.deck-sun,.deck-clues {gap:1.6vh}
+  .deck-display .deck-word {font-size:min(13vw,14.5vh)}
+  .deck-display .deck-clues span {font-size:min(5.6vw,4.9vh)}
+  .deck-cues h2 {font-size:min(7.4vw,6.1vh)}
+  .deck-cues p {font-size:min(5.6vw,4.8vh)}
+  .deck-measure div {font-size:min(6vw,6vh)}
+  .deck-grid {width:min(100%,36vw,14vh)}
+  .deck-display figcaption {font-size:min(4.2vw,3.3vh)}
+}

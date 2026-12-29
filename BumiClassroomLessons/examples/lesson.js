@@ -48,6 +48,15 @@
 
   const hashFor = n => '#p' + n;
 
+  // Explicit student-only mode. Do not mount the teacher workbench or its bridge.
+  if (embedded && location.hash === '#p1' && new URLSearchParams(location.search).get('guided') === 'projection') {
+    const script = document.createElement('script');
+    script.src = 'projection.js';
+    script.onload = () => window.startClassroomProjection(lesson, main, channel, speakText);
+    document.head.append(script);
+    return;
+  }
+
   function renderTopbar() {
     const existing = document.querySelector('.topbar');
     const subjects = [

@@ -887,6 +887,8 @@ dialog.lightbox::backdrop {
 }
 
 @media (max-width: 960px) {
+  .sec-nav { gap: 3px; }
+  .sec-nav a { padding-inline: clamp(2px, 2vw - 12px, 6px); }
   .hero-card, .scene-pair, .video-gallery, .archive .video-gallery:has(:nth-child(2):last-child), .teacher-guide ol, .sandbox-demo, .curricula-grid, .examples-grid {
     grid-template-columns: minmax(0, 1fr);
   }

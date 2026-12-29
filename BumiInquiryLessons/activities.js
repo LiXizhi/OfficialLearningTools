@@ -1,5 +1,5 @@
 // All coordinates and labels come from this lesson's own data.
-window.createActivity = function createActivity(id, page, state) {
+window.createActivity = function createActivity(id, page, state, guidedGarden) {
     const demo = document.getElementById('demo');
     const value = document.getElementById('value');
     const controls = document.getElementById('controls');
@@ -24,6 +24,15 @@ window.createActivity = function createActivity(id, page, state) {
         input.value=state.n;
         input.oninput=()=>{state.n=input.valueAsNumber;draw();};
         l.append(input); controls.append(l);
+        if(document.documentElement.classList.contains('festival-guide')){
+            const adjust=(delta)=>{
+                input.value=String(Math.max(low,Math.min(high,state.n+delta)));
+                state.n=input.valueAsNumber;
+                draw();
+            };
+            button('− '+step,()=>adjust(-step));
+            button('+ '+step,()=>adjust(step));
+        }
     }
     function choices(labels, name, draw) {
         const keys = labels.map((label,i)=>button(label,()=>{
@@ -40,8 +49,13 @@ window.createActivity = function createActivity(id, page, state) {
     if(id==='garden'){
         const half=page===6?8:10;
         state.n??=[0,2,2,3,2,4,2][page];
+        const maxWidth=page===5?4:half/2;
+        const measure=(width=state.n)=>({
+            width, length:half-width, area:width*(half-width), perimeter:half*2
+        });
+        if(guidedGarden)return guidedGarden({state,measure,maxWidth});
         function plot(cx,cy,n,u) {
-            const m=half-n, x=cx-m*u/2,y=cy-n*u/2;
+            const m=measure(n).length, x=cx-m*u/2,y=cy-n*u/2;
             let s='<rect x="'+x+'" y="'+y+'" width="'+(m*u)+'" height="'+(n*u)+'" fill="#b7d4a5"/>';
             for(let i=0;i<=m;i++)s+=line(x+i*u,y,x+i*u,y+n*u,'#27705b',i===0||i===m?5:1.6);
             for(let i=0;i<=n;i++)s+=line(x,y+i*u,x+m*u,y+i*u,'#27705b',i===0||i===n?5:1.6);
@@ -52,12 +66,12 @@ window.createActivity = function createActivity(id, page, state) {
             status('每个小方格代表 1 平方米');
         }else{
             function draw(){
-                const n=state.n,m=half-n;
+                const {width:n,length:m,area,perimeter}=measure();
                 scene(plot(313,176,n,Math.min(52,470/m)),m+' 米 × '+n+' 米');
-                status('围栏 '+half*2+' 米'+(state.reveal?'　面积 '+n*m+' 平方米':'　每格 1 平方米'));
+                status('围栏 '+perimeter+' 米'+(state.reveal?'　面积 '+area+' 平方米':'　每格 1 平方米'));
                 show.textContent=state.reveal?'隐藏面积':'核对面积';
             }
-            slider(1, page===5?4:half/2, 1,'调整短边长度（米）',draw);
+            slider(1, maxWidth, 1,'调整短边长度（米）',draw);
             const show=button('核对面积',()=>{state.reveal=!state.reveal;draw();});
             draw();
         }
