@@ -1,5 +1,6 @@
-import {lessons, labels, facilities, activityForPage, hintForChoice, askingTeacher} from './lessons.js';
+import {lessons, labels, facilities, activityForPage, askingTeacher} from './lessons.js';
 import {openWorld, isLoopback} from './engine.js';
+import {englishView,englishAction} from './english_view.js';
 
 // A standalone OfficialLearningTools checkout can preview the worlds and sibling H5 decks.
 // Only the course mounted under AIChat has the same-origin tutor bridge.
@@ -21,6 +22,19 @@ const live=()=>room?.status?.state==='running';
 const paused=()=>room?.status?.state==='paused';
 const touch=()=>{lastActivity=Date.now();};
 const actorName=key=>room.lesson.names[key] || labels[key] || key;
+const english=()=>room?.lesson===lessons.en;
+const study=englishView(ui,{touch,notice,guide,replay(){
+    const last=room.lastReply;
+    if (!last || !voiceId || !live() || busy) return;
+    speaking=last.role;
+    call('speak',{voiceId,text:last.text,speaker:last.role}).catch(e=>{speaking='';notice(e.message);});
+}});
+function guide() {
+    if (!english() || !room.guided || !room.position || paused()) return;
+    const key=room.stage===8 ? (goal()===4?'B':'A') :
+        [1,2].includes(room.stage)?'desk':room.stage===3?'meeting':room.role;
+    world.visit(key);
+}
 function notice(message) {
     clearTimeout(noticeTimer);
     ui.notice.textContent=message;
@@ -33,6 +47,7 @@ function caption(who,text) {
     ui.line.textContent=text;
     ui.caption.hidden=!text;
     ui.caption.scrollTop=0;
+    if (english()) controls();
 }
 function renderClock() {
     const s=room.status;
@@ -54,8 +69,10 @@ function controls() {
     ui.voice.textContent=voiceId?'关麦':'开麦';
     ui.voice.classList.toggle('live',!!voiceId);
     ui.voice.disabled=ui.lang.disabled=!live();
-    ui.help.disabled=ui.send.disabled=!live() || busy;
-    ui.answer.disabled=!live();
+    const selfPractice=english() && !done && !live() && !paused();
+    ui.help.disabled=!live() || busy;
+    ui.send.disabled=(!live() && !selfPractice) || busy;
+    ui.answer.disabled=!live() && (!selfPractice || busy);
     ui.answer.placeholder=live() ? (busy?'正在思考…':'对 '+actorName(room.role)+' 说…') : '连接私教后可打字或开麦';
     ui.previous.disabled=busy || paused() || room.stage===0 || done;
     ui.next.disabled=busy || paused() || room.stage===room.lesson.route.length-1 || done;
@@ -63,6 +80,7 @@ function controls() {
     ui.slideNext.disabled=ui.next.disabled;
     ui.jump.disabled=!room.position || paused();
     ui.face.disabled=!room.position?.zone || paused() || (ui.face.dataset.role==='teacher' && room.position.guide!==[4,15,27,38][room.position.zone-1]);
+    study.controls({live:live(),paused:paused(),busy,voice:voiceId,done});
     renderClock();
 }
 function route() {
@@ -87,7 +105,9 @@ function route() {
     ui.actions.replaceChildren();
     if (zone && !paused()) for (const key of room.lesson.actions[zone-1]) {
         const button=document.createElement('button');
-        button.textContent=actorName(key);
+        button.textContent=english()?englishAction(key,room.selected):actorName(key);
+        button.title=actorName(key);
+        if (english() && facilities.includes(key)) button.setAttribute('aria-pressed',String(room.selected.includes(key)));
         button.dataset.action=key;
         button.onclick=()=>{touch();world.pick(key);};
         ui.actions.append(button);
@@ -95,14 +115,22 @@ function route() {
     if (room.lesson===lessons.en && page===8 && pos && !paused()) {
         const visit=document.createElement('button');
         visit.textContent=zone===4?'去看 A →':'去看 B →';
-        visit.onclick=()=>{room.rentalStop=zone===4?3:4;world.jump();};
+        visit.onclick=()=>{
+            touch();
+            room.rentalStop=zone===4?3:4;
+            study.scene();
+            route();
+            if (room.guided) guide(); else world.jump();
+        };
         ui.actions.append(visit);
     }
-    const choices=room.selected.filter(k=>!room.lesson.names[k]).map(actorName);
+    const choices=room.selected.filter(k=>!room.lesson.names[k] &&
+        (!english() || (page===4 && facilities.includes(k)) || (page===8 || page===9) && ['A','B'].includes(k))).map(actorName);
     ui.choices.textContent=choices.length?'已选　'+choices.join(' → '):'';
     controls();
 }
 async function slide() {
+    study.stop();
     const page=step()[0];
     const path=room.lesson.id+'/slides/slide-'+String(step()[0]).padStart(2,'0')+'.html';
     const local='../LanguageTutorLessons/'+path;
@@ -118,11 +146,15 @@ function changeStage(index) {
     room.stage=index;
     room.rentalStop=0;
     room.role=step()[4] || 'teacher';
+    room.displayRole=null;
+    if (english() && (!busy || !turn?.done)) room.lastReply=null;
     room.helped=false;
     room.hinted=false;
     touch();
     awaySince=0;
+    study.scene();
     route();
+    guide();
     if (!ui.board.hidden) slide();
 }
 function observe(key) {
@@ -140,9 +172,15 @@ function observe(key) {
         room.selected=room.selected.filter(k=>facilities.includes(k) && k!==key).slice(-2);
     } else room.selected=room.selected.filter(k=>k!==key && !(['A','B'].includes(key) && ['A','B'].includes(k)));
     room.selected=[...room.selected,key].slice(-5);
+    room.displayRole=null;
+    if (english()) {
+        study.scene(key);
+        if (room.guided) world.face(key);
+    }
     route();
     if (!live()) {
-        const sample=['A','B'].includes(key)?hintForChoice([key]):key.startsWith('photo')?
+        if (english()) return;
+        const sample=key.startsWith('photo')?
             '「'+actorName(key)+'」对葵来说意味着什么？试着用「にとって」说一句。':step()[3];
         caption('情境练习 · '+actorName(key),sample);
     } else {
@@ -155,6 +193,7 @@ function mount() {
     world?.close();
     room.position=null;
     ui.loading.hidden=false;
+    ui.loading.classList.remove('failed');
     ui.retry.hidden=true;
     ui.loadText.textContent='正在连接 WebParacraft…';
     ui.runtime.textContent='连接中…';
@@ -170,6 +209,7 @@ function mount() {
     ui.viewport.append(frame);
     world=openWorld(frame,room.lesson===lessons.ja,{
         engine:local=>ui.runtime.textContent=local?'本地 · 8088':'在线引擎',
+        unconfirmedMode:()=>{switching=false;notice('画面切换尚未确认，正在检查场景');},
         display:(status,requested)=>{
             if (switching && requested===null) return;
             switching=false;
@@ -189,6 +229,7 @@ function mount() {
         },
         loading:message=>ui.loadText.textContent=message,
         error:message=>{
+            ui.loading.classList.add('failed');
             ui.loading.hidden=ui.retry.hidden=false;
             ui.loadText.textContent=message;
             ui.realWorld.disabled=true;
@@ -201,8 +242,10 @@ function mount() {
             ui.loading.hidden=true;
             if (!room.position || pos.x!==room.position.x || pos.z!==room.position.z || pos.guide!==room.position.guide) {
                 if (!room.position || pos.x!==room.position.x || pos.z!==room.position.z) touch();
+                const arrival=!room.position;
                 room.position=pos;
                 route();
+                if (arrival && room.stage!==0) guide();
             }
             events.forEach(observe);
         },
@@ -219,6 +262,7 @@ function call(action,extra={}) {
 }
 function receive(s) {
     if (s.course && s.course!==room.lesson.id) throw Error('课程已切换，请查看 AIChat');
+    if (s.state==='running' && !live()) study.stop();
     room.status=s;
     room.checkedAt=Date.now();
     if (s.page && s.page!==step()[0]) changeStage(activityForPage(room.lesson.route,room.stage,s.page));
@@ -296,7 +340,10 @@ function onTurn(m) {
     const text=m.text.replace(/\[WB[：:][^\]]*\]/giu,'').trim();
     if (!text) return;
     room.lastReply={role:turn.role,text};
+    room.displayRole=turn.role;
+    turn.reply=text;
     caption(actorName(turn.role),text);
+    study.reply(text);
     speaking=turn.role;
     if (voiceId) call('speak',{voiceId,text,speaker:turn.role}).catch(e=>{speaking='';notice(e.message);});
     else setTimeout(()=>{if (turn?.id===m.turnId) speaking='';},2200);
@@ -354,14 +401,25 @@ async function say(text,action='say') {
     const requestedHint=action==='hint' || askingTeacher(text);
     const role=requestedHint || start || action==='review' ? 'teacher' : room.role;
     if (requestedHint) room.helped=true;
+    const activity=room.stage,question=room.lastReply?.text,assisted=room.helped;
+    room.displayRole=role;
     turn={role};
     const ok=await command(action,{speaker:role,zone:start?1:room.position?.zone||0,
         selected:start?[]:room.selected,stage:start?0:room.stage,text,help:requestedHint,afterHelp:room.helped && !requestedHint});
     if (ok && start) {
-        room.stage=0;room.rentalStop=0;room.role='teacher';room.selected=[];route();
-        if (room.position) world.jump();
+        room.stage=0;room.rentalStop=0;room.role='teacher';room.selected=[];
+        room.helped=false;
+        study.scene();
+        route();
+        if (room.position) {
+            if (english() && room.guided) guide(); else world.jump();
+        }
     }
-    if (ok && !requestedHint && action==='say') room.helped=false;
+    if (ok && !requestedHint && action==='say') {
+        study.log(question,text,turn.reply,activity,assisted);
+        room.helped=false;
+        study.hints();
+    }
     if (ok && action==='review') room.reviewRequested=true;
     touch();
     if (!ok && text) ui.answer.value=text;
@@ -383,6 +441,8 @@ function enter(key) {
     if (room) return;
     if (!rooms.has(key)) rooms.set(key,{lesson:lessons[key],stage:0,role:'teacher',selected:[],caption:['','']});
     room=rooms.get(key);
+    study.select(room);
+    document.title=room.lesson.level+' · '+room.lesson.title;
     ui.home.hidden=true;
     ui.lesson.hidden=false;
     ui.answer.value=room.draft||'';
@@ -411,6 +471,8 @@ async function leave() {
     if (busy) {mute();return notice('麦克风已关闭，请等本轮回复结束再退出');}
     if (live() && !await pause('课堂已暂停')) return;
     mute();
+    study.select(null);
+    document.title='漫游课堂 · 1v1 语言私教';
     world.close();
     ui.lesson.hidden=ui.drawer.hidden=ui.board.hidden=true;
     ui.slide.removeAttribute('src');
@@ -426,7 +488,7 @@ ui.leave.onclick=leave;
 ui.retry.onclick=mount;
 ui.showSlide.onclick=()=>{touch();if (ui.board.hidden) slide();else ui.board.hidden=true;};
 ui.closeSlide.onclick=()=>{ui.board.hidden=true;touch();};
-ui.chat.onclick=()=>{ui.drawer.hidden=false;touch();};
+ui.chat.onclick=()=>{study.stop();ui.drawer.hidden=false;touch();};
 ui.closeChat.onclick=()=>{ui.drawer.hidden=true;touch();room?.status?refresh():connect();};
 ui.slideNext.onclick=ui.next.onclick=()=>advance(1);
 ui.slidePrev.onclick=ui.previous.onclick=()=>advance(-1);
@@ -434,6 +496,7 @@ ui.jump.onclick=()=>{touch();world.jump();};
 ui.face.onclick=()=>{touch();world.face(ui.face.dataset.role);};
 ui.join.onclick=async()=>{
     touch();
+    study.stop();
     if (paused()) {
         const ok=await command('resume');
         awaySince=0;
@@ -442,7 +505,12 @@ ui.join.onclick=async()=>{
     }
     else if (live()) {await say('','review');controls();}
     else if (!room.status.signedIn) {ui.drawer.hidden=false;await command('login');}
-    else if (room.status.state==='idle') await say('','start');
+    else if (room.status.state==='idle') {
+        const draft=ui.answer.value;
+        ui.answer.value='';
+        await say('','start');
+        if (!live() && !ui.answer.value) ui.answer.value=draft;
+    }
     else ui.drawer.hidden=false;
 };
 ui.pause.onclick=()=>pause('已暂停');
@@ -453,14 +521,18 @@ ui.composer.onsubmit=e=>{
     e.preventDefault();
     if (busy) return;
     const text=ui.answer.value.trim();
+    if (study.submit(text)) return;
     ui.answer.value='';
     say(text);
 };
 ui.answer.oninput=touch;
-window.addEventListener('pagehide',mute);
+window.addEventListener('pagehide',()=>{study.stop();mute();});
+matchMedia('(max-width:760px)').addEventListener('change',()=>{if (english()) guide();});
 document.addEventListener('visibilitychange',()=>{
+    if (document.hidden) study.stop();
     if (document.hidden && voiceId) mute();
 });
+if (['en','ja'].includes(options.get('lesson'))) enter(options.get('lesson'));
 setInterval(()=>{
     if (!room || busy || entering) return;
     const now=Date.now();

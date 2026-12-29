@@ -183,37 +183,62 @@ if campus then
     indoor("dining_table",39,-6,0,"review")
     prop("bench",22,7,1.57,"parent")
 else
-    for i=0,2 do
-        display(1+2*i,-6,"desk","desk_fan")
-        indoor("office_chair",1+2*i,-7,1.57,"desk")
+    local function workstation(x,z,key,device,finish)
+        indoor("desk",x,z,0,key,nil,{finish=finish})
+        indoor(device,x,z,0,key,.75,{active=true,open=true,finish="#445061"})
+        indoor("office_chair",x,z-1,3.14,key,nil,{finish="#527878",armrests=true})
     end
+    for i,device in ipairs({"printer","laptop","desk_fan"}) do
+        workstation(2*i-1,-6,"desk",device,"#e7dfd1")
+    end
+    for i=-1,1 do
+        indoor("bookcase",3+1.2*i,-13,0,"desk",nil,{books=true,finish="#527878"})
+    end
+    indoor("houseplant",6,-9,0,"desk",nil,{height=1.4})
+    indoor("chalkboard",.4,-10,0,"desk")
     indoor("dining_table",15,6,0,"meeting")
     for i=-2,2,2 do indoor("chair",15+i,7,1.57,"meeting") end
-    indoor("sofa",17,-6,1.57,"lounge")
-    indoor("beanbag",14,-6,0,"games")
+    indoor("sofa",17,-6,0,"lounge",nil,{finish="#527878"})
+    indoor("beanbag",12,-6,0,"games",nil,{finish="#e6ab47"})
+    indoor("table_football",14,-6,0,"games")
     indoor("dining_table",13,10,0,"cafeteria")
     display(18,10,"coffeeArea","coffee_maker")
     box(15,0,-13,1,3,5,light)
     box(16,0,-9,2,3,1,light)
-    indoor("sofa",18,-11,1.57,"nursing")
-    indoor("counter",26,6,1.57,"coffee")
-    indoor("coffee_maker",26,6,1.57,"coffee",.94)
+    indoor("sofa",18,-11,0,"nursing",nil,{finish="#ae5463"})
+    indoor("houseplant",16.4,-11,0,"nursing")
+    indoor("floor_lamp",19,-12,0,"nursing")
+    for i=0,2 do indoor("counter",26+1.4*i,6,0,"coffee",nil,{finish="#527878"}) end
+    indoor("coffee_maker",26,6,1.57,"coffee",.94,{finish="#445061",active=true,width=.4,height=.56,depth=.47})
     indoor("fridge",24,6,1.57,"coffee")
-    indoor("coffee_table",28,5,0,"coffee")
-    indoor("chair",29,5,3.14,"coffee")
+    indoor("coffee_table",30,6,0,"coffee")
+    indoor("chair",30,5,3.14,"coffee")
+    -- The café has a striped awning, a timber back bar and a window seat.
+    for i=23,31 do
+        box(i,4,3,1,1,3,i%2==0 and "#bc472a" or "#ffdf9d")
+    end
+    box(23,0,12,9,3,1,"#733e2c")
+    box(24,2,11,7,1,1,"#dfa565")
+    indoor("bookcase",24,10,1.57,nil,nil,{books=true})
+    indoor("houseplant",29,9,0)
+    indoor("sofa",30,8,3.14,"coffee",nil,{finish="#ae5463"})
+    indoor("tea_tray",28,6,0,"coffee",.94)
     -- Low ceiling and tight partitions for the downtown rental.
     box(22,3,-13,10,1,9,"#977d66")
     box(25,0,-12,1,3,5,wood)
     box(29,0,-12,1,3,5,wood)
-    for i=0,3 do display(25+1.45*i,-6,"A","desk_fan") end
+    for i,device in ipairs({"desk_fan","typewriter","printer","laptop"}) do
+        workstation(24.5+1.65*(i-1),-6,"A",device,"#af8055")
+    end
     -- A bright open floor and picture windows in the out-of-town office.
     box(35,1,-14,9,3,1,"window")
     box(35,-1,-13,9,1,9,"#c1dfdc")
     for _,x in ipairs({36,42}) do
-        display(x,-8,"B","desk_fan")
-        indoor("office_chair",x,-9,1.57,"B")
+        workstation(x,-8,"B","laptop","#e7dfd1")
+        indoor("houseplant",x,-11,0,"B",nil,{height=1.4})
     end
-    indoor("sofa",39,-5,1.57,"B")
+    indoor("sofa",39,-6,0,"B",nil,{finish="#608db8"})
+    indoor("coffee_table",39,-4.5,0,"B",nil,{books=true})
 end
 -- Citizens use the same SimCity person recipes and SocialNPC profiles as
 -- WorldVisitors, with lesson-specific roles instead of its generic greeting.
@@ -283,9 +308,28 @@ local function faceCitizen(key)
     local side=z>=bz and 1 or -1
     player:SetBlockPos(x-1,by,z-side)
     actor:SetFacing(math.atan2(side,-1))
-    view(-.50*side,.19)
+    -- The conversation sits to the right. Keep Jessica in view, too.
+    if compact then view(-.785*side,.32)
+    else view(key=="Jessica" and 1.04 or -.50*side,.19) end
 end
-function lesson.update(goal,speaker,active,jump,pick,modeChange,focus)
+-- Walk-up viewpoints on clear floor tiles, looking towards real props.
+-- A camera move must never be reported as the learner selecting an item.
+local shots={
+    desk={2,-2,3,-6}, meeting={13,2,15,6}, lounge={16,-2,17,-6},
+    games={13,-2,14,-6}, cafeteria={12,7,13,10}, coffeeArea={17,7,18,10},
+    nursing={19,-8,18,-11}, coffee={26,3,27,6}, A={26,-2,27,-6}, B={38,-2,39,-7}
+}
+local function lookAt(key)
+    if lesson.actors[key] then return faceCitizen(key) end
+    local shot=shots[key]
+    if campus or not shot then return end
+    local x,_,z=player:GetBlockPos()
+    if zones[key]~=zoneAt(x,z) then return end
+    player:SetBlockPos(bx+shot[1],by,bz+shot[2])
+    view(math.atan2(shot[2]-shot[4],shot[3]-shot[1])+(compact and 0 or .22),compact and .32 or .17)
+end
+function lesson.update(goal,speaker,active,jump,pick,modeChange,focus,narrow)
+    compact=narrow
     if modeChange~=nil then setView(modeChange) end
     if goal then target=goal end
     if speaker and speaker~=lesson.speaker then
@@ -303,9 +347,8 @@ function lesson.update(goal,speaker,active,jump,pick,modeChange,focus)
         guide:SetBlockTarget(nil,nil,nil)
         guide:SetBlockPos(bx+target,by,bz+1)
         view(0,.09)
-    elseif focus then
-        faceCitizen(focus)
     end
+    if focus then lookAt(focus) end
     local gx,gy,gz=guide:GetBlockPos()
     local x,y,z=player:GetBlockPos()
     if active and math.abs(x-gx)<9 and math.abs(z-gz)<8 and gx~=bx+target then

@@ -15,6 +15,8 @@
 | 要改的内容 | 先看这里 |
 | --- | --- |
 | 课次路线、任务、角色、道具 | [lessons.js](lessons.js) 定义 `route` 和 `actions`。[app.js](app.js) 的 `observe` 处理选择，`say` 决定本轮谁说话。英语第 10 页会用两次，不能把活动序号当页码。 |
+| 英语自练与回顾 | [english.js](english.js) 按活动提供问题、分级线索和换场景练习。[english_view.js](english_view.js) 管理查词、听写草稿和两套临时回顾。[english.css](english.css) 只改英语场景。自练文本不发送给 AI，点「开始上课」才使用原有私教流程。 |
+| 英语带路 | `?lesson=en` 直接进街区。`app.js` 的 `guide` 只请求镜头移动。`district.lua` 的 `shots` 用空地坐标和道具坐标构图。只有场景确认的选择可以触发提问。隐藏标签页时停止轮询，超时后不重发选择。 |
 | 场景、写实市民、镜头 | [district.lua](district.lua) 创建只读游戏世界并绑定点击。让课堂角色的 `CanHighlight()` 返回 `false`，避免黄色轮廓导致人物半透明。[engine.js](engine.js) 选择引擎并接收场景事件。 |
 | 教师提示、NPC 追问、语音打断 | [tutor.js](tutor.js) 对接 [tutor_world.js](../../../js/teaching/tutor_world.js) 的 `activityCue` 和 [tutor_world_voice.js](../../../js/teaching/tutor_world_voice.js)。只有学生发言算作答。 |
 | 白板与原始课件 | AIChat 的 [whiteboard_controls.js](../../../skills/school-teacher/tools/whiteboard_controls.js) 控制演示和目录。默认收起左栏，切换模式保留当前练习。原课件见 [课程目录](../LanguageTutorLessons/catalog.json)。 |

@@ -1,0 +1,236 @@
+/* The English street lesson leaves the middle of the view clear for citizens. */
+.english {
+    --ink:#122e35;
+    --mint:#97f0ce;
+    --sea:#007360;
+    --edge:clamp(18px,3vw,56px);
+    --panel:clamp(374px,36vw,510px);
+    color:var(--ink);
+    position:relative;
+    container-type:size;
+}
+.english button {transition:background .16s ease,color .16s ease}
+.english button:focus-visible {outline-offset:1px}
+.english .bar {padding:12px var(--edge);gap:12px;background:#fcfdfb}
+.english #leave {border-radius:50%;height:36px;width:36px;padding:0;margin:0}
+.english .title {max-width:26%;gap:3px}
+.english .title small {color:var(--sea);font-weight:650}
+.english #mode {background:#e7f6ef;color:var(--sea);font-weight:650}
+.english #timer {font:650 15px/1 ui-monospace,monospace}
+.english #join {background:#007560;color:white;padding:11px 21px;border-radius:24px}
+.english #join:enabled:hover,.english #send:enabled:hover {background:#055848}
+.english #join:disabled {background:#e4edea;color:#566d67}
+.english #chat,.english #pause {border:0;background:transparent;color:#405952;padding:7px}
+.english #chat:hover,.english #pause:enabled:hover {background:#ebf4ef}
+#itinerary {display:flex;list-style:none;gap:9px;padding:0;align-items:center;margin:0 auto;color:#6c7979;font:600 13px system-ui}
+#itinerary li {display:flex;gap:9px;align-items:center;white-space:nowrap}
+#itinerary li+li:before {content:'';width:clamp(10px,1.6vw,30px);height:1px;background:#cbdbd5}
+#itinerary li[aria-current] {color:#00745e;font-weight:750}
+#itinerary li[aria-current]:after {content:'';border:3px solid #079373;border-radius:50%;box-shadow:0 0 0 3px #daf6e9}
+.english .stage {background:#304c53;--bottom:clamp(20px,5cqh,64px)}
+.english .stage:before,.english .stage:after {content:'';position:absolute;inset:0;pointer-events:none;z-index:1}
+.english .stage:before {background:linear-gradient(180deg,#09212b53,transparent 25%,transparent 52%,#061d2373 80%,#041c23c9)}
+.english .stage:after {background:radial-gradient(ellipse 62% 50% at 0% 100%,#061d26ac,transparent)}
+.english #loading {background:linear-gradient(100deg,#0b2a3544,transparent),var(--photo) center/cover,var(--art) center/cover;display:block;padding:0}
+.english #loading .loader,.english #loading strong,.english #loadNote,.english #retry {position:absolute;z-index:2;top:24px}
+.english #loading .loader {width:17px;height:17px;left:var(--edge);border-width:2px}
+.english #loading strong {font-size:13px;line-height:18px;left:calc(var(--edge) + 26px);text-shadow:0 1px 6px #051921}
+.english #loadNote {left:calc(var(--edge) + 26px);top:46px;font-size:12px;text-shadow:0 1px 5px black}
+.english #loading.failed .loader,.english #loading.failed #loadNote,.english #loading:not([hidden]) ~ .guide {display:none}
+.english #loading.failed strong {left:var(--edge);max-width:66%;text-align:left}
+.english #retry {top:66px;left:var(--edge)}
+.english .guide {z-index:2;top:18px;left:var(--edge);right:var(--edge);pointer-events:none;color:white;
+    display:flex;gap:8px;align-items:center;min-width:0;padding:0;background:none;border:0;backdrop-filter:none;box-shadow:none}
+.english .guide>* {background:#0c2630d9;backdrop-filter:blur(12px);border:1px solid #fff3;pointer-events:auto;border-radius:22px;height:37px;padding:0 13px;align-items:center}
+.english .guide small,.english #stops {display:none}
+.english #distance {color:var(--mint);font-size:12px}
+.english #follow {display:flex;gap:7px;font-size:12px}
+.english #follow:before {content:'';width:7px;height:7px;border:1px solid #fff9;border-radius:50%}
+.english #follow[aria-pressed=true]:before {background:var(--mint);border-color:var(--mint)}
+.english .guide .navigate {gap:0;padding:0 4px}
+.english .navigate button {background:transparent;border:0;padding:6px 10px;border-radius:18px}
+.english .navigate button:enabled:hover,.english #follow:hover {background:#27545a}
+.english .renderer {margin:0 0 0 auto;color:#dbe5e6;gap:12px;font-size:11px}
+.english #realWorld {color:white;font-size:12px;gap:8px}
+.english #realWorld[aria-pressed=true]:after {background:radial-gradient(circle at 18px 50%,white 5px,transparent 6px) #0db794}
+.english #task {
+    z-index:2;left:var(--edge);bottom:var(--bottom);padding:0;background:none;color:white;
+    width:min(550px,calc(100% - var(--panel) - 3 * var(--edge)));border:0;box-shadow:none;backdrop-filter:none;
+    text-shadow:0 1px 6px #04191e80;
+}
+.english #task .row {gap:9px;flex-wrap:wrap}
+.english #progress {display:flex;align-items:center;gap:10px;width:100%;color:var(--mint);font:700 12px/1.2 system-ui;letter-spacing:.09em}
+.english #progress:before {content:'MISSION';letter-spacing:.16em}
+.english #topic {font-size:clamp(27px,2.8vw,46px);line-height:1.15;letter-spacing:-.035em;margin-right:6px}
+.english .row button:not(#slideNext,#slidePrev) {height:32px;width:32px;border-radius:50%;border-color:#fffa;background:#16313663;padding:0 0 4px;line-height:1}
+.english #task button:disabled {opacity:.48;color:white}
+.english #prompt {margin:10px 0 4px;color:#f6fbfa;line-height:1.55;font-size:15px;font-weight:500;letter-spacing:.02em}
+.english #actions {gap:8px 6px;margin-top:14px}
+.english #actions:empty {display:none}
+.english #actions button {margin:0;color:white;display:flex;align-items:center;gap:8px;padding:9px 14px;border-radius:24px;border-color:#ffffff80;font-size:14px;
+    background:#10292db0;backdrop-filter:blur(12px)}
+.english #actions button:before {content:'';width:6px;height:6px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 3px #9affd636;margin-right:3px}
+.english #actions button[aria-pressed=true],.english #actions button:enabled:hover,.english #task .row button:enabled:hover {background:var(--mint);color:#103536;border-color:var(--mint)}
+.english #actions button[aria-pressed=true]:before {display:none}
+.english #choices {margin-top:10px;color:var(--mint);font-size:13px}
+.english #notice {z-index:4;top:68px;left:var(--edge);border-radius:10px;padding:10px 15px;max-width:60%}
+.english #board {z-index:5;inset:2% 6% 4%}
+#conversation {
+    z-index:2;position:absolute;right:var(--edge);bottom:var(--bottom);width:var(--panel);max-height:calc(100% - 78px - var(--bottom));
+    display:flex;flex-direction:column;gap:15px;background:#fffefaf7;border:1px solid #ffffffc0;border-radius:24px;backdrop-filter:blur(18px);
+    box-shadow:0 16px 52px #071e2933,0 2px 6px #071e2917;padding:21px;color:var(--ink);
+}
+#speakerBar {display:flex;gap:11px;align-items:center}
+#initial {display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#0a7564;color:#d4fff1;font-size:22px;font-weight:700}
+#conversation[data-role=Jenna] #initial {background:#be562a;color:#fff7dc}
+#conversation[data-role=Jessica] #initial {background:#565497;color:#eeeefe}
+#speakerBar div {margin-right:auto;min-width:0}
+#who {font-size:16px;font-weight:750}
+#identity {display:block;color:#637470;font-size:12px;margin-top:3px}
+#conversation.waiting #initial {animation:respond 1.3s ease infinite}
+@keyframes respond {50%{box-shadow:0 0 0 6px #13846a26}}
+#conversation button,#conversation select {background:none;font-size:13px;font-weight:600;color:#376159;border:0;border-radius:9px;padding:8px}
+#conversation button:hover,#conversation select:hover {background:#e3f2e9}
+#conversation .phrase {display:inline;white-space:normal;color:inherit;padding:0;font:inherit;letter-spacing:inherit;text-align:inherit;border-radius:3px;
+    text-decoration:underline dotted #239f83 2px;text-underline-offset:4px}
+#conversation .phrase:hover {color:var(--sea)}
+#conversation #carryOn {margin-top:10px;background:#d7f5e7;color:#076557}
+#echo {font-size:14px;color:#4e6765;margin:0 0 9px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#meaning {font-size:14px;line-height:1.55;color:#076557;margin:10px 0 2px}
+#vocab {padding:0 24px;display:flex;gap:6px;flex-wrap:wrap;max-height:16dvh;overflow-y:auto}
+#vocab:not(:empty) {padding-bottom:15px}
+#vocab button {background:#e3f3ec;border:0;border-radius:12px;padding:7px 12px;font-size:14px;color:#076557;white-space:normal}
+#journal {max-height:90dvh}
+#journal[open] {display:flex;flex-direction:column}
+#journal #entries {min-height:90px}
+#notes {display:flex;gap:6px;align-items:center}
+#notes svg {width:17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round}
+#conversation #count {font-size:12px;font-weight:700}
+#dialogue {overflow:auto;overscroll-behavior:contain;min-height:40px;overflow-wrap:anywhere}
+#question,.english #caption {font-size:clamp(19px,1.5vw,24px);font-weight:550;line-height:1.37;letter-spacing:-.018em}
+.english #caption {position:static;width:auto;max-height:none;background:none;color:inherit;box-shadow:none;border:0;padding:0;backdrop-filter:none}
+#hint,#feedback {margin-top:12px;padding:10px 13px;background:#e8f5ed;color:#12634f;font-size:14px;line-height:1.6;border-radius:10px}
+#feedback {background:#fff1d6;color:#834619}
+#support {display:flex;align-items:center;border-top:1px solid #142b3414;padding-top:9px;gap:3px;flex-wrap:wrap}
+#support #showSlide {padding-left:3px;margin-right:auto}
+#support #clue,#support #help {background:#e7f3ee;color:#076557}
+#support #dictate[aria-pressed=true],#support #voice.live {background:#b04433;color:white}
+#support #voice,#support #dictate {display:inline-flex;align-items:center;gap:6px}
+#support #voice:not(.live) {background:var(--sea);color:white;padding-inline:12px}
+#support #voice:before,#support #dictate:before {content:'';width:14px;height:16px;background:currentColor;
+    mask:url("data:image/svg+xml,%3Csvg width='16' height='18' viewBox='0 0 16 18' xmlns='http://www.w3.org/2000/svg'%3E%3Crect x='5' y='1' width='6' height='10' rx='3'/%3E%3Cpath d='M2 8a6 6 0 0 0 12 0M8 14v3m-3 0h6' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat}
+#conversation #composer {padding:4px 4px 4px 14px;border:1px solid #cbdbd6;gap:4px;background:white;border-radius:15px;margin-top:-7px}
+#conversation #composer:focus-within {border-color:#05876b;box-shadow:0 0 0 3px #05876b16}
+#conversation #answer {border:0;outline:none;background:none;padding:8px 0;font-size:15px}
+#conversation #send {background:var(--sea);padding:11px 16px;border-radius:11px;color:white}
+#conversation #send:disabled {opacity:.55}
+#journal {padding:0;border:0;border-radius:22px;width:min(490px,92vw);background:#fffefa;color:#16302f;box-shadow:0 15px 56px #051e2944}
+#journal::backdrop {background:#09273188;backdrop-filter:blur(5px)}
+#journal header {padding:18px 23px 0;display:flex;align-items:center;justify-content:space-between;font-size:20px}
+#dismiss {border:0;background:transparent;padding:2px 10px;font-size:24px}
+#journal #scope {padding:12px 23px 18px;color:#52706c;font-size:13px}
+#entries {padding:0 24px;max-height:60dvh;overflow:auto;list-style:none;line-height:1.5;overflow-wrap:anywhere}
+#entries li {border-top:1px solid #d7e6de;padding:18px 0}
+#entries small {display:block;color:var(--accent);font-weight:bold}
+#entries p {margin:7px 0;color:#526864;font-size:15px}
+#entries strong {display:block;padding:9px 13px;background:#e1f4e9;border-radius:12px}
+@media(max-width:1100px){
+    #itinerary {display:none}
+    .english .bar {gap:8px}
+    #conversation {padding:16px}
+    #conversation button,#conversation select {padding:7px 6px}
+    .english #topic {font-size:26px}
+}
+@media(max-width:900px){
+    .english .guide>div:first-of-type,.english #runtime {display:none}
+    .english .guide .navigate button {padding:6px 8px}
+    .english #topic {font-size:23px}
+    .english #actions button {padding:7px 10px;font-size:13px}
+}
+@media(max-width:760px){
+    .english {--edge:12px}
+    .english #viewport {bottom:min(36cqh,305px)}
+    .english .stage:before {background:linear-gradient(180deg,#09212b33,transparent 25%,#0c273022 34%,#0c2730 62%)}
+    .english .stage {--bottom:10px;display:flex;flex-direction:column;justify-content:end;gap:10px;padding:0 var(--edge) var(--bottom)}
+    .english .bar {padding:8px var(--edge);gap:5px}
+    .english .title {max-width:none;font-size:13px}
+    .english #title {display:none}
+    .english .title small {display:block;font-size:13px}
+    .english #join {font-size:13px;padding:9px 11px}
+    .english #chat,.english #pause {font-size:12px;padding:5px}
+    .english #timer {font-size:13px;margin:0 3px}
+    .english #leave {height:30px;width:30px}
+    .english .guide {top:9px;gap:4px}
+    .english .guide>* {height:33px;padding:0 8px}
+    .english #follow {gap:5px}
+    .english .guide .navigate button {font-size:11px;padding:4px 5px}
+    .english #task,#conversation {position:relative;inset:auto;width:100%;flex:none}
+    .english #task {margin-top:52px;max-height:30%;overflow:auto}
+    .english #task .row {gap:6px}
+    .english #progress {width:auto}
+    .english #progress:before {display:none}
+    .english #topic {font-size:20px;margin-right:auto}
+    .english #prompt {font-size:13px;margin:4px 0}
+    .english #actions {margin-top:6px;gap:4px;flex-wrap:nowrap;overflow:auto;scrollbar-width:thin}
+    .english #actions button {font-size:12px;padding:6px 10px}
+    .english #choices {margin-top:4px;font-size:12px}
+    .english #board {inset:6px}
+    #conversation {padding:13px;gap:9px;border-radius:18px;max-height:min(48%,340px);flex-shrink:1}
+    #conversation:has(#hint:not([hidden]),#feedback:not([hidden]),#meaning:not([hidden])) {max-height:min(61%,380px)}
+    #speakerBar {gap:8px}
+    #speakerBar #initial {font-size:16px;width:32px;height:32px}
+    #speakerBar #who {font-size:15px}
+    #speakerBar #identity {margin:0;font-size:11px}
+    #conversation #composer {margin-top:0;flex-wrap:nowrap;gap:6px;padding:3px 3px 3px 10px}
+    #conversation #answer {flex:1;font-size:16px}
+    #conversation #send {padding:9px 14px}
+    #support {padding-top:4px;gap:2px}
+    #support button,#support select {font-size:12px}
+    #question,.english #caption {font-size:17px}
+    #dialogue {min-height:30px}
+    .english #notice {top:50px;max-width:93%}
+    .english #loading strong {max-width:84%;text-align:left}
+}
+@media(max-height:560px) {
+    .english .stage {--bottom:8px}
+    .english .guide {top:6px}
+    #conversation {padding:10px 13px;gap:6px;max-height:calc(100% - 56px)}
+    #question,.english #caption {font-size:16px}
+    #support {padding-top:1px}
+    #conversation #composer {margin:0}
+    #speakerBar #initial,.english #choices {display:none}
+    #speakerBar #identity {display:none}
+    .english #actions {margin-top:6px}
+    .english #actions button {padding:5px 10px}
+    .english #task {margin-top:0}
+}
+@media(max-width:760px) and (max-height:560px){
+    .english #viewport {bottom:0}
+    .english .guide,.english #progress,.english #prompt {display:none}
+    .english #task {max-height:29%;padding:0}
+    .english .stage {gap:5px}
+    .english #topic {font-size:17px}
+    .english #loading strong {top:6px;font-size:12px}
+    .english #loadNote,.english #loading .loader {display:none}
+}
+@media(min-width:570px) and (max-width:760px) and (max-height:560px){
+    .english .stage {display:block;--panel:47%;padding:0}
+    .english .stage:before {background:linear-gradient(transparent 15%,#0d2d36dc)}
+    .english #task,#conversation {position:absolute;bottom:10px}
+    .english #task {left:12px;width:calc(53% - 36px);max-height:60%;min-height:0}
+    #conversation,#conversation:has(#hint:not([hidden]),#feedback:not([hidden]),#meaning:not([hidden])) {right:12px;width:var(--panel);max-height:calc(100% - 20px)}
+    .english #prompt {display:block}
+    .english .guide {display:flex;right:auto}
+    .english .renderer,.english .guide .navigate button:first-child {display:none}
+    .english #notice {top:48px;max-width:44%;font-size:12px}
+}
+@media(max-width:359px){
+    .english #timer {display:none}
+    .english #notice {font-size:11px;padding:7px 10px;pointer-events:none}
+    #conversation #answer {font-size:14px}
+    #support button,#support select {padding:6px 4px}
+    .english .stage:before {background:linear-gradient(#09212b33,transparent 10%,#0c2730d9 42%,#0c2730 62%)}
+}
+@media(prefers-reduced-motion:reduce){
+    #conversation.waiting #initial,.english .loader {animation:none}
+}

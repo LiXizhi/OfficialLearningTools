@@ -50,8 +50,9 @@ export function openWorld(frame, campus, callbacks, {engine='auto',realWorld=tru
             function end(reply) {
                 clearTimeout(timer);
                 requests.delete(id);
-                if (!reply) return reject(Error('WebParacraft 未响应'));
-                if (!reply.ok) return reject(Error('引擎未开放课堂控制'));
+                if (!reply) return reject(new Error('WebParacraft 未响应',{cause:'timeout'}));
+                if (!reply.ok) return reject(new Error(reply.result?.phase==='runtime'?'场景暂时没有响应':'引擎未开放课堂控制',
+                    {cause:reply.result?.phase}));
                 resolve(reply.result);
             }
             requests.set(id,{end,action});
@@ -59,8 +60,8 @@ export function openWorld(frame, campus, callbacks, {engine='auto',realWorld=tru
                 filename:'emscripten',msgid:seq,msgname:'paracraft-cli',msgdata:{v:1,id,action,params}},origin);
         });
     }
-    async function npl(code) {
-        const response=await rpc('run_npl_code',{code},15000);
+    async function npl(code,timeout=15000) {
+        const response=await rpc('run_npl_code',{code},timeout);
         if (!response?.ok || !response.result) throw Error('场景脚本未完成，请重新进入');
         if (response.result.problem) throw Error(response.result.problem);
         return response.result;
@@ -85,31 +86,47 @@ export function openWorld(frame, campus, callbacks, {engine='auto',realWorld=tru
             'if ParaIO.DoesFileExist("temp/'+name+'/",true) then return {problem="世界重名"} end;'+
             'local p=G.MainLogin.CreateNewWorld.CreateWorld({worldname="'+name+'",title="'+(campus?'Campus':'Office')+
             '",creationfolder="temp/",world_generator="superflat",seed="Walk",inherit_char=true,inherit_scene=true});'+
-            'if p=="'+path.slice(0,-1)+'" then MyCompany.Aries.Creator.WorldCommon.OpenWorld(p,true) end;return {path=p}');
+            'if p=="'+path.slice(0,-1)+'" then MyCompany.Aries.Creator.WorldCommon.OpenWorld(p,true) end;return {path=p}',60000);
         if (opened.path!==path.slice(0,-1)) throw Error('无法创建临时世界');
         callbacks.loading('正在布置街区与市民');
         for (let i=0;i<40;i++) {
             await wait(i===0 ? 2000 : 600);
-            const built=await npl('local expected="'+path+'"; local campus='+campus+'; local realWorld='+Boolean(realWorld)+';\n'+district);
+            const built=await npl('local expected="'+path+'"; local campus='+campus+'; local realWorld='+Boolean(realWorld)+
+                '; local compact='+(!campus && frame.clientWidth<=760)+';\n'+district,90000);
             if (built.built && built.session===path) return;
             if (!built.waiting) break;
         }
         throw Error('世界未能就绪');
     }
     async function tick() {
+        let failures=0;
         while (!closed) {
+            // Chrome can suspend the game frame in another tab. Don't send
+            // repeated NPL commands to a background world.
+            if (document.hidden) {await wait(700);continue;}
             const {stop,speaker,active}=callbacks.direction();
             const args=[goals[stop-1]||4, actors.has(speaker)?'"'+speaker+'"':'""',
                 Boolean(active), jump, picks.has(pick)?'"'+pick+'"':'nil',
-                modeChange===null?'nil':modeChange, actors.has(focus)?'"'+focus+'"':'nil'];
+                modeChange===null?'nil':modeChange, picks.has(focus)?'"'+focus+'"':'nil',!campus && frame.clientWidth<=760];
             const requested=modeChange;
             modeChange=null;
             focus='';
             jump=false;
             pick='';
-            const data=await npl('local w=MyCompany.Aries.Game.LanguageWalk; if w and w.path==GameLogic.GetWorldDirectory() '+
-                'and w.path=="'+path+'" then return w.update('+args.join(',')+') end; return {problem="已离开课程世界"}');
-            if (data.session!==path || closed) return;
+            let data;
+            try {
+                data=await npl('local w=MyCompany.Aries.Game.LanguageWalk; if w and w.path==GameLogic.GetWorldDirectory() '+
+                    'and w.path=="'+path+'" then return w.update('+args.join(',')+') end; return {problem="已离开课程世界"}');
+            } catch(e) {
+                // Only resume polling. Never resend a pick, move or shader change.
+                if (closed || !['runtime','timeout'].includes(e.cause) || ++failures>2) throw e;
+                if (requested!==null) callbacks.unconfirmedMode();
+                await wait(700);
+                continue;
+            }
+            failures=0;
+            if (closed) return;
+            if (data.session!==path) throw Error('已离开课程世界');
             const events=[];
             if (Array.isArray(data.events)) for (const e of data.events) {
                 if (Number.isInteger(e.seq) && e.seq>latest && (picks.has(e.key)||e.key==='board')) {
@@ -119,13 +136,14 @@ export function openWorld(frame, campus, callbacks, {engine='auto',realWorld=tru
             }
             callbacks.display(data.display,requested);
             callbacks.position(data,events);
-            await wait(document.hidden ? 1500 : 350);
+            await wait(350);
         }
     }
     boot().then(tick).catch(e=>{if (!closed) callbacks.error(e.message);});
     return {
         jump(){jump=true; focus='';},
-        face(role){if (actors.has(role)) {focus=role; jump=false;}},
+        visit(key){if (picks.has(key)) {jump=true;focus=key;}},
+        face(key){if (picks.has(key)) {focus=key; jump=false;}},
         setRealWorld(enabled){modeChange=Boolean(enabled);},
         pick(key){if (picks.has(key)) pick=key;},
         close(){
