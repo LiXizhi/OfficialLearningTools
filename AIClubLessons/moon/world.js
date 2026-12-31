@@ -66,8 +66,9 @@ cam:SetField("CameraRotY",math.pi/2)
 cam:SetField("CameraLiftupAngle",0.21)
 return G.Moon03.step(-1,0)`;
 export const pause=ms=>new Promise(resolve=>setTimeout(resolve,ms));
-export async function openScene(frame,stage){
- const name='Moon'+crypto.randomUUID().replaceAll('-',''),path='/temp/'+name+'/';
+export async function openScene(frame,stage,lesson){
+ const whale=lesson==="WhaleMail";
+ const name=(whale?'WhaleMail':'Moon')+crypto.randomUUID().replaceAll('-',''),path='/temp/'+name+'/';
  const url=new URL('/keepwork/online.html',origin);
  url.searchParams.set('cmdline','paracraft://'+encodeURIComponent('protocol="paracraft" themecolor="light" usertoken=""'));
  let seq=0;
@@ -89,7 +90,7 @@ export async function openScene(frame,stage){
     });
  }
  async function run(code){
-   const r=await rpc('run_npl_code',{code},15000);
+   const r=await rpc('run_npl_code',{code},whale?90000:15000);
    if(!r?.ok||!r.result||r.result.problem)throw Error('世界未就绪或已切换，停止取证');
    return r.result;
  }
@@ -98,10 +99,10 @@ export async function openScene(frame,stage){
  stage('正在创建临时世界');await pause(1800);
  const created=await run('local G=MyCompany.Aries.Game;NPL.load("(gl)script/apps/Aries/Creator/Game/Login/CreateNewWorld.lua");'+
    'if ParaIO.DoesFileExist("temp/'+name+'/",true) then return {problem=true} end;'+
-   'local p=G.MainLogin.CreateNewWorld.CreateWorld({worldname="'+name+'",title="Moon Fair",creationfolder="temp/",world_generator="superflat",seed="Walk",inherit_char=true,inherit_scene=true});'+
+   'local p=G.MainLogin.CreateNewWorld.CreateWorld({worldname="'+name+'",title="'+(whale?"Whale Mail":"Moon Fair")+'",creationfolder="temp/",world_generator="superflat",seed="Walk",inherit_char=true,inherit_scene=true});'+
    'if p=="'+path.slice(0,-1)+'" then MyCompany.Aries.Creator.WorldCommon.OpenWorld(p,true) end;return {path=p}');
  if(created.path!==path.slice(0,-1))throw Error('未能创建独立世界');
- stage('正在搭建游园会现场');
+ stage(whale?'正在搭建鲸背小镇':'正在搭建游园会现场');
  const guard='local G=MyCompany.Aries.Game;local B=G.BlockEngine;local player=G.EntityManager.GetPlayer(); local path=GameLogic.GetWorldDirectory();if not (GameLogic.IsStarted and player and path=="'+path+'") then return {waiting=true} end; ';
  return {name,run:code=>run(guard+code)};
 }

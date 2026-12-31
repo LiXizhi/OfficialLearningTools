@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>云上邮局 · 我的巨鲸世界</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0d293e;color:#fff9e7;font:16px/1.6 system-ui,sans-serif}main{width:min(1080px,94vw);margin:4vh auto}header,footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}h1{font-size:clamp(26px,4vw,42px);margin:0}small{color:#ffce79;letter-spacing:.14em}button,a{color:inherit;font:inherit}button{cursor:pointer;border:0;border-radius:24px;padding:10px 26px;background:#ffcb68;color:#162f40;font-weight:700}button:disabled{opacity:.65}figure{margin:18px 0;border-radius:20px;overflow:hidden;position:relative;background:#16415a}img{display:block;width:100%;max-height:59vh;object-fit:cover}figcaption{position:absolute;bottom:0;width:100%;padding:35px 25px 16px;background:linear-gradient(transparent,#102d46dc)}p{color:#c7e5ef;margin:8px 0}iframe{border:none;width:100%;height:100%;background:#0d293e}#game{position:fixed;inset:0 0 54px}#bar{height:54px;padding:6px 14px;background:#0d293e;display:flex;gap:12px;align-items:center}#hint{flex:1;overflow:auto;max-height:46px;font-size:14px}#bar button{font-size:14px;padding:6px 14px}dialog{width:min(92vw,530px);border:none;border-radius:18px;padding:24px;color:#14374b}dialog p{color:inherit}dialog::backdrop{background:#102d46a0}h2{margin:0}a{color:#ffce79}#status{color:#ffdda0}
+</style>
+<main>
+<header><div><small>五年级　/　AI 社团课　·　45 分钟</small><h1>云上邮局 · 我的巨鲸世界</h1></div><button id="start">飞向鲸背　→</button></header>
+<figure><img src="cover.png" alt="木栈桥通往浮空的蓝鲸，鲸背上有红屋顶的钟楼"><figcaption>给鲸腹的小狐狸送一封信，再为它造一条只有你知道的路。</figcaption></figure>
+<footer><div><b>W A S D 移动　·　空格跳跃　·　右键拖动视角</b>
+<p>在线试玩使用临时世界。想保留改造，请先在 Paracraft 中另存为个人世界。</p></div>
+<a href="WhaleMail.zip" download>下载 Paracraft 世界包</a></footer><p id="status" role="status"></p>
+</main>
+<section id="game" hidden><iframe title="Web Paracraft 巨鲸世界" allow="fullscreen;autoplay"></iframe>
+<div id="bar"><span id="hint" role="status">正在连接 Web Paracraft，首次加载可能要一分钟。</span><button id="guide">航线手册</button><button id="record">下载足迹</button></div></section>
+<dialog><h2>小狐狸的航线手册</h2>
+<p>① 点一下游戏画面，按 W 走到栈桥尽头的金色踏板。落地后沿金线左转，下钟楼楼梯。</p>
+<p>② 到狐狸柜台前送信。踩水幕内侧的金砖可再开门。走出水幕穿过金环，趁门还开着跑回来。红色踏板可回到起点。</p>
+<p>③ 找找鲸头、鲸尾和水幕里的三枚邮戳。试着给下一位邮差设计一条秘密通道。</p>
+<p>④ 在编辑模式右键打开柜台旁的代码方块，改动 seconds 后重新运行。也可在 AIChat 的帕拉卡工具里打开自己的世界，请 AI 协助。</p>
+<p>离开前请另存世界。足迹只记录本页观察到的位置和机关状态，不能用来恢复建筑。</p>
+<button id="back">继续探索</button></dialog>
+<script type="module" src="play.js"></script>
+</html>

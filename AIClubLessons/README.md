@@ -1,5 +1,7 @@
 # 风屿小镇 · Official AI 社团课
 
+[五年级 · 云上邮局：我的巨鲸世界](Whale/index.html) · [Paracraft 世界包](Whale/WhaleMail.zip) · [45 分钟教师手册](Whale/README.md)
+
 [进入小镇](index.html)　·　[16 周教师手册](Semester.md)　·　[课堂教学计划](index.html#plan)
 
 五六年级教研示例 [云上邮局](SkyPost/README.md) 提供另一套 16 周项目教案、模拟报告、证据计算与 [批量课程提示词](SkyPost/Prompt.md)。这套样例在本地独立运行，数据不进入个人档案，也不能与首月试点参考包混用。
