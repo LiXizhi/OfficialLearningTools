@@ -6,9 +6,14 @@
 <meta name="referrer" content="no-referrer">
 <title>风屿小镇 · Official AI 社团课</title>
 <link rel="stylesheet" href="club.css">
+<link rel="stylesheet" href="report.css">
 <script defer src="course.js"></script>
+<script defer src="norms.js"></script>
+<script defer src="reference.js"></script>
 <script defer src="island.js"></script>
 <script defer src="growth.js"></script>
+<script defer src="evidence.js"></script>
+<script defer src="report.js"></script>
 <script defer src="studio.js"></script>
 <script defer src="peers.js"></script>
 <script defer src="web-world.js"></script>
@@ -16,13 +21,13 @@
 <body>
 <header>
  <div class="brand"><svg viewBox="0 0 48 48" width="42" aria-hidden="true"><path d="m3 27 21 11 21-11v9L24 47 3 36" fill="#118572"/><path d="M3 27 24 16l21 11-21 11" fill="#91cf58"/><path d="M24 28V3" stroke="#23455a" stroke-width="4" stroke-linecap="round"/><path d="M25 4 43 9 25 17" fill="#ff7651"/></svg><div>风屿小镇<small>Official AI 社团课</small></div></div>
- <nav><button id="map">课程地图</button><button id="album">我的作品</button><button id="report">成长册</button></nav>
+ <nav><button id="moon03">月光 · 第 3 周 ↗</button><button id="moon11">第 11 周 ↗</button><button id="map">课程地图</button><button id="album">我的作品</button><button id="report">成长册</button></nav>
  <button id="archives" title="备份、同步与换设备"><i></i>我的档案 · <span id="status">本机体验</span></button>
 </header>
 <main>
  <div class="heading">
    <div class="headline"><span id="chapter"></span><h1></h1><span class="time">45 分钟</span></div>
-   <div class="actions"><button id="pair">同桌联机</button><button id="save" class="primary">保存作品</button></div>
+   <div class="actions"><label id="autoSetting" hidden title="本机记住选择。每周首次完成时，将关键操作、场景摘要和本周活动规则交给当前模型。"><input type="checkbox" id="autoReview">AI 自动整理<small>每周首次完成时 · 消耗模型用量</small></label><button id="pair">同桌联机</button><button id="save" class="primary">保存作品</button></div>
  </div>
  <div class="layout">
   <section class="play">

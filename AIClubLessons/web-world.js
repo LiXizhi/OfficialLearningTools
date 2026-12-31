@@ -181,3 +181,12 @@ G.ClubLayout={path=path,changes=function()
     return count
 end}
 return {built=true}`;
+
+// The existing course remains in its opaque sandbox. Play runs in its own tab.
+for(const week of ['03','11'])$('#moon'+week).onclick=()=>{
+    const visit=crypto.randomUUID();
+    if(connected&&hosted&&account)post('tool:club',{op:week==='03'?'moon-watch':'moon11-watch',session,visit});
+    const link=document.createElement('a');
+    link.href=new URL((week==='03'?'moon':'moon11')+'/index.html#'+visit,location.href);
+    link.target='_blank';link.rel='noopener noreferrer';link.click();
+};

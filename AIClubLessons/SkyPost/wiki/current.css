@@ -1,0 +1,34 @@
+.now #sheet{max-width:879px;font-size:16px;line-height:1.94}
+.now article p{margin:15px 0}
+.now .stage-now{margin:17px 0;padding:15px 20px;background:#eff8f5;border-radius:0 10px 10px 0;border-left:4px solid #108272;color:#183f40;font-weight:550;line-height:1.85}
+.now .stage-now strong{display:block;margin-bottom:4px;font-size:14px;color:#05695f}
+.now .priority{padding:9px 0 12px 83px;border-bottom:1px solid #ecf0f3;position:relative;color:#2e465b}
+.now .priority strong{position:absolute;top:11px;left:0;font-size:14px;color:#206b65}
+.now .p3 strong{color:#a14b24}
+.now .p4 strong{color:#384f8f}
+.now article h2{font-size:21px;line-height:1.55;margin:32px 0 10px;scroll-margin-top:85px}
+.now article blockquote{font-size:17px;color:#124d4c;line-height:1.9;padding:15px 22px}
+.now .review-guide{border:1px solid #dce7eb;padding:6px 14px;border-radius:9px;margin-top:19px;background:#f9fbfc}
+.now .review-guide summary{font-size:14px;font-weight:600;color:#456378;cursor:pointer}
+.now .review-guide button{display:block;padding:5px 10px;text-align:left;font-size:14px}
+.now article .link{white-space:normal;font-size:14px}
+@media(max-width:620px){
+ .now #sheet{font-size:15px;line-height:1.84}
+ .now .priority{padding:9px 0 10px}
+ .now .priority strong{position:static;margin-right:5px}
+ .now .stage-now{padding:12px 14px}
+ .now article h2{font-size:19px}
+ .now article blockquote{font-size:15px}
+ .now #compare svg{margin:0;width:100%}
+}
+.now #compare svg{max-height:334px}
+.now #compare ~ .scroller table{font-size:14px;white-space:normal;line-height:1.55}
+.now #compare ~ .scroller :is(td,th):nth-child(-n+2){white-space:nowrap;width:1%}
+.now #compare ~ .scroller td .link{white-space:nowrap;width:max-content;max-width:none}
+.now #compare ~ .scroller td:nth-child(3){color:#11685f}
+.now #compare ~ .scroller td:last-child{color:#8a4a25}
+@media(max-width:620px){
+ .now #compare ~ .scroller table{font-size:13px}
+ .now #compare ~ .scroller :is(td,th){padding:8px 4px}
+ .now #compare ~ .scroller td .link{font-size:12px;padding:0 3px}
+}

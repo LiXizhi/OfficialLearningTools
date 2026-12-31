@@ -1,0 +1,39 @@
+{
+  "version": "club-observation/1",
+  "course": "moon",
+  "schema": "club/moon/2",
+  "tasks": [
+    {
+      "task": "E03",
+      "rule": "gate/1",
+      "axis": "英语",
+      "strand": "表达",
+      "goal": "第三声铃后开门",
+      "sources": [
+        "ui",
+        "engine"
+      ],
+      "decision": "英文纸条",
+      "readback": "门洞 12 格空气数",
+      "counter": "照抄或粘贴示例",
+      "variant": "改变干扰灯（待接入）",
+      "pair": "E11"
+    },
+    {
+      "task": "E11",
+      "rule": "stage/1",
+      "axis": "英语",
+      "strand": "理解",
+      "goal": "Keep the stage dark until the drum stops.",
+      "sources": [
+        "ui",
+        "engine"
+      ],
+      "decision": "灯色及点亮条件",
+      "readback": "舞台 12 格灯列、停鼓信号",
+      "counter": "只按固定拍数或看过提示",
+      "variant": "鼓声从三拍改为五拍",
+      "pair": "E03"
+    }
+  ]
+}

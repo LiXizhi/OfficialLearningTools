@@ -1,0 +1,19 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer">
+<title>听铃开门 · 月光游园会</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101f32;color:#f2f7ff;font:16px/1.6 "Microsoft YaHei",sans-serif}header,main,.line{display:flex;gap:14px;align-items:center}header{height:70px;padding:0 22px;justify-content:space-between;border-bottom:1px solid #ffffff24}h1{font-size:20px;margin:0}small,#saved{color:#b9d2df;font-size:13px}main{height:calc(100dvh - 70px);align-items:stretch;gap:0}section{flex:1;min-width:0;position:relative}iframe{width:100%;height:100%;border:0;display:block}aside{width:333px;padding:22px;overflow:auto;background:#172c43}.tag{font-size:12px;color:#f7cb78;letter-spacing:2px}h2{margin:4px 0;font-size:26px}p{margin:8px 0 18px}button,input{font:inherit;border:0;border-radius:9px;padding:10px 14px}button{cursor:pointer;background:#2e4b65;color:white}button:disabled{opacity:.56;cursor:wait}#try{background:#ffcc68;color:#2c2431;width:100%;font-weight:700;margin:12px 0}input{width:100%;background:#f6f6ea;color:#222f3e;margin-top:6px}label{font-size:14px}#report{font-size:14px}#lamps{display:flex;gap:12px;margin:18px 0}i{flex:1;height:9px;border-radius:8px;background:#405872}i.on{background:#ffcc68;box-shadow:0 0 10px #fb9c37}#state{color:#a2edda}details{font-size:14px;color:#d6e4ef;margin:12px 0}summary{cursor:pointer}dialog{width:min(780px,95%);border:0;border-radius:16px}dialog::backdrop{background:#0c192cb8}pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:60vh;overflow:auto}#runs{padding-left:22px;font-size:14px;color:#dbebfe}hr{border:0;border-top:1px solid #ffffff33;margin:20px 0}#sync{width:auto}
+@media(max-width:800px){header{padding:8px;height:auto}h1{font-size:16px}main{display:block;height:auto}section{height:52dvh}aside{width:auto}#saved{font-size:12px}.line{gap:4px}}
+</style>
+<header><h1>☾　月光游园会　<small>第 03 周</small></h1><div class="line"><span id="saved">临时世界</span><button id="report" disabled>查看记录</button></div></header>
+<main><section><iframe title="Web Paracraft 游园会" allowfullscreen referrerpolicy="no-referrer"></iframe></section>
+<aside><div class="tag">给守门人的委托</div><h2>听铃开门</h2><p>门外的朋友要等到第三声铃响完才能进来。你会给守门人留一句什么话？</p>
+<form><label>英文留言牌<input id="note" autocomplete="off" spellcheck="false" maxlength="80" placeholder="给守门人写一句话"></label>
+<details id="hint"><summary>看看守门人读得懂的句型</summary>Open the gate. （立即）<br>Open the gate after the first bell. （第一声后）<br>可换成 second 或 third。</details>
+<div id="syncRow" hidden><label><input type="checkbox" id="sync"> 将本局记录同步到个人第二大脑</label></div>
+<button id="try" disabled>交给守门人</button></form>
+<div id="lamps"><i></i><i></i><i></i></div><p id="state" role="status">正在启动 Web Paracraft…</p>
+<small>点进世界，按 W 向前走。开门后试着穿过去，也可以换一句话再试。</small>
+<hr><small>本局留言与门洞读数自动整理，只记录本课关键动作。页面关闭前可下载，3D 世界需另存。</small><ol id="runs"></ol>
+</aside></main>
+<dialog><div class="line"><strong>第三层 · 原始记录</strong><button id="download">下载 Markdown</button><button id="close">关闭</button></div><pre></pre></dialog>
+<script type="module" src="main.js"></script></html>

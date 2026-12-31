@@ -23,6 +23,7 @@ const closeSheet=()=>$('#sheet').close();
 $('#close').onclick=closeSheet;
 $('#sheet').addEventListener('click',e=>{if(e.target===$('#sheet')&&e.clientX<$('#sheet').getBoundingClientRect().left)closeSheet()});
 function log(kind,detail=''){
+    if(!visiting)ClubNorms.record(state,kind,room?.live===true);
     let last=state.events.at(-1);
     if(kind==='edit'&&last?.kind==='edit'&&last.w===state.week&&last.detail===detail){last.count++;last.at=Date.now();return}
     state.events.push({kind,detail:clean(detail),w:state.week,at:Date.now(),count:1});
@@ -31,7 +32,7 @@ function log(kind,detail=''){
 function persist(mark=true){
     if(visiting){$('#status').textContent='副本 · 仅此页';return Promise.resolve()}
     if(mark){state.updated=Date.now();dirty=true}
-    const data=JSON.stringify({...personalState(),checkpoint});
+    const data=JSON.stringify({...personalState(),checkpoint,autoLocal:autoEnabled,localReference:referencePack});
     writing=writing.then(async()=>{
         try{
             if(embedded)await request('save',{value:data});else localStorage.setItem(localKey,data);
@@ -46,9 +47,13 @@ function start(raw,storage=true){
         if(raw){
             state=asClub(JSON.parse(raw));
             checkpoint=Number.isSafeInteger(state.checkpoint)?state.checkpoint:0;
-            delete state.checkpoint;
+            autoEnabled=quietReviews&&state.autoLocal===true;
+            try{if(state.localReference)referencePack=ClubNorms.reference(state.localReference)}catch{referencePack=null}
+            delete state.localReference;
+            delete state.checkpoint;delete state.autoLocal;
         }
     }catch{storage=false;showMessage('档案读取失败，请先检查备份')}
+    setupEvidence();
     if(!hosted)$('#prompt').placeholder='离线体验 · 点箭头换灵感';
     $('#status').textContent=!storage?'临时体验':account?'账号本机':embedded?'本次会话':'本机体验';
     const n=Number(location.hash.match(/^#week-([1-4])$/)?.[1]);
@@ -122,7 +127,11 @@ for(const [t,name] of Object.entries(tiles)){
 }
 function feedback(text,kind=''){
     $('#feedback').textContent=text;$('#feedback').style.color=kind?'#087665':'';
-    if(kind){log(kind,kind==='buy'?'成交 '+state.price+' 枚':kind==='drive'?'共 '+(route.length-1)+' 格':'');persist()}
+    if(kind){
+        log(kind,kind==='buy'?'成交 '+state.price+' 枚':kind==='drive'?'共 '+(route.length-1)+' 格':'');
+        captureMoment(kind);
+        persist();
+    }
     refresh();
 }
 function play(){
@@ -130,7 +139,8 @@ function play(){
     if(w===3){
         route=routeToShop(state.grid);clearInterval(driveTimer);
         if(!route.length){
-            log('stuck');persist();return feedback('还没连通。找到码头上方的沙色格，从那里横竖铺到任意小店旁边。')
+            if(has(state.grid,'shop')){log('stuck');persist()}
+            return feedback(has(state.grid,'shop')?'还没连通。找到码头上方的沙色格，从那里横竖铺到任意小店旁边。':'还没有终点，先放一间小店吧。')
         }
         step=0;feedback('小车出发了…');
         driveTimer=setInterval(()=>{
@@ -139,7 +149,12 @@ function play(){
         },230);return;
     }
     const tasks=weekTasks(state,w);
-    if(!tasks[0][1]||w!==2&&!tasks[1][1])return feedback('先试试 · '+tasks.find(t=>!t[1])[0]);
+    if(!tasks[0][1]||w!==2&&!tasks[1][1]){
+        if(w===1&&has(state.grid,'home')||w===4&&has(state.grid,'stall')){
+            log(w===1?'landmark':'market');persist();
+        }
+        return feedback('先试试 · '+tasks.find(t=>!t[1])[0]);
+    }
     const key=w===1?'home':w===2?'product':'fair';
     modal(clubWeeks[w-1].title,`<label>${w===1?'家园的名字':w===2?'今天卖什么？':'给集市取名'}<input id="label" maxlength="16" value="${esc(state[key])}"></label>
       ${w===2?'<label>价格（1 至 99 枚贝壳）<input type="number" min="1" max="99" id="price" value="'+esc(state.price)+'"></label><p>小麦带了 6 枚贝壳。</p>':''}
@@ -217,10 +232,12 @@ function saveWork(){
         const {home,price,product,rule,fair,week,grid}=state;
         const work={at:Date.now(),week,title,grid:{...grid},mine:$('#mine').value.trim(),help:$('#help').value.trim(),home,price,product,rule:rule||'',fair};
         state.pid=work.pid=pid;
-        aiOn=!!$('#review')?.checked;state.works.unshift(work);log('save');closeSheet();
+        work.at=nextVersion(state);work.trace=collectTrace(state,work.week,work.at);
+        aiOn=!!$('#review')?.checked;
+        state.works.unshift(work);log('save');closeSheet();
         await persist();showMessage(aiOn?'已加入作品集 · AI 观察中':'已加入作品集');
-        if(aiOn)try{await assess(work)}catch{showMessage('作品已保留，AI 评价未完成。可在作品集中再次尝试。')}
-        if(cloudOn)await syncBrain().catch(err=>showMessage(err.message));
+        if(aiOn)try{await queueReview(work,false)}catch{showMessage('作品已保留，AI 评价未完成。可在作品集中再次尝试。')}
+        if(cloudOn&&state.works.includes(work))await syncBrain().catch(err=>showMessage(err.message));
     };
 }
 $('#save').onclick=saveWork;
@@ -255,7 +272,7 @@ function workPage(w){
     };
     if($('#review'))$('#review').onclick=async e=>{
         e.target.disabled=true;
-        try{await assess(w);growth()}catch{e.target.disabled=false;showMessage('AI 评价未完成，作品仍在。')}
+        try{await queueReview(w,false);if(e.target.isConnected&&$('#sheet').open)growth()}catch{e.target.disabled=false;showMessage('AI 评价未完成，作品仍在。')}
     };
 }
 function again(id,label){
@@ -263,7 +280,7 @@ function again(id,label){
 }
 $('#album').onclick=album;
 let revision=null, syncing=false;
-async function syncBrain(pull=false){
+async function syncBrain(pull=false,silent=false){
     if(peerActive())throw Error('结束联机后可同步个人档案');
     if(syncing)throw Error('正在同步，请稍候');
     syncing=true;
@@ -283,14 +300,15 @@ async function syncBrain(pull=false){
         }
         cloudOn=true;dirty=JSON.stringify(state)!==revision;
         $('#status').textContent=dirty?'本机 · 待同步':'已接续第二大脑';
-        showMessage('已连接 · '+(pull?'读取成功':'保存成功'));
+        if(!silent)showMessage('已连接 · '+(pull?'读取成功':'保存成功'));
     }finally{syncing=false}
 }
 function archives(){
     modal('我的档案',`<p>${visiting?'当前是临时副本，关闭窗口即离开。':embedded&&!account?'当前记录限本次会话。':'本机自动保留课程小岛。'}换电脑前请备份，公用电脑使用后请清理本机记录。独立打开时为本机体验，不识别 AIChat 账号。</p>
         ${hosted?'<div class="panel"><b>个人第二大脑</b><p>只在已绑定自己的私人空间时使用。保存岛屿、关键事实、个人作品与成长笔记。绑定同一云端项目才能在学校与家里接续，本地目录不会自动跨设备。连接后保存作品时继续同步。</p><div class="row"><button id="push">保存到第二大脑</button><button id="pull">读取个人进度</button></div></div>':''}
         <div class="row"><button id="export">导出本机档案</button><button id="import">导入档案</button><input id="pick" type="file" accept="application/json" hidden style="display:none"></div>
-        <p>备份文件包含私人笔记，展示作品时请改用作品集中的展示图。</p><button id="reset">清除本机体验</button>`);
+        <p>备份文件包含私人笔记，展示作品时请改用作品集中的展示图。</p>${referenceControls()}<button id="reset">清除本机体验</button>`);
+    bindReferenceControls();
     if(hosted){
         $('#push').onclick=()=>syncBrain().catch(e=>showMessage(e.message));
         $('#pull').onclick=()=>{if(again('#pull','覆盖本机进度？'))syncBrain(true).catch(e=>showMessage(e.message))};
@@ -303,7 +321,9 @@ function archives(){
             const data=asClub(JSON.parse(await f.text()));
             if(peerActive())return;
             // Imported snapshots are portable examples, never account-verified assessments.
-            state={...data,notes:[],events:[],works:data.works.map(w=>({...w,cite:false}))};delete state.checkpoint;
+            state={...data,notes:[],events:[],moments:[],works:data.works.map(({trace,star,reflection,starText,...w})=>({...w,cite:false,imported:true}))};
+            delete state.checkpoint;delete state.autoLocal;delete state.localReference;delete state.trials;
+            state.importedLayout=true;
             undo=[];redo=[];cloudOn=false;revision=null;checkpoint=0;
             closeSheet();select(state.week);persist();showMessage('已导入创作，外部记录不参与本人评级');
         }catch{showMessage('无法读取档案，当前内容保留')}
@@ -311,7 +331,7 @@ function archives(){
     $('#reset').onclick=()=>{
         if(peerActive())return showMessage('请先结束联机');
         if(!again('#reset','确认清除本机记录？'))return;
-        state=newClub();cloudOn=false;aiOn=false;revision=null;checkpoint=0;undo=[];redo=[];closeSheet();select(1);persist();
+        state=newClub();referencePack=null;cloudOn=false;aiOn=false;autoEnabled=false;setupEvidence();revision=null;checkpoint=0;undo=[];redo=[];closeSheet();select(1);persist();
     };
 }
 $('#archives').onclick=archives;

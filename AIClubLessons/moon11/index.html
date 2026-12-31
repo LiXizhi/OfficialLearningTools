@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer">
+<title>最后一声鼓 · 月光游园会</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.65 "Microsoft YaHei",sans-serif;color:#eef0ff;background:#101830}
+header,nav,.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}header{justify-content:space-between;min-height:68px;padding:12px 24px}
+h1{font-size:20px;margin:0}h1 b{color:#ffcd79}small{font-size:13px;color:#b8c3e0}main{display:grid;grid-template-columns:1fr 350px;height:calc(100dvh - 68px)}
+section{min-width:0;position:relative}iframe{border:0;width:100%;height:100%;display:block}
+aside{background:#1a2443;padding:20px 24px;overflow:auto}h2{margin:0;font-size:25px}
+.tag{font-size:12px;letter-spacing:3px;color:#f9c675}blockquote{margin:10px 0;background:#26365c;color:#ffdfae;padding:13px 16px;border-radius:10px;font:600 21px/1.4 Georgia,serif}
+summary{cursor:pointer}details{color:#bdc7df;font-size:14px}button{cursor:pointer;font:inherit;font-size:14px;border-radius:9px;color:inherit;background:#2b395b;border:1px solid #ffffff14;padding:8px 13px}
+button:disabled{opacity:.52;cursor:wait}button:not(:disabled):hover{border-color:#ffcf88}button[aria-pressed=true]{color:#ffdd9e;border-color:#ffcf88;background:#423744}
+.row button{flex:1;padding:7px 4px;white-space:nowrap}.row{gap:6px}.chip{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px}
+h3{font-size:14px;color:#c2ceee;margin:14px 0 6px}#play{color:#111933;background:#ffcc80;font-size:16px;font-weight:bold;margin:14px 0 8px;width:100%}#state{margin:7px 0;font-size:15px;color:#a2edda}
+#trace{list-style:none;padding:0;margin:10px 0;font-size:13px;color:#cbd5ef}#trace li{padding:5px 0;border-bottom:1px solid #ffffff20}#syncRow{font-size:13px}#beats{display:flex;gap:6px;margin-top:12px}i{flex:1;height:7px;background:#384966;border-radius:10px}i.on{background:#ffcf88}
+dialog{border:0;border-radius:16px;width:min(830px,95vw);color:#132e46}dialog::backdrop{background:#101830a6}dialog button{color:#fff}pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:70vh;overflow:auto;font:14px/1.7 monospace}
+@media(max-width:800px){main{display:block;height:auto}section{height:48dvh}header{padding:9px 12px}aside{padding:16px}h1{font-size:16px}button{padding:5px 9px}}
+</style>
+<header><h1><b>☾　月光游园会</b>　<small>11　/　16</small></h1><nav><small id="saved">临时舞台</small><button id="notes" disabled>本局记录</button></nav></header>
+<main><section><iframe title="Web Paracraft 月光剧场" referrerpolicy="no-referrer" allowfullscreen></iframe></section>
+<aside>
+<div class="tag">灯光师的委托</div><h2>最后一声鼓</h2>
+<blockquote lang="en">Keep the stage dark until the drum stops.</blockquote>
+<details id="hint"><summary>展开中文提示</summary>鼓声停止前，让舞台灯保持熄灭。</details>
+<h3>演出长度</h3><div class="row" id="length"><button data-value="3" aria-pressed="true">三拍</button><button data-value="5">五拍</button></div>
+<h3>第一束光</h3><div class="row" id="color"><button data-value="gold" aria-pressed="true"><span class="chip" style="background:#ffd564"></span>暖金</button><button data-value="pink"><span class="chip" style="background:#ff80ac"></span>玫红</button><button data-value="blue"><span class="chip" style="background:#61d7fc"></span>冰蓝</button></div>
+<h3>哪一刻亮灯？</h3><div class="row" id="cue"><button data-value="second">第二拍</button><button data-value="third">第三拍</button><button data-value="silence">鼓停后</button></div>
+<div id="beats"></div><button id="play" disabled>开始排练</button>
+<p id="state" role="status">正在启动 Web Paracraft…</p>
+<label id="syncRow" hidden><input type="checkbox" id="sync"> 自动更新第二大脑的三层记录</label>
+<ol id="trace"></ol>
+<small>可用 WASD 逛剧场。排练时只记录灯光选择、提示和引擎读数。临时世界需另存。</small>
+</aside></main>
+<dialog><nav><button id="download">下载第三层 Markdown</button><button id="close">关闭</button></nav><pre></pre></dialog>
+<script type="module" src="play.js"></script></html>

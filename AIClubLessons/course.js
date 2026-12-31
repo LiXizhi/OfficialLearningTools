@@ -54,11 +54,23 @@ function asClub(s){
     if(s?.v!==1 || !validGrid(s.grid)|| ![1,2,3,4].includes(s.week)||!Array.isArray(s.works)||!Array.isArray(s.events)||!Array.isArray(s.notes) ||
         s.works.some(w=>!validGrid(w.grid)||!clubWeeks[w.week-1]) || [...s.works,...s.notes,...s.events].some(e=>!e||typeof e!=='object')) throw Error('不是有效的海岛档案');
     const validText=(obj,keys)=>keys.every(k=>typeof (obj[k]??'')==='string'&&(obj[k]??'').length<=180);
-    if(s.works.length>80||s.notes.length>80||s.events.length>480||
-        ![s,...s.works].every(w=>[1,2,3,4].includes(w.week)&&validText(w,['home','rule','fair','product','mine','help','title'])&&Number.isInteger(w.price)&&w.price>=1&&w.price<=99)||
-        s.works.some(w=>!Number.isSafeInteger(w.at))||
-        s.notes.some(n=>!s.works.some(w=>w.at===n.at&&w.week===n.week)||!Array.isArray(n.levels)||n.levels.length!==6||
+    ClubNorms.validateTrials(s.trials);
+    const moments=s.moments??[];
+    if(!Array.isArray(moments)||moments.length>4||moments.some(w=>!validGrid(w?.grid))||
+        new Set(moments.map(w=>w.week)).size!==moments.length)throw Error('无效的成长记录');
+    const sources=[...s.works,...moments];
+    if(s.works.length>80||s.notes.length>84||s.events.length>480||
+        ![s,...sources].every(w=>[1,2,3,4].includes(w.week)&&validText(w,['home','rule','fair','product','mine','help','title','reflection','starText'])&&Number.isInteger(w.price)&&w.price>=1&&w.price<=99)||
+        sources.some(w=>!Number.isSafeInteger(w.at)||w.trace!==undefined&&(!Array.isArray(w.trace)||w.trace.length>26||
+            w.trace.some(e=>!e||e.w!==w.week||!Number.isSafeInteger(e.at)||typeof e.kind!=='string'||typeof e.detail!=='string'||!validText(e,['kind','detail']))))||
+        s.notes.some(n=>!sources.some(w=>w.at===n.at&&w.week===n.week)||!Array.isArray(n.levels)||n.levels.length!==6||
             n.levels.some(i=>!Number.isInteger(i)||i<0||i>6)||!validText(n,['fact','skill','family','next']))||
         s.events.some(e=>!Number.isSafeInteger(e.at)||![1,2,3,4].includes(e.w)||!validText(e,['kind','detail'])))throw Error('不支持的记录');
+    for(const n of s.notes){
+        if(n.mirror){
+            const w=sources.find(w=>w.at===n.at);
+            n.mirror=mirrorFor(n.mirror,w,traceOf(s,w));
+        }
+    }
     return s;
 }

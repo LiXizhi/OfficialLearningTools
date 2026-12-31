@@ -1,0 +1,53 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>最后一声鼓 · 三层写回实测</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f9;color:#132e46;font:15px/1.7 system-ui,"Microsoft YaHei",sans-serif}
+main{max-width:1300px;margin:auto;padding:24px 3% 45px}header,nav,.line{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+h1{font-size:clamp(22px,3vw,32px);margin:5px 0}small{font-size:13px;color:#4a6377}a{color:#106764;text-underline-offset:4px}button,.cta{cursor:pointer;font:inherit;padding:7px 13px;border-radius:8px;border:1px solid #d3e1ea;background:#fff;color:#28455b;text-decoration:none}button.active,.cta{background:#146558;color:white;border-color:#146558}
+nav{justify-content:flex-start;margin:20px 0 14px}.grid{display:grid;grid-template-columns:1.24fr 1fr;gap:16px}.panel,article{background:white;border-radius:14px;border:1px solid #dee6ed;min-width:0;overflow:hidden}
+img{display:block;width:100%}.pad{padding:15px 19px}h2{font-size:18px;margin:0 0 8px}h3{margin:8px 0 5px}p{margin:6px 0 12px}.step{padding:14px 16px;border-bottom:1px solid #e1e8ea;cursor:pointer}.step:last-child{border:none}.step.active{background:#e9f6f2;box-shadow:inset 4px 0 #0c7565}.step b{color:#096458}.step p{margin-bottom:0}
+#timeline{display:flex;gap:6px;margin:10px 0}#timeline span{flex:1;text-align:center;font-size:12px;padding:6px 0;border-radius:6px;background:#243351;color:#eaf3ff}#timeline span.lit{background:#ffe3a7;color:#8b4606}
+article{margin-top:18px;padding:20px 24px}article nav{margin:0}article button{font-size:14px}pre{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.75;background:#f7fafb;padding:15px;border-radius:10px;max-height:520px;overflow:auto}
+#body{font-size:16px;max-width:890px;margin:15px auto}footer{margin-top:18px;display:flex;gap:18px;flex-wrap:wrap}
+@media(max-width:850px){.grid{display:block}.panel{margin-bottom:14px}button,.cta{font-size:13px;padding:6px 9px}article{padding:14px}.step{padding:12px}main{padding:16px 12px}}
+</style>
+<main><header><div><small>PARACRAFT　/　月光游园会　第 11 周</small><h1>最后一声鼓 · 三层记录回看</h1></div><a class="cta" href="http://127.0.0.1:3000/tools/OfficialLearningTools/AIClubLessons/moon11/index.html">进入 Web Paracraft ↗</a></header>
+<small>真实 Web 引擎与 AIChat 本地工作空间。隔离账号自动试玩，未采集真实学生资料，未加入常模。</small>
+<nav id="versions"><button>01　初试</button><button>02　修改后复试</button><button>03　五拍变式</button></nav>
+<div class="grid"><div class="panel"><a id="zoom" target="_blank"><img alt="本轮实测截图"></a>
+<div class="pad"><div class="line"><b>灯列回读 · 每次共 12 格</b><a href="during.png" target="_blank">看亮灯前的舞台</a></div><div id="timeline"></div><small>最右一格为最后一拍结束后单独取得的读数。点击截图可放大。</small></div></div>
+<div class="panel" id="cards"></div></div>
+<article><div class="line"><nav id="layers"><button>能力雷达.md</button><button>英语.md</button><button>第 11 周</button><button>第 3 周</button></nav><div><button id="raw">Markdown 原文</button>　<a id="open">打开文件</a></div></div><div id="body"></div></article>
+<footer><a href="Protocol.md">通用协议</a><a href="Factory.html">批量提示词生成器</a><a href="Expand11.md">第 11 周提示词</a><a href="Week11.md">完整课卡</a><a href="Capture.json">采集声明</a></footer></main>
+<script>
+const data=/*records*/[];
+const $=s=>document.querySelector(s);
+const escape=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+let current=2,layer=1,raw=false;
+const select=(name,i)=>[...$(name).children].forEach((b,n)=>b.classList.toggle('active',i===n));
+function show(){
+ const items=data[current],files=items.map(x=>x.md);
+ const get=(i,k)=>JSON.parse(files[i].split('\n').find(s=>s.startsWith(k+': ')).slice(k.length+2));
+ const facts=get(2,'capture').attempts.at(-1),axis=get(0,'radar').find(x=>x.axis==='英语');
+ select('#versions',current);select('#layers',layer);
+ $('img').src=$('#zoom').href='run'+(current+1)+'.png';
+ $('#timeline').innerHTML=facts.events.filter(x=>x.kind==='probe').map(x=>'<span class="'+(x.data.lights?'lit':'')+'">'+(x.data.stopped?'停鼓':x.data.tick?'第 '+x.data.tick+' 拍':'开场')+'<br>'+x.data.lights+'</span>').join('');
+ const parts=files[2].split('\n## '+facts.id+' · ')[1].split('\n## ')[0].split('\n\n');
+ const cards=[['第三层　/　'+facts.id+' · '+parts[0],parts[1]+' '+parts[3]],['第二层　/　英语',get(1,'current')+' '+get(1,'next')],['第一层　/　能力雷达',axis.recent+'。'+files[0].split('\n').find(x=>x.startsWith('自动化试玩'))]];
+ $('#cards').innerHTML=cards.map(([title,s],i)=>'<div role="button" tabindex="0" class="step '+(2-i===layer?'active':'')+'"><b>'+escape(title)+'</b><p>'+escape(s)+'</p></div>').join('');
+ [...$('#cards').children].forEach((el,i)=>{el.onclick=()=>{layer=2-i;show()};el.onkeydown=e=>{if(e.key==='Enter')el.click()}});
+ const md=files[layer];
+ $('#open').href=items[layer].path;$('#raw').textContent=raw?'切回预览':'Markdown 原文';
+ const render=s=>escape(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\[([^\]]+)\]\(([^)]+)\)/g,(_,label,url)=>{
+   const idx=items.findIndex(x=>x.path.endsWith('/'+url.split('/').at(-1)));
+   return idx===-1?label:'<a href="#layers" data-to="'+idx+'">'+label+'</a>';
+ });
+ $('#body').innerHTML=raw?'<pre></pre>':md.split('\n---\n')[1].split('\n').filter(s=>s.trim()&&!s.startsWith('<!--')).map(s=>s.startsWith('#')?'<h3>'+render(s.replace(/^#+ /,''))+'</h3>':'<p>'+render(s)+'</p>').join('');
+ if(raw)$('pre').textContent=md;
+ document.querySelectorAll('[data-to]').forEach(el=>el.onclick=()=>{layer=+el.dataset.to;show()});
+}
+[...$('#versions').children].forEach((b,i)=>b.onclick=()=>{current=i;show()});
+[...$('#layers').children].forEach((b,i)=>b.onclick=()=>{layer=i;show()});
+$('#raw').onclick=()=>{raw=!raw;show()};
+if(data.length)show();
+else document.querySelector('main').textContent='这是回看模板。请用 review.mjs 载入三轮实测记录后打开生成的 index.html。';
+</script></html>

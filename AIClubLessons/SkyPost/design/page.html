@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 社团课 · 一句话的证据</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.8 "Microsoft YaHei",sans-serif;color:#19344a;background:#f4f7f7}main{max-width:1080px;margin:auto;padding:30px 24px 80px}
+nav,.row,.tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap}nav{justify-content:space-between;font-size:14px}b,strong{color:#095f5c}h1,h2,h3,p{margin:0 0 13px}h1{font-size:clamp(25px,4vw,38px);letter-spacing:-.5px;margin-top:20px;line-height:1.45}h2{font-size:22px;margin-top:22px}h3{font-size:17px}a{color:#146567;text-decoration:underline;text-underline-offset:4px}
+button,.cta{font:inherit;font-weight:600;cursor:pointer;border:1px solid #ccdbde;border-radius:8px;background:white;padding:7px 14px;color:#39586b;font-size:14px;text-decoration:none}
+[aria-pressed=true],.cta{background:#096b64;color:white;border-color:#096b64}button:hover,a.cta:hover{box-shadow:0 0 0 2px #86c9bc}
+small{font-size:14px;color:#50697a}.intro{color:#456074;max-width:870px}.row{margin:21px 0 15px}.stack{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+section,details{background:white;border:1px solid #d8e4e6;border-radius:13px;padding:20px 23px;min-width:0}
+section p:last-child{margin:0}section p{font-size:15px}.wide{grid-column:1/-1}.tint{background:#e4f4ef;border-color:#bfded6}.label{font-size:13px;color:#096b64;font-weight:bold;margin:0 0 6px}
+.state{float:right;border-radius:8px;padding:4px 13px;background:white;font-size:18px;margin-left:8px}.tools{margin:18px 0}.wrap{overflow:auto}table{border-collapse:collapse;width:100%;min-width:625px;font-size:14px}td,th{padding:9px;border:1px solid #d8e4e6;text-align:left;vertical-align:top}th{background:#eff6f6}td:first-child{min-width:105px}
+details{margin-top:13px}summary{font-weight:bold;cursor:pointer}details p{font-size:15px;overflow-wrap:anywhere}aside{padding:13px 0;color:#596e80;font-size:14px}
+@media(max-width:700px){main{padding:18px 14px}.stack{grid-template-columns:1fr}section,details{padding:16px}button{padding:6px 10px}.state{font-size:15px}}
+</style>
+<main>
+<nav><b>PARACRAFT　/　AI 社团课　·　教研样例 02</b><a class="cta" href="Factory.html">批量生成课程提示词 ↗</a></nav>
+<h1>一条英语评语，怎样从游戏里长出来？</h1>
+<p class="intro">云朵17能独立使用英语短句，遇到时间条件容易遗漏。为判断他能否自己发现并改正，我们在《月光游园会》安排了两个不同的机会。切换证据，看看这句话怎样改变。</p>
+<div class="row" id="options"><button>只有第 3 周</button><button>两次本人复试</button><button>同伴代改</button><button>参照不足</button><button>撤回第 11 周</button></div>
+<div class="stack" aria-live="polite">
+<section><div class="label">第三层　/　第 3 周 · 表达</div><h3>给守门人留一张纸条</h3>
+<p>“Open the gate.” 门开早了。他自己改成 “Open the gate after the third bell.” 换一个固定角色，门在第三声铃后打开。</p>
+<small>可确认本人修改并复验 · 本次 L3</small></section>
+<section><div class="label">第三层　/　第 11 周 · 理解</div><h3>按导演的纸条控制舞台灯</h3><p id="second"></p><small id="note"></small></section>
+<section class="wide tint"><b class="state" id="stage"></b><div class="label">第二层　/　英语.md　·　开头摘要</div><h3 id="summary"></h3><p id="norm"></p></section>
+<section class="wide"><div class="label">第一层　/　能力雷达.md　·　英语短指令读写</div><h3 id="level"></h3><p id="compare"></p><small>同条件只比五六年级文字版、校内指定机会、固定角色、自然反馈。阶段说明的是短指令读写，不能外推整门英语水平。</small></section>
+</div>
+<div class="tools"><a class="cta" href="brain/index.html#english">查看双次本人复试的完整评语</a><a href="brain/index.html#radar">雷达</a>　<a href="brain/index.html#M03">开门记录</a>　<a href="brain/index.html#M11">舞台记录</a></div>
+<aside>本地模拟 · 切换只预演条件变化。完整档案固定为两次本人复试版。人物、事件和判据是模拟输入，参照与阶段由规则计算。没有接入真实学生或在线模型。</aside>
+<details><summary>常模如何算　·　从 300 人到 144 人</summary><p>以两次本人复试版为例。另取 6 个模拟场点各 50 人，学生本人不在参照批次。两次任务分别有 36 人缺少可核首试。</p>
+<div class="wrap"><table><tr><th>指定机会</th><th>首试达成</th><th>首试漏时点</th><th>未复试</th><th>独立复试改准</th></tr><tr><td>表达</td><td>60 / 264</td><td>204</td><td>24</td><td>108 / 180</td></tr><tr><td>理解</td><td>54 / 264</td><td>210</td><td>18</td><td>120 / 192</td></tr></table></div>
+<p>按代号取两组实际交集，共 144 人。逐人取两次表现的较低阶段。84 人为 L2，60 人为 L3。升序第 36 位是 L2，第 108 位是 L3。首试正确的人另列，他们不需要靠犯错获得评价。</p><p>两组首试达成率都偏低。下一次先试试取消抢先亮起的干扰灯，看看遗漏来自哪里。只改一个条件，另组记录，避免把场景误导归为固定缺点。</p><a href="Reference.json">冻结的模拟参照包</a></details>
+<details id="method"><summary>设计规范　·　十项观察、常模与 Markdown 更新</summary><!--design--></details>
+<details id="lessons"><summary>16 周课表　·　第 3 和 11 周完整课卡</summary><!--example--></details>
+<div class="tools"><a href="Prompt.md">提示词原文</a>　<a href="Course.json">16 周结构化清单</a>　<a href="Design.md">设计规范 Markdown</a></div>
+</main>
+<script>
+const states=/*states*/;
+const get=id=>document.getElementById(id);
+const controls=[...get('options').children];
+function show(i){
+ controls.forEach((el,n)=>el.setAttribute('aria-pressed',String(n===i)));
+ const {a,b,pack,level,summary}=states[i];
+ get('second').textContent=b?'“Keep the stage dark until the drum stops.” 他提前亮灯。看回放后重读原卡，自行改为鼓停后亮灯，改变鼓声长短仍能做到。':['尚未发生。留给孩子一个不同的游戏机会。','','修改和复验由同伴完成。即使灯亮对了，也不能把这次修改算作孩子独立理解。','','本次记录已从推演中移除。重新检查剩余证据。'][i];
+ get('note').textContent=b?'可确认本人重读和修订 · 本次 L3':'缺少本人有效证据 · 不记失败';
+ get('summary').textContent=summary;
+ get('stage').textContent='L'+level+(level===3?' 改进':' 独立');
+ const fmt=v=>v.yes+'/'+v.n+' 人（'+v.rate+'%）';
+ get('norm').textContent=pack?'首试漏掉时间且独立复试的人中，表达任务有 '+fmt(pack.a)+' 自行改准。'+(b?'理解任务有 '+fmt(pack.b)+' 自行改准。':''):'仅有 60 名模拟参与者，各单元未达试点门槛。隐藏比较，保留个人证据。';
+ get('level').textContent=b?'L2 → L3　表达和理解都能根据反馈修正':i===4?'L3 → L2　撤回后只保留仍有证据的判断':'保留 L2　表达中的改进作为一次亮点';
+ const pair=pack?.pair;
+ get('compare').textContent=!b?'没有两次独立表现，暂不做配对比较。':!pair?'没有可用参照。个人两次表现仍支持这一范围内的改进。':'两次首试都漏时点且都独立复试的 '+pair.n+' 人中，'+pair.yes+' 人两次都能改准。常见区间 L'+pair.q25+' 至 L'+pair.q75+'。本人的两次共同表现为 L3。';
+}
+controls.forEach((b,i)=>b.onclick=()=>show(i));show(1);
+const target=document.getElementById(location.hash.slice(1));
+if(target?.tagName==='DETAILS'){target.open=true;target.scrollIntoView()}
+</script></html>
