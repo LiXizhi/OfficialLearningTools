@@ -1,6 +1,10 @@
 const panel=document.querySelector('[data-practical]');
 const find=s=>panel.querySelector(s);
-if(config.id==='g9-01')window.directorPrivateBrief=()=>[config.title,config.goal,config.student,'访谈原话与草稿留在本组，本次上下文只提供公开任务。'].join('\n');
+const localOnly=config.sealed || config.id==='g9-01';
+if(localOnly)window.directorPrivateBrief=()=>[
+    document.title,config.title,config.goal,config.student,
+    config.sealed?'封存题、作答和本组记录留在本地，只讨论公开任务和评测办法。':'访谈原话与草稿留在本组，本次上下文只提供公开任务。'
+].join('\n');
 const controls=[...panel.querySelectorAll('[data-input]')];
 const storageKey='director-practical-v1/'+config.id+'/'+panel.dataset.role;
 let state={};
@@ -25,7 +29,13 @@ function fill(input){
 }
 function compose(){
     const text=[config.goal,config.student];
-    if(!config.sealed && config.id!=='g9-01') for(const f of config.fields) text.push(f.label+'：'+values()[f.key]);
+    if(!localOnly){
+        const input=values();
+        for(const f of config.fields)text.push(f.label+'：'+input[f.key]);
+        if(state.last && config.fields.every(f=>state.last.input?.[f.key]===input[f.key])){
+            text.push('这组设置在课内试跑的结果：\n'+state.last.output);
+        }
+    }
     text.push(config.sealed?'只讨论制作与验证方法，封存题留给独立评测员。':'请根据这些材料提出制作方案。我确认后再制作，保留首版供同伴试玩。');
     return text.join('\n');
 }
@@ -45,6 +55,8 @@ function observe(){
     find('[data-result]').textContent=output;
     drawLessonVisual(find('[data-graphic]'),config.id,input,output);
     state.input=input;state.last={input,output};
+    if(state.prompt==null) prompt.value=compose();
+    else if(!localOnly) status('保留了你的改写。想用这次试跑的结果，可点“按当前设置重组”。');
     persist();
 }
 find('[data-run]').onclick=observe;

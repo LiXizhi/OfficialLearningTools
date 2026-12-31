@@ -44,8 +44,8 @@
         const target=kit.querySelector('[data-experiment]') || kit.querySelector('.studio-returns,.studio-kit');
         if(target.tagName==='DETAILS') target.open=true;target.scrollIntoView({block:'start'});
     };
-    window.directorTeachingContext=()=>['当前授课环节：'+get('[data-teach-phase][aria-current=step]').textContent,
-        get('[data-teach-slide]:not([hidden])').innerText,
-        ...Array.from(desk.querySelectorAll('[data-teach-note]'),e=>e.value)].join('\n');
+    // lesson-window reads the active slide once, excluding private exercises.
+    // A second innerText/notes pass would reintroduce the exit ticket.
+    window.directorTeachingContext=()=>'当前授课环节：'+get('[data-teach-phase][aria-current=step]').textContent;
     show(phase);
 })();

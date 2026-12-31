@@ -12,12 +12,16 @@
     document.querySelectorAll('#btn-open-aichat-prompt,.open-ai-with-target,.open-ai-textarea-btn').forEach(el => {
         el.remove();
     });
-    // Include folded materials and live worksheet values without reading markup,
-    // image data, file names or the contents of embedded student projects.
+    // Only the open worksheet contributes live values. A closed kit can hold
+    // another person's draft. A private assessment stays private even if open.
     function readLesson(node) {
         if (node.nodeType === Node.TEXT_NODE) return node.nodeValue;
         if (node.nodeType !== Node.ELEMENT_NODE) return '';
-        if (node.matches('style,script,iframe,canvas,template,[data-exam-private],[data-world-code],[data-scene-code]')) return '';
+        if (node.matches('style,script,iframe,canvas,template,[hidden],[data-exam-private],[data-world-code],[data-scene-code]')) return '';
+        if (node.matches('details:not([open])')) {
+            const summary = node.querySelector(':scope > summary');
+            return summary ? readLesson(summary) : '';
+        }
         if (node.matches('img')) return node.alt;
         if (node.matches('svg')) return node.getAttribute('aria-label') || node.textContent;
         if (node.matches('input[type=password],input[type=file],input[type=hidden]')) return '';
@@ -49,12 +53,13 @@
             pinned = data.supported === true;
             if (pinned) reply('tool:always-on-top', {enabled:true});
         } else if (pinned && data.type === 'host:get-tool-context') {
-            if(window.directorPrivateBrief){reply('tool:tool-context',{requestId:data.requestId,context:window.directorPrivateBrief()});return;}
+            const respond = context => reply('tool:tool-context', {requestId:data.requestId, directorContextVersion:1, context});
+            if(window.directorPrivateBrief){respond(window.directorPrivateBrief());return;}
             const lesson = readLesson(document.querySelector('main')).replace(/[ \t]+/g,' ').replace(/\n\s*\n/g,'\n').trim();
-            reply('tool:tool-context', {requestId:data.requestId, context:[
+            respond([
                 `当前课件是《${document.title}》。以下是用户围绕这门课的对话。`,
                 window.weatherLessonContext?.(), window.directorTeachingContext?.(), window.directorStudioContext?.(), lesson
-            ].filter(Boolean).join('\n')});
+            ].filter(Boolean).join('\n'));
         }
     });
     parent.postMessage({channel, type:'tool:ready', capabilities:['tool-context']}, '*');

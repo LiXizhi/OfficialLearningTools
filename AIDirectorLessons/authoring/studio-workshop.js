@@ -18,16 +18,18 @@ for (const [selector, field] of [['[data-own-task]','ownTask'],['[data-own-resul
     input.oninput = () => { state[field] = input.value; persist(); };
 }
 const noteLabels = ['我问了什么？看完回答后还想追问什么？','我选了哪个方案？为什么？','我实际使用的材料、来源和取舍','第一版的位置与实际试玩结果','同伴的原话、改动和同一条件下的重测结果'];
+const privateNotes = lesson.revealAt != null || root.dataset.lesson === 'g9-01';
 function prompt() {
     const material = lesson.revealAt != null ? lesson.materials.filter((_,i) => !lesson.sealedMaterials.includes(i)) : lesson.materials;
     const prefix = [lesson.brief, '我选的方案：' + lesson.choices[state.choice], ...material];
-    if (state.phase && state.notes[state.phase-1]) prefix.push('上一步记录：' + state.notes[state.phase-1]);
+    if (!privateNotes && state.phase && state.notes[state.phase-1]) prefix.push('上一步记录：' + state.notes[state.phase-1]);
     return [...prefix,lesson.prompts[state.phase]].join('\n');
 }
 window.directorStudioContext = () => {
-    if (root.closest('details:not([open])')) return '';
-    return ['当前作品：'+lesson.artifact, '当前步骤：'+phases[state.phase], '我的方案：'+lesson.choices[state.choice],
-        ...phases.map((name,i)=>[name,steps[i],state.prompts[i+'/'+state.choice] ?? lesson.prompts[i],state.notes[i]].filter(Boolean).join('｜'))].join('\n');
+    if (root.closest('details:not([open]),[hidden]')) return '';
+    // The open controls are read separately. Do not append saved drafts for
+    // other phases or other plans to a turn on this worksheet.
+    return ['当前作品：'+lesson.artifact, '当前步骤：'+phases[state.phase], '我的方案：'+lesson.choices[state.choice]].join('\n');
 };
 const followup = get('[data-followup]');
 if (followup) {
