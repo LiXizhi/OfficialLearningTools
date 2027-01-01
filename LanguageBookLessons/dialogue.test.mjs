@@ -137,3 +137,12 @@ test('keep the specific acknowledgement but cut the premature English dismissal'
   assert.equal(r.reply, 'Discussing projects is a practical use.');
   assert.equal(r.zh, '讨论项目很实用。');
 });
+test('workplace goals accept explicit purpose clauses during a side conversation', () => {
+  const page = english.pages[2];
+  for (const [clause, covered] of [[' so my clients could hear me clearly', true], [' so large', false]]) {
+    const state = blank();
+    state.history.push({ answer: 'I would add a soundproof phone booth' + clause });
+    credit(page, state, ['wish']);
+    assert.equal(state.done.includes('ideal'), covered);
+  }
+});

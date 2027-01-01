@@ -1,6 +1,6 @@
 {
   "book.js": {
-    "sha256": "4ac6e452d7045ab03a63b3ec8f76187468fd7e5a78f571d3b8ffe9958eb9762c",
+    "sha256": "5d86446409de8c02404fa762ad803556e82263123f1c27a84c651f47ca8023e9",
     "changes": [
       [
         2,
@@ -199,9 +199,20 @@
         ]
       ],
       [
-        670,
+        668,
+        668,
+        [
+          "    const bridgeCue = !course.draft && !s.history.length && !page.cues && !page.quiz && prefers('zh')\n",
+          "      ? (isJa ? ['先打个招呼，告诉我怎么称呼你。','今天想先练习表达立场，还是说明判断依据？']\n",
+          "        : ['先聊聊你平时在哪里工作或学习。', '', '先描述现在的办公环境，再聊理想的样子。'])[page.no-1]\n",
+          "      : '';\n"
+        ]
+      ],
+      [
+        669,
         671,
         [
+          "      (prefers('zh') && intro ? '先说你最重视的设施。 ' : bridgeCue ? bridgeCue + ' ' : '') +\n",
           "        (intro && !prefers('fast') ? page.intro.example + ' ' + s.line : audioPrompt(s.line)),\n"
         ]
       ],
@@ -548,8 +559,20 @@
     ]
   },
   "dialogue.js": {
-    "sha256": "cef8776134b319346e99bed088e879693f9e078d38496d701b9fa5c84b4a8f07",
+    "sha256": "cb916d71f43f95514d6aa758acc44a388d186e170932cd0a415ada2e755fa084",
     "changes": [
+      [
+        125,
+        125,
+        [
+          "  // A purpose clause can answer the second half during a free exchange.\n",
+          "  if (\n",
+          "    met.includes('wish') &&\n",
+          "    page.goals.some((g) => g.id === 'ideal') &&\n",
+          "    /\\bso (?:that )?(?:i|we|my (?:team|clients?|colleagues?)) (?:can|could|would) (?:hear|focus|concentrate|work|talk|meet|collaborate|study|relax)\\b/i.test(answer)\n",
+          "  ) met = [...met, 'whyIdeal'];\n"
+        ]
+      ],
       [
         175,
         175,
@@ -579,7 +602,7 @@
     ]
   },
   "index.html": {
-    "sha256": "ca054fc86180ddb37939acc36775a8bda2c143ad0ef49245d82f524ebf476b6a",
+    "sha256": "67e176f47b734f18f56d11a74353fc17e1f49e7e35eaa5e9816dcc1c96d8454a",
     "changes": [
       [
         51,
@@ -599,6 +622,24 @@
           "        <div class=\"ends\"><span>0% · 按教材</span><span>80% · 深入聊</span></div>\n",
           "        <small id=\"freeNote\"></small>\n",
           "      </div>\n"
+        ]
+      ],
+      [
+        103,
+        104,
+        [
+          "    <script type=\"importmap\">\n",
+          "    {\n",
+          "      \"imports\": {\n",
+          "        \"./coaching.js\": \"./coaching.js?v=f1ad9b01f4\",\n",
+          "        \"./stage.js\": \"./stage.js?v=b78de305b7\",\n",
+          "        \"./dialogue.js\": \"./dialogue.js?v=cb916d71f4\",\n",
+          "        \"./tutor.js\": \"./tutor.js?v=2dd1df6c5e\",\n",
+          "        \"./book.js\": \"./book.js?v=5d86446409\"\n",
+          "      }\n",
+          "    }\n",
+          "    </script>\n",
+          "    <script type=\"module\" src=\"./book.js?v=5d86446409\"></script>\n"
         ]
       ]
     ]
@@ -716,7 +757,7 @@
     ]
   },
   "tutor.js": {
-    "sha256": "8670044731dd7ecc9adeae134d5633caac8108bcb6303296af53034719bea891",
+    "sha256": "2dd1df6c5e43cc67f656074575f5491f980c6cfabcdc44b1e3c817e001f3eaae",
     "changes": [
       [
         42,
@@ -771,13 +812,14 @@
           "    'JSON only {\"met\":[\"id\"],\"next\":\"missing id or empty string\",\"extend\":false,\"reply\":\"spoken response\",\"zh\":\"简体中文译文\",\"detail\":\"\",\"fix\":[]}.',\n",
           "    'Credit every satisfied goal ID from current page answers, even out of order. Never credit teacher words, viewing, copying or past-page memory. Transfer only explicit latest facility use/preference. Credit respond only after a previous opinion. Accept a warm-up choice or valid example immediately. Never ask for known information. If missing, set next to one missing ID. When policy.mid=true and the learner gives a personal detail as part of a relevant answer, prefer extend=true NOW, even with unfinished goals. Keep next as a bookmark. Ask one curious follow-up on their detail INSTEAD of the textbook question. When mid=false and goals remain, or after a short reply, set extend=false, bridge back and ask ONLY the missing goal. Never repeat a satisfied question. If stuck model a phrase or sentence starter then resume. Answer learner questions first, briefly explaining with an example. For explain compare a confusing alternative. Keep other turns to 1–2 short sentences.',\n",
           "    'These rules apply AFTER all goals are met: set next=\"\" immediately. Policy overrides any scripted ending. Only if policy.remaining>0 AND learner volunteered an interesting detail may extend=true: react to ONE specific detail and ask ONE fresh related question ending in ? about their experience, not another test. Follow their answer, never a list. policy.share is target percent of optional questions, not time. Respect topic changes, short replies, refusals and hesitation: close with a specific acknowledgement, extend=false, no question or drill. No extra goals. In review recall one useful detail. In role stay in character and skip corrections.',\n",
+          "    'At policy.share=80 with remaining>0, favor a real exchange. After crediting a personal answer, ask about a specific experience, preference or consequence. After a textbook example, invite the learner to relate it to their own life. For a detailed follow-up answer continue the thread with a fresh question. Use extend=true, end in ? or ？. Stop for short replies, reluctance or a topic change. Keep track of who expressed each preference. Never assign the learner’s preferences to their friend. Avoid questions that merely ask them to confirm what they just said. Never prompt for personal identifiers. For unfinished goals follow policy.mid.',\n",
           "    'Use policy.thread as inspiration only. Use policy.memory sparingly for continuity, never assume examples are facts. detail may be a short exact substring of latest.answer about a personal preference or experience, never identity, location, sensitive information or roleplay. For policy.spoken=true, speech recognition is unverified: always fix=[], do not echo doubtful wording or correct it now or later, even spelling, case or punctuation. Respond to meaning only. For typed answers only, for one clear useful grammar error silently save fix=[exact original fragment from latest.answer, natural replacement, short Chinese reason]. Do not interrupt, guess ASR errors or invent mistakes. Otherwise use empty fields.',\n"
         ]
       ]
     ]
   },
   "coaching.js": {
-    "sha256": "dbc3ba711655612f0ffe8205dad446a31ff0657ca3847bad9eb8f45b8eabf0be",
+    "sha256": "f1ad9b01f4b18d76a6dc79f019910b7a3c550e57ead2887f876fa52d1e5e809e",
     "changes": [
       [
         0,
@@ -807,7 +849,8 @@
           "}\n",
           "export function planTurn(p, state, session, text, ja, preference, fast, spoken = false) {\n",
           "  const kind = activity(p, ja);\n",
-          "  const eligible = p.main === 'talk' && ['guided', 'free'].includes(kind);\n",
+          "  const openPractice = preference === 80 && kind === 'explain' && !p.quiz && !p.cues;\n",
+          "  const eligible = p.main === 'talk' && (openPractice || ['guided', 'free'].includes(kind));\n",
           "  const size = ja ? text.replace(/[\\s\\p{P}]/gu, '').length : (text.match(/[\\p{L}\\d’'-]+/gu) || []).length;\n",
           "  const stop =\n",
           "    size < (ja ? 6 : 4) ||\n",
@@ -853,7 +896,9 @@
           "  }\n",
           "  if (policy.kind === 'role') return;\n",
           "  const detail = short(result.detail);\n",
-          "  if (policy.eligible && detail.length >= 3 && text.includes(detail) && !/[@\\d]/.test(detail)) {\n",
+          "  // A grammar example about a possible trip is not the learner's biography.\n",
+          "  const hypothetical = /(?:にすれば|にしたら|だったら|としたら|かもしれ|でしょう|だろう)|\\b(?:would|could|might|if|imagine)\\b/i.test(text);\n",
+          "  if (!hypothetical && policy.eligible && detail.length >= 3 && text.includes(detail) && !/[@\\d]/.test(detail)) {\n",
           "    session.memories = [...(session.memories || []).filter((m) => m.detail !== detail), { no, detail }].slice(\n",
           "      -6,\n",
           "    );\n",
@@ -900,6 +945,194 @@
           "  fix.shared = true;\n",
           "  result.reply += (ja ? ' 前の表現はこう言えます。' : ' One tip from earlier. You could say: ') + fix.after;\n",
           "  result.zh += ' 第' + fix.no + '页的表达可以改为「' + fix.after + '」。' + fix.why;\n",
+          "}\n"
+        ]
+      ]
+    ]
+  },
+  "stage.js": {
+    "sha256": "b78de305b7ee98fb9ec395302232c633bdddb45e73680ec361caefc89b7e569a",
+    "changes": [
+      [
+        0,
+        0,
+        [
+          "import { setPieces } from './scenery.js';\n"
+        ]
+      ],
+      [
+        49,
+        50,
+        [
+          "  for (const [name, x, z, w, h, d, angle, id] of course.draft ? p.stage : setPieces(p, isJa)) {\n"
+        ]
+      ],
+      [
+        66,
+        67,
+        [
+          "      const part = typeof name === 'object' ? e.customPart(name, x, z, angle, 1) : models[name] ? e.customPart(models[name], x, z, angle, 1) : e.newPart(name, x, z, angle);\n"
+        ]
+      ]
+    ]
+  },
+  "scenery.js": {
+    "sha256": "533df551ca981023f53b50622541c1e06e348e3300390c3a4f122e23f147f54a",
+    "changes": [
+      [
+        0,
+        0,
+        [
+          "// Freestanding paper silhouettes. Keep the central fold clear for the teacher.\n",
+          "const box = (...args) => ['box', ...args];\n",
+          "const rod = (...args) => ['rod', ...args];\n",
+          "const card = (id, parts) => ({ id: 'a' + id, version: 1, kind: 'prop', parts });\n",
+          "const ink = '#214255',\n",
+          "  cream = '#ffeab4';\n",
+          "function ridge(x, y, z, r, color) {\n",
+          "  return ['tri', x - r, 0, z, x + r, 0, z, x, y, z, color];\n",
+          "}\n",
+          "function hills(evening) {\n",
+          "  const sky = evening ? '#8275a2' : '#709eb5';\n",
+          "  return card(evening ? 13 : 12, [\n",
+          "    rod(-1.85, 3.96, -0.16, -1.85, 3.96, -0.1, 0.95, evening ? '#ffb667' : '#fa816b'),\n",
+          "    ridge(-0.5, 4.7, 0, 3.2, sky),\n",
+          "    ridge(1.2, 3.25, 0.03, 2.5, '#5d878e'),\n",
+          "    ['tri', -1.34, 3.46, 0.06, 0.34, 3.46, 0.06, -0.5, 4.7, 0.06, '#fff9ee'],\n",
+          "    ...[-1.05, -0.5, 0.02].map((x) => [\n",
+          "      'tri',\n",
+          "      x - 0.25,\n",
+          "      3.49,\n",
+          "      0.07,\n",
+          "      x,\n",
+          "      3.09,\n",
+          "      0.07,\n",
+          "      x + 0.25,\n",
+          "      3.49,\n",
+          "      0.07,\n",
+          "      '#fff9ee',\n",
+          "    ]),\n",
+          "    ...[-2.7, 1.7, 2.4].map((x, i) => box(x, 3.55 - i * 0.24, 0.1, 1.45, 0.095, 0.08, cream)),\n",
+          "    ridge(-1.45, 2.66, 0.13, 2.25, '#307674'),\n",
+          "    ridge(1.4, 2.3, 0.16, 2.3, '#48978b'),\n",
+          "    box(0, 0.53, 0.2, 7.4, 1.06, 0.09, '#396268'),\n",
+          "  ]);\n",
+          "}\n",
+          "function temple() {\n",
+          "  const parts = [box(0, 0.32, 0, 6.8, 0.64, 0.25, ink), rod(0.85, 0, 0, 0.85, 5.45, 0, 0.07, cream)];\n",
+          "  for (let i = 0; i < 3; i++) {\n",
+          "    const r = 2.15 - i * 0.33,\n",
+          "      y = 0.6 + i * 1.26;\n",
+          "    parts.push(\n",
+          "      box(0.85, y + 0.5, 0, r * 1.22, 1, 0.43, '#bb5040'),\n",
+          "      box(0.85, y + 0.49, 0.23, r * 0.93, 0.52, 0.04, cream),\n",
+          "      ...[-1, 0, 1].map((k) => box(0.85 + k * r * 0.29, y + 0.5, 0.28, 0.09, 0.72, 0.09, '#964437')),\n",
+          "      box(0.85, y + 1, 0.28, r * 2, 0.15, 0.14, ink),\n",
+          "      ['tri', 0.85 - r, y + 1, 0.29, 0.85 + r, y + 1, 0.29, 0.85, y + 1.88, 0.29, '#32596a'],\n",
+          "      box(0.85, y + 0.87, 0.28, r * 2, 0.07, 0.1, '#ebad57'),\n",
+          "    );\n",
+          "  }\n",
+          "  for (let i = 0; i < 3; i++) {\n",
+          "    const x = -2.9 + i * 0.76,\n",
+          "      y = 2.75 + i * 0.56;\n",
+          "    parts.push(\n",
+          "      box(x, y / 2, 0, 0.12, y, 0.12, '#775349'),\n",
+          "      ...[0, 1, 2].map((j) => [\n",
+          "        'tri',\n",
+          "        x - 0.75,\n",
+          "        y - 1.8 + j * 0.51,\n",
+          "        0.12,\n",
+          "        x + 0.75,\n",
+          "        y - 1.8 + j * 0.51,\n",
+          "        0.12,\n",
+          "        x,\n",
+          "        y - 0.48 + j * 0.51,\n",
+          "        0.12,\n",
+          "        j % 2 ? '#36776b' : '#275c5d',\n",
+          "      ]),\n",
+          "    );\n",
+          "  }\n",
+          "  return card(14, parts);\n",
+          "}\n",
+          "function city(side, night) {\n",
+          "  const parts = [box(0, 0.24, 0, 7.25, 0.48, 0.25, ink)];\n",
+          "  const hues = night ? ['#36506f', '#67597d', '#33617a'] : ['#497489', '#548f99', '#355568'];\n",
+          "  if (side > 0) parts.push(rod(-1.6, 3.86, -0.22, -1.6, 3.86, -0.14, 1.15, night ? '#ffce7b' : '#ff8c59'));\n",
+          "  const heights = side > 0 ? [2.6, 1.95, 2.43, 4.3, 3.2] : [2.6, 4.38, 3.3, 2.56, 3.65];\n",
+          "  heights.forEach((h, i) => {\n",
+          "    const x = (i - 2) * 1.44,\n",
+          "      z = 0.07 * (i % 2);\n",
+          "    parts.push(\n",
+          "      box(x, h / 2, z, 1.38, h, 0.18, hues[i % 3]),\n",
+          "      box(x - 0.55, h / 2, z + 0.1, 0.21, h, 0.08, '#83b3bb'),\n",
+          "      box(x, h + 0.07, z, 1.07, 0.14, 0.15, ink),\n",
+          "    );\n",
+          "    if (h > 4)\n",
+          "      parts.push(box(x, h + 0.32, z, 0.56, 0.58, 0.13, ink), box(x, h + 0.66, z, 0.07, 0.94, 0.07, cream));\n",
+          "    for (let j = 0; j < Math.floor(h / 0.48) - 1; j++)\n",
+          "      parts.push(\n",
+          "        box(\n",
+          "          x + 0.11,\n",
+          "          h - 0.31 - j * 0.48,\n",
+          "          z + 0.16,\n",
+          "          0.86,\n",
+          "          0.16,\n",
+          "          0.05,\n",
+          "          (j + i) % 3 === 0 ? cream : night ? '#f29963' : '#afd9db',\n",
+          "        ),\n",
+          "      );\n",
+          "  });\n",
+          "  return card(15 + (side > 0 ? 1 : 0) + (night ? 2 : 0), parts);\n",
+          "}\n",
+          "function blossom(autumn) {\n",
+          "  const colors = autumn\n",
+          "    ? ['#b94332', '#ef743d', '#ffad47', '#ffd66e']\n",
+          "    : ['#d75976', '#f88398', '#ffb2bb', '#ffe0dc'];\n",
+          "  const parts = [rod(0, 0, 0, -0.18, 2.8, 0, 0.13, '#604138')];\n",
+          "  for (const [x, y, z] of [\n",
+          "    [-1, 2.5, 0],\n",
+          "    [0.86, 2.8, 0.12],\n",
+          "    [0.28, 3.42, -0.1],\n",
+          "    [-0.62, 3.24, 0.05],\n",
+          "    [0, 2.35, 0.22],\n",
+          "  ]) {\n",
+          "    parts.push(rod(-0.1, 1.3, 0, x, y, z, 0.078, '#70483e'));\n",
+          "    for (let i = 0; i < 5; i++) {\n",
+          "      const a = x + Math.sin(i * 2.4) * 0.41,\n",
+          "        b = y + Math.cos(i * 2.4) * 0.34;\n",
+          "      parts.push(rod(a, b, z - 0.2, a, b, z + 0.18 + i * 0.057, 0.46 - i * 0.046, colors[Math.min(i, 3)]));\n",
+          "    }\n",
+          "  }\n",
+          "  return card(autumn ? 20 : 19, parts);\n",
+          "}\n",
+          "const seasons = [blossom(false), blossom(true)];\n",
+          "const views = [\n",
+          "  hills(false),\n",
+          "  hills(true),\n",
+          "  temple(),\n",
+          "  city(-1, false),\n",
+          "  city(1, false),\n",
+          "  city(-1, true),\n",
+          "  city(1, true),\n",
+          "];\n",
+          "export function setPieces(p, ja) {\n",
+          "  const dusk = ja ? [7, 8, 13, 16].includes(p.no) : [5, 6, 9, 10].includes(p.no);\n",
+          "  const urban = !ja || [3, 8, 9, 13].includes(p.no);\n",
+          "  const pair = urban ? views.slice(dusk ? 5 : 3) : [views[+dusk], views[2]];\n",
+          "  const scene = pair\n",
+          "    .slice(0, 2)\n",
+          "    .map((asset, i) => [asset, i ? 3.85 : -3.85, -4.38, 7.45, p.length > 600 && !i ? 3.2 : 5.5, 1, i ? -0.035 : 0.035]);\n",
+          "  if (ja && !urban) scene.push([seasons[+dusk], 7.05, -1.7, 2.28, 3.6, 1.5, -0.1]);\n",
+          "  return [\n",
+          "    ...scene,\n",
+          "    ...p.stage.map((row) => {\n",
+          "      const [name, x, z, w, h, d, a, id] = row;\n",
+          "      if (ja && !urban && /乌桕树|山茶花树/.test(name))\n",
+          "        return [seasons[+dusk], -7, -1.81, 2.75, 4.15, 1.6, 0.13];\n",
+          "      if (!id && z < -1.9 && w > 2.3) return [name, x, z, w, h * 0.83, d, a];\n",
+          "      return row;\n",
+          "    }),\n",
+          "  ];\n",
           "}\n"
         ]
       ]

@@ -695,8 +695,12 @@ function task(id) {
       s.line = 'Which facility matters most to you, and what do you use it for?';
       $('#line').textContent = s.line;
     }
+    const bridgeCue = !course.draft && !s.history.length && !page.cues && !page.quiz && prefers('zh')
+      ? (isJa ? ['先打个招呼，告诉我怎么称呼你。','今天想先练习表达立场，还是说明判断依据？']
+        : ['先聊聊你平时在哪里工作或学习。', '', '先描述现在的办公环境，再聊理想的样子。'])[page.no-1]
+      : '';
     speak(
-      (prefers('zh') && intro ? '先说你最重视的设施。 ' : '') +
+      (prefers('zh') && intro ? '先说你最重视的设施。 ' : bridgeCue ? bridgeCue + ' ' : '') +
         (intro && !prefers('fast') ? page.intro.example + ' ' + s.line : audioPrompt(s.line)),
     );
     status(

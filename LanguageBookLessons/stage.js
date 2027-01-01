@@ -1,3 +1,4 @@
+import { setPieces } from './scenery.js';
 // Local source snapshot of LifeStory's WebGL pop-up reader. No dependency on a running LifeStory app.
 import { createEngine } from './engine/yanwu/engine.js';
 import { models } from './furniture.js';
@@ -47,7 +48,7 @@ function compose(e, p) {
     stage.parts.push(part);
     if (id) stage.anchors[id] = key;
   }
-  for (const [name, x, z, w, h, d, angle, id] of p.stage) {
+  for (const [name, x, z, w, h, d, angle, id] of course.draft ? p.stage : setPieces(p, isJa)) {
     if (['Alex', 'Jenna', 'Mark', 'Lee', 'Jessica', '先生', '田中', '佐藤'].includes(name)) {
       const look = {
         name,

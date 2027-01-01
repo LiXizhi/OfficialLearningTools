@@ -123,6 +123,12 @@ export function credit(page, state, met) {
   // An ASR result like "I'd visit the first because..." may have dropped the letter B.
   // Preserve the reason, but do not invent a choice from the word "first".
   const answer = state.history?.at(-1)?.answer || '';
+  // A purpose clause can answer the second half during a free exchange.
+  if (
+    met.includes('wish') &&
+    page.goals.some((g) => g.id === 'ideal') &&
+    /\bso (?:that )?(?:i|we|my (?:team|clients?|colleagues?)) (?:can|could|would) (?:hear|focus|concentrate|work|talk|meet|collaborate|study|relax)\b/i.test(answer)
+  ) met = [...met, 'whyIdeal'];
   if (unclearOption(page, state)) {
     met = met.filter((id) => id !== 'visit' && id !== 'first');
     if (

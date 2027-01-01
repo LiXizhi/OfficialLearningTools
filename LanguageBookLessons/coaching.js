@@ -22,7 +22,8 @@ export function activity(p, ja) {
 }
 export function planTurn(p, state, session, text, ja, preference, fast, spoken = false) {
   const kind = activity(p, ja);
-  const eligible = p.main === 'talk' && ['guided', 'free'].includes(kind);
+  const openPractice = preference === 80 && kind === 'explain' && !p.quiz && !p.cues;
+  const eligible = p.main === 'talk' && (openPractice || ['guided', 'free'].includes(kind));
   const size = ja ? text.replace(/[\s\p{P}]/gu, '').length : (text.match(/[\p{L}\d’'-]+/gu) || []).length;
   const stop =
     size < (ja ? 6 : 4) ||
@@ -68,7 +69,9 @@ export function remember(session, no, policy, text, result) {
   }
   if (policy.kind === 'role') return;
   const detail = short(result.detail);
-  if (policy.eligible && detail.length >= 3 && text.includes(detail) && !/[@\d]/.test(detail)) {
+  // A grammar example about a possible trip is not the learner's biography.
+  const hypothetical = /(?:にすれば|にしたら|だったら|としたら|かもしれ|でしょう|だろう)|\b(?:would|could|might|if|imagine)\b/i.test(text);
+  if (!hypothetical && policy.eligible && detail.length >= 3 && text.includes(detail) && !/[@\d]/.test(detail)) {
     session.memories = [...(session.memories || []).filter((m) => m.detail !== detail), { no, detail }].slice(
       -6,
     );

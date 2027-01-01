@@ -68,3 +68,19 @@ test('unconfirmed speech cannot create or surface a delayed correction', () => {
   coach(session, { no: 2 }, {}, policy, r, true, false, false);
   assert.equal(r.reply, 'Great!');
 });
+test('80% invites personal application on open explanations but leaves quizzes intact', () => {
+  const grammar = { ...page, strategy: { kind: 'explain' } };
+  const canChat = (p, preference) => planTurn(p, {}, {}, '旅行の相談で使いたいです', true, preference, false).mid;
+  assert.ok(canChat(grammar, 80));
+  assert.equal(canChat(grammar, 50), false);
+  assert.equal(canChat({ ...grammar, quiz: [[]] }, 80), false);
+  assert.equal(canChat({ ...grammar, main: 'read' }, 80), false);
+});
+test('keep a hypothetical N2 exercise out of the student memories', () => {
+  const session = {};
+  const policy = { eligible: true };
+  remember(session, 7, policy, '学生にすれば北海道に行けて嬉しいでしょう', { detail: '北海道に行けて' });
+  assert.equal(session.memories, undefined);
+  remember(session, 7, policy, 'しまなみ海道を走りました', { detail: 'しまなみ海道' });
+  assert.equal(session.memories[0].detail, 'しまなみ海道');
+});

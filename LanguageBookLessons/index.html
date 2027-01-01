@@ -109,6 +109,17 @@
       <button class="close">返回立体书</button
       ><iframe title="AIChat 登录和设置" allow="microphone"></iframe>
     </dialog>
-    <script type="module" src="book.js"></script>
+    <script type="importmap">
+    {
+      "imports": {
+        "./coaching.js": "./coaching.js?v=f1ad9b01f4",
+        "./stage.js": "./stage.js?v=b78de305b7",
+        "./dialogue.js": "./dialogue.js?v=cb916d71f4",
+        "./tutor.js": "./tutor.js?v=2dd1df6c5e",
+        "./book.js": "./book.js?v=5d86446409"
+      }
+    }
+    </script>
+    <script type="module" src="./book.js?v=5d86446409"></script>
   </body>
 </html>

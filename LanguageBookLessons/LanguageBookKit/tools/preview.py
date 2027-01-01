@@ -43,11 +43,6 @@ for name, patch in json.loads(Path(__file__).with_name('classroom.json').read_te
     if hashlib.sha256(updated).hexdigest() != patch['sha256']:
         raise ValueError('课堂版本不匹配 ' + name)
     files[prefix+name] = updated
-stage = files[prefix+'stage.js']
-marker = b'const part = models[name] ?'
-if stage.count(marker) != 1:
-    raise ValueError('请检查播放器模型加载接口')
-files[prefix+'stage.js'] = stage.replace(marker, b"const part = typeof name === 'object' ? e.customPart(name, x, z, angle, 1) : models[name] ?")
 files['/student.json'] = json.dumps(data).encode()
 files['/'] = b"""<!doctype html><meta charset=utf-8><title>Language Book</title>
 <p>Opening book...</p><script type=module>
