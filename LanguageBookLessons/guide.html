@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>沪江 1v1 · 立体课堂与制课方法</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#183e36;background:#f6f4ec;font:16px/1.7 system-ui,sans-serif}
+main,header>div{width:min(1000px,92%);margin:auto}header{background:#103d37;color:#fff9e8;padding:36px 0 56px}
+h1,h2,h3,p{margin:0 0 10px}h1{font-size:clamp(28px,5vw,42px)}h2{margin-top:34px;font-size:23px}small{color:#ffda96;letter-spacing:2px}
+a{color:#12685a;text-underline-offset:4px}nav{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:-34px}
+nav a,details,article{background:white;border:1px solid #dfded2;border-radius:15px;padding:20px}
+nav a{display:flex;flex-direction:column;text-decoration:none;gap:6px;box-shadow:0 5px 15px #15382e09}
+nav a:hover{border-color:#287262}nav b{font-size:20px}nav span,p{color:#50635e}header p{color:#d6e9dc}nav a:last-child{background:#ffe4ae;color:#4d341a}
+article{display:grid;grid-template-columns:1fr 1fr;gap:18px 30px}article p{margin:0}details{margin:10px 0;padding:14px 18px}
+summary,button{cursor:pointer;font-weight:650}button{font-size:15px;background:#146655;color:white;border:none;border-radius:9px;padding:10px 16px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f4f6f2;padding:16px;font:15px/1.75 system-ui;border-radius:10px}
+footer{margin:24px 0 60px}#prompts{scroll-margin-top:14px}details p{margin-top:10px}
+@media(max-width:700px){nav,article{grid-template-columns:1fr}nav a{padding:13px 16px}nav{gap:9px}}
+</style></head>
+<body>
+<header><div><small>沪江网校　/　1v1 外语课堂</small>
+<h1>把一页 PPT 变成一段对话</h1>
+<p>打开立体书，点击人物跟读或对话。想换讲法，点右上角的老师名称。完成后由你翻页。</p></div></header>
+<main>
+<nav>
+<a href="index.html"><b>商务英语 L8 ↗</b><span>Office Stories · 10 页<br>介绍工作环境，打电话租办公室。</span></a>
+<a href="index.html?lesson=ja"><b>日语 N2 ↗</b><span>文法第一回 · 16 页<br>用「として」「にとって」表达立场。</span></a>
+<a href="studio.html"><b>打开制课台 ↗</b><span>从双页示例开始，或导入自己的 PPTX 和课堂记录。</span></a>
+</nav>
+<p style="margin-top:18px">可以直接翻书自练。使用 AI 私教或生成教材需登录 Keepwork，可能消耗模型额度。建议用 Chrome 打开，语音作答需要麦克风权限。<a href="#prompts">查看并复制提示词 ↓</a></p>
+<h2>从原课件到学生课本</h2>
+<article>
+<div><h3>01　准备原页</h3><p>导入 PPTX，核对每页文字。图片、图表和公式要补写关键内容。想保留原貌，再选整组按页码命名的 JPG、PNG 或 WebP。粘贴文字时，用单独一行 --- 分页。</p></div>
+<div><h3>02　对齐并生成</h3><p>逐字稿先去掉姓名、联系方式等个人信息。按页分隔或整段粘贴，检查未匹配行。点「生成整本书」，系统逐页生成教案，结构出错时自动修订一次。</p></div>
+<div><h3>03　第一遍核对内容</h3><p>点「AI 试答与审校」。对照原题、译文、选项和参考答案，确认模型与例句相符。只重做有问题的页。缺少课堂记录时以课件为准。</p></div>
+<div><h3>04　第二遍试课</h3><p>试一次完整回答、一次分段回答、一次答非所问。老师应只追问缺项，达标即收尾。检查角色提示、语音和手动翻页。逐页确认后导出学生课本。</p></div>
+</article>
+<h2 id="prompts">制课台实际使用的提示词</h2>
+<p>展开任一步，复制系统提示词和示例输入。示例只含模拟材料。实际制课时替换为对应页的原文和已脱敏记录。</p>
+<div id="list"></div>
+<footer><b>分享前请注意</b><p>教师工作稿含逐字稿和审校记录，请保留在本机。发给学生的是「学生课本」文件，学生可在课堂目录中打开。试课链接只在同一浏览器有效。</p>
+<a href="studio.html">进入制课台 →</a></footer></main>
+<script type="module">
+import {alignmentPrompt,promptForPage,editorPrompt,anchors} from './author.js';
+const source='Where do you usually work or study?\nAt home / In an office';
+const input={activity:'author',title:'Workspaces',lang:'en-US',page:1,total:2,source,...anchors(source),transcript:'Teacher: A short answer is fine. Student: At home.',shortAnswerOnly:true};
+const steps=[
+ ['01　逐字稿对齐',alignmentPrompt,{activity:'author',slides:[[1,source],[2,'What is your ideal workplace like? Why?']],lines:['Where do you usually work?','At home.','What helps you focus?']}],
+ ['02　生成单页教案',promptForPage(input),input],
+ ['03　试答与审校',editorPrompt,{activity:'author',lang:input.lang,pages:[{no:1,source,transcript:input.transcript,shortAnswerOnly:true,plan:'替换为上一步生成的完整 JSON 对象'}]}]
+];
+for(const [title,system,data] of steps){
+ const d=document.createElement('details'),s=document.createElement('summary');
+ s.textContent=title;d.append(s);document.querySelector('#list').append(d);
+ for(const [label,text] of [['系统提示词',system],['示例输入',JSON.stringify(data,null,2)]]){
+  const p=document.createElement('pre'),b=document.createElement('button');
+  p.textContent=text;b.textContent='复制'+label;b.onclick=async()=>{
+   try{await navigator.clipboard.writeText(text);b.textContent='已复制'+label}
+   catch{const range=document.createRange();range.selectNodeContents(p);const sel=getSelection();sel.removeAllRanges();sel.addRange(range);b.textContent='已选中，请手动复制'}
+  };d.append(p,b)
+ }
+}
+</script></body></html>

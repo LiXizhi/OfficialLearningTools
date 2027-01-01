@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>立体书制课台</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      color: #153c34;
+      background: #f6f5ee;
+      font:
+        15px/1.65 system-ui,
+        sans-serif;
+    }
+    main {
+      width: min(1120px, 94%);
+      margin: 36px auto;
+    }
+    header,
+    .bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    h1 {
+      font-size: 30px;
+      letter-spacing: 1px;
+      margin: 0;
+    }
+    h2 {
+      font-size: 19px;
+      margin: 0 0 12px;
+    }
+    p {
+      margin: 6px 0 14px;
+      color: #50675f;
+    }
+    section,
+    article {
+      background: #fff;
+      border: 1px solid #d9e1d8;
+      border-radius: 16px;
+      padding: 22px;
+      margin: 16px 0;
+    }
+    label {
+      display: block;
+      font-weight: 600;
+    }
+    input,
+    textarea,
+    select,
+    button,
+    a {
+      font: inherit;
+      border-radius: 8px;
+      padding: 8px 12px;
+      border: 1px solid #c5d6ca;
+      color: inherit;
+      background: white;
+      min-width: 0;
+    }
+    button,
+    a {
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    button:hover,
+    a:hover {
+      background: #eef6ef;
+    }
+    .primary {
+      background: #126453;
+      color: white;
+      border-color: #126453;
+    }
+    .primary:hover {
+      background: #174438;
+    }
+    button:disabled {
+      opacity: 0.5;
+      cursor: default;
+    }
+    textarea {
+      display: block;
+      width: 100%;
+      resize: vertical;
+      font-weight: 400;
+      margin-top: 6px;
+    }
+    input[type='file'] {
+      max-width: 100%;
+      font-size: 13px;
+    }
+    input[type='text'] {
+      width: 100%;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+    .grid > * {
+      min-width: 0;
+    }
+    small,
+    #state {
+      color: #95611b;
+      font-weight: 500;
+    }
+    #state {
+      padding: 8px 0;
+    }
+    #review {
+      position: sticky;
+      top: 0;
+      padding: 14px;
+      background: #eef2e9;
+      border-radius: 12px;
+      z-index: 1;
+    }
+    img {
+      display: block;
+      max-width: 100%;
+      max-height: 250px;
+      border-radius: 8px;
+    }
+    pre {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      font: inherit;
+      background: #f7f6ef;
+      padding: 12px;
+      border-radius: 8px;
+    }
+    summary {
+      cursor: pointer;
+    }
+    fieldset {
+      border: 0;
+      padding: 0;
+      margin: 0;
+      min-width: 0;
+    }
+    .bad {
+      border-color: #c96d46;
+    }
+    article h2 {
+      margin: 0;
+    }
+    .muted {
+      color: #5b736c;
+      font-size: 14px;
+    }
+    #feed:empty {
+      display: none;
+    }
+    @media (max-width: 700px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+      main {
+        margin: 14px auto;
+      }
+      section,
+      article {
+        padding: 14px;
+      }
+    }
+    dialog {
+      border: 0;
+      border-radius: 16px;
+    }
+    dialog::backdrop {
+      background: #12393280;
+    }
+    iframe {
+      border: 0;
+      width: min(800px, 85vw);
+      height: 75vh;
+    }
+  </style>
+  <main>
+    <header>
+      <h1>立体书制课台</h1>
+      <div class="bar">
+        <a href="guide.html">制课方法与提示词</a><a href="index.html">英语课</a><a href="index.html?lesson=ja">日语课</a
+        ><button id="login">连接 AIChat…</button>
+      </div>
+    </header>
+    <p>逐页对照课件，检查老师从第一句到收尾的每一步。</p>
+    <section>
+      <fieldset id="inputs">
+        <div class="bar">
+          <h2>01　准备教材</h2>
+          <button id="sample">填入双页示例</button>
+        </div>
+        <div class="grid">
+          <label>课名<input id="title" type="text" placeholder="例如　办公室的一天" /></label
+          ><label
+            >授课语言　<select id="lang">
+              <option value="en-US">英语</option>
+              <option value="ja-JP">日语</option>
+            </select></label
+          >
+          <label>课件文字　<input type="file" id="ppt" accept=".pptx" /></label
+          ><label
+            >原页图片（可选）　<input
+              type="file"
+              id="images"
+              accept="image/jpeg,image/png,image/webp"
+              multiple
+          /></label>
+        </div>
+        <p class="muted">
+          导入 PPTX 或粘贴文字。每页之间单独写一行
+          ---。纯图片页请补文字。图片按文件名自然排序，与课件一一对应。
+        </p>
+        <div class="grid">
+          <label
+            >逐页 PPT 文字<textarea
+              id="source"
+              rows="6"
+              placeholder="第 1 页原文&#10;---&#10;第 2 页原文"
+            ></textarea></label
+          ><label
+            >对应课堂逐字稿（可选）<textarea
+              id="script"
+              rows="6"
+              placeholder="可整段粘贴，由 AI 对齐每页。也可用 --- 分页。请先移除个人信息。"
+            ></textarea>
+          </label>
+        </div>
+        <p class="muted">
+          点击生成后会将本课文字和逐字稿分批发送给 Keepwork
+          AI。图片只在本机使用。教师工作稿包含原文和逐字稿。试课版本保存在本机浏览器。结构不合格的页自动修正一次。
+        </p>
+        <div class="bar">
+          <button class="primary" id="make">生成整本书</button
+          ><label>打开工作稿或学生课本　<input type="file" id="load" accept=".json" /></label>
+        </div>
+      </fieldset>
+      <div id="state" role="status"></div>
+    </section>
+    <div id="feed" hidden>
+      <div id="review" class="bar">
+        <strong id="count"></strong>
+        <div class="bar">
+          <button id="check">AI 试答与审校</button><button id="filter">只看待检查</button
+          ><button id="save">导出工作稿</button
+          ><button id="deliver" title="全部页核对后可导出，不含逐字稿和审校记录">导出学生课本</button
+          ><button class="primary" id="preview">进入立体课堂 ↗</button>
+        </div>
+      </div>
+      <p>
+        第一遍核对原题、译文和答案。第二遍进入课堂，试一次完整回答、一次分段回答，确认老师只追问缺项。全部核对后可导出学生课本，逐字稿和审校记录只保留在工作稿中。
+      </p>
+      <div id="cards"></div>
+    </div>
+    <dialog id="auth">
+      <form method="dialog"><button>返回制课台</button></form>
+      <iframe id="bridge" title="AIChat 登录"></iframe>
+    </dialog>
+  </main>
+  <script type="module" src="studio.js"></script>
+</html>

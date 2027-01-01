@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <link rel="icon" href="data:," />
+    <title>Office Stories · 沪江 1v1 立体课堂</title>
+    <link rel="stylesheet" href="./book.css" />
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <span data-icon="book"></span>
+        <div><strong>Office Stories</strong><small>商务英语　/　L8　·　1v1</small></div>
+      </div>
+      <div class="actions">
+        <button id="teacher" popovertarget="preferences" aria-label="老师设置">
+          <span id="teacherName">自然陪练</span><span id="teacherCount"></span>⌄
+        </button>
+        <button id="connect">连接 AI 私教</button
+        ><button id="review" aria-label="目录与学习回顾">
+          <span data-icon="list"></span><b id="score"></b> 目录
+        </button>
+      </div>
+    </header>
+
+    <div id="classroom">
+      <main>
+        <section id="spread" aria-label="互动立体书" tabindex="0">
+          <canvas id="paper" aria-label="LifeStory 3D 立体书"></canvas>
+          <div id="scene"></div>
+          <div id="heading">
+            <small id="chapter"></small>
+            <h1></h1>
+          </div>
+          <button class="arrow" id="prev" aria-label="上一页" data-icon="back"></button>
+          <button class="arrow" id="next" aria-label="下一页" data-icon="next"></button>
+          <div id="progress"></div>
+          <button id="scroll"></button>
+        </section>
+      </main>
+      <aside>
+        <button id="source" aria-label="原题"><img id="slide" alt="" /><span>查看原 PPT　↗</span></button>
+        <div id="lesson">
+          <div class="route"><b id="step"></b><button id="skip" hidden>跳过本页</button></div>
+          <p id="guide"></p>
+          <button id="begin"></button>
+          <div id="question"></div>
+          <div id="choices"></div>
+          <p id="supplement" hidden></p>
+          <button id="help">给我一个提示</button>
+          <div id="tip" hidden></div>
+        </div>
+      </aside>
+    </div>
+    <footer>
+      <div id="speech">
+        <button id="play" aria-label="播放示范" data-icon="sound"></button>
+        <div>
+          <b id="who"></b><span id="mode"></span>
+          <div class="assist"></div>
+          <div id="line" aria-live="polite"></div>
+        </div>
+        <button id="roleHint" hidden>提示</button><button id="action"></button>
+      </div>
+      <form>
+        <button type="button" id="mic" aria-label="麦克风" data-icon="mic"></button
+        ><input
+          maxlength="500"
+          placeholder="用英语回答，或点击麦克风…"
+          aria-label="课堂回答"
+          autocomplete="off"
+        /><button id="send" aria-label="发送" data-icon="send"></button>
+      </form>
+      <div id="status" role="status"></div>
+    </footer>
+    <section popover id="preferences" aria-label="老师设置">
+      <div class="prefTitle">
+        <strong>选择老师</strong
+        ><button popovertarget="preferences" popovertargetaction="hide">完成</button>
+      </div>
+      <div id="profiles"></div>
+      <h3>教学标签</h3>
+      <div id="traits"></div>
+      <p id="selected"></p>
+      <small>选好即保存，下一轮生效。详讲和快进可二选一。角色扮演时以交流为主，翻页由你决定。</small>
+    </section>
+    <section popover id="ideasPanel">
+      <div class="prefTitle">
+        <strong>可以这样接话</strong
+        ><button popovertarget="ideasPanel" popovertargetaction="hide">关闭</button>
+      </div>
+      <p>点一句听示范，再用自己的话回答。</p>
+      <div id="ideas"></div>
+    </section>
+    <dialog id="panel">
+      <button class="close" aria-label="关闭">×</button>
+      <div id="content"></div>
+    </dialog>
+    <dialog id="host">
+      <button class="close">返回立体书</button
+      ><iframe title="AIChat 登录和设置" allow="microphone"></iframe>
+    </dialog>
+    <script type="module" src="book.js"></script>
+  </body>
+</html>
