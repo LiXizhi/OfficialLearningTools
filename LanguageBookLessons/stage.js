@@ -64,7 +64,7 @@ function compose(e, p) {
       };
       add(e.person('+', x, z, angle, h / 2.2, look), id);
     } else {
-      const part = models[name] ? e.customPart(models[name], x, z, angle, 1) : e.newPart(name, x, z, angle);
+      const part = typeof name === 'object' ? e.customPart(name, x, z, angle, 1) : models[name] ? e.customPart(models[name], x, z, angle, 1) : e.newPart(name, x, z, angle);
       add({ ...part, w, h, l: d, stand: 0 }, id);
     }
   }

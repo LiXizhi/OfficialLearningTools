@@ -28,11 +28,48 @@ if (isJa) {
 }
 const presets = { 自然陪练: [], 双语老师: ['zh', 'detail'], 口语教练: ['sounds'], 高效老师: ['fast'] };
 const byId = (id) => document.getElementById(id);
+let share = null;
+export const freeShare = () => share;
+function paintShare() {
+  const fast = selected.has('fast');
+  const range = byId('freeShare');
+  range.value = share ?? 40;
+  range.disabled = byId('adaptive').disabled = fast;
+  byId('adaptive').setAttribute('aria-pressed', !fast && share === null);
+  const value = fast ? '0% · 快速模式' : share === null ? '随回答调整' : share + '%';
+  byId('freeValue').textContent = value;
+  range.setAttribute('aria-valuetext', value);
+  byId('freeNote').textContent = fast
+    ? '更快完成已暂停自由追问，关闭后恢复原设置。'
+    : (share === null
+        ? '回答越丰富，越会顺着聊。'
+        : !share
+          ? '按教材一步步练。'
+          : share < 40
+            ? '以教材为主，偶尔聊聊。'
+            : share < 60
+              ? '围绕你的经历多聊几句。'
+              : share === 80 ? '主线中途也能顺着聊，再回到原题。' : '适合想深入交流的学习者。') + '按对话页老师提问轮次估算，不计时。简短回应即可收尾。';
+}
+function adjust(value) {
+  share = value;
+  try {
+    localStorage.setItem(storageKey + ':share', JSON.stringify(value));
+  } catch {}
+  paintShare();
+}
+byId('freeShare').oninput = (e) => adjust(Number(e.target.value));
+byId('adaptive').onclick = () => adjust(null);
 let selected = new Set(),
   storageKey;
 export function teacherProfile(key) {
   storageKey = key;
   let saved;
+  share = null;
+  try {
+    const value = JSON.parse(localStorage.getItem(key + ':share'));
+    if (Number.isInteger(value) && value >= 0 && value <= 80) share = value;
+  } catch {}
   try {
     saved = JSON.parse(localStorage.getItem(storageKey));
   } catch {}
@@ -40,6 +77,7 @@ export function teacherProfile(key) {
   paint();
 }
 function paint() {
+  paintShare();
   const active = Object.keys(presets).find(
     (p) => presets[p].length === selected.size && presets[p].every((x) => selected.has(x)),
   );
@@ -97,9 +135,7 @@ export function teacherPrompt(activity) {
     mode,
     ...((selected.has('detail') && activity === 'talk') || activity === 'read'
       ? []
-      : [
-          'Use one short conversational sentence. Do not quote the learner back verbatim or add a lecture.',
-        ]),
+      : ['Keep ordinary turns brief. Allow a short explanation and example for questions or grammar.']),
 
     'The learner alone turns pages. Never announce an automatic transition.',
   ]

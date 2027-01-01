@@ -582,6 +582,7 @@ aside {
   font: clamp(16px, 1.33vw, 21px) / 1.5 Georgia;
   color: #285453;
 }
+#askTutor,
 #help {
   border-radius: 24px;
   background: #e4eee3;
@@ -1125,4 +1126,114 @@ h1,
 #source:has(#slide[hidden]) span {
   position: static;
   display: inline-block;
+}
+#balance {
+  display:grid;
+  grid-template-columns:1fr auto;
+  align-items:center;
+  margin-top:14px;
+  background:#e5f2ea;
+  padding:10px 12px;
+  border-radius:14px;
+  font-size:14px;
+  font-weight:700;
+}
+#balance output {color:#116a60;margin-left:5px}
+#balance small {grid-column:1/-1;font-weight:400}
+#balance input {grid-column:1/-1; width:100%;margin:4px 0;height:28px;accent-color:#116a60;cursor:pointer}
+#balance .ends {grid-column:1/-1;display:flex;justify-content:space-between;font-size:12px;color:#116a60;margin-bottom:6px}
+#askTutor {margin-left:4px}
+#content textarea {display:block;width:100%;min-height:88px;resize:vertical;border:1px solid #afc6bb;background:white;border-radius:12px;font:inherit;padding:12px;margin-bottom:10px}
+
+/* Keep the stage and microphone still while the teacher and live captions change. */
+footer { flex: none; }
+#speech { height: 92px; }
+#speech > div {
+  height: 100%;
+  min-height: 0;
+  display: grid; grid-template-columns: max-content 1fr; grid-template-rows: auto auto minmax(0,1fr); align-content: start; }
+#speech .assist, #line { grid-column: 1 / -1; min-height: 0; }
+#speech .assist { max-height: 2.6em; overflow: auto; }
+#line { max-height: none; }
+#status { line-height: 16px; height: 16px; }
+@media (max-width:850px) and (orientation:portrait) {
+  #classroom { grid-template-rows: minmax(0,1fr) clamp(120px,18dvh,164px); }
+  aside { max-height: none; align-items: stretch; }
+  #source { align-self: center; }
+  #lesson { min-width:0; min-height:0; overflow:auto; padding:8px 10px; }
+  #askTutor { font-size:12px; padding:3px 8px; margin-left:0; }
+  #speech { height:clamp(82px,13dvh,112px); }
+  header { flex:none; }
+  .brand { min-width:0; }
+  .brand strong { display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+}
+@media (max-height:580px) and (orientation:landscape) {
+  #speech {height:60px}
+  #speech .assist {max-height:1.3em}
+}
+
+/* Captions live outside the classroom's sizing and scrolling contexts. */
+#status {
+  position: fixed;
+  inset: auto 3vw max(4px,env(safe-area-inset-bottom)) 3vw;
+  width: auto;
+  pointer-events: none;
+  contain: size layout;
+}
+footer {margin-bottom:calc(24px + env(safe-area-inset-bottom));}
+@media (max-width:850px) and (orientation:portrait) {
+  #classroom {grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) clamp(124px,17dvh,148px)}
+  aside {overflow:hidden}
+  #source {width:30%;margin-left:8px;overflow:hidden;border-radius:9px}
+  #lesson:not(.quiz) {
+    display:grid;
+    grid-template-columns:minmax(0,1fr) auto auto;
+    grid-template-rows:22px minmax(0,1fr) 34px;
+    gap:4px 6px;
+    padding:10px;
+    overflow:hidden;
+  }
+  #lesson:not(.quiz) .route {grid-area:1 / 1 / 2 / -1}
+  #step {overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  #lesson:not(.quiz) :is(#guide,#tip) {
+    grid-area:2 / 1 / 3 / -1;
+    margin:0;
+    align-self:center;
+    max-height:100%;
+    overflow:auto;
+    overscroll-behavior:contain;
+    overflow-wrap:anywhere;
+  }
+  #lesson:not(.quiz):has(#tip:not([hidden])) #guide {display:none}
+  #lesson:not(.quiz) :is(#begin,#help,#askTutor) {
+    grid-row:3;
+    margin:0;
+    padding:0 10px;
+    font-size:13px;
+    border-radius:12px;
+    height:34px;
+    min-width:0;
+    white-space:nowrap;
+    text-overflow:ellipsis;
+    overflow:hidden;
+  }
+  #lesson:not(.quiz) #begin {grid-column:1;box-shadow:none}
+  #lesson:not(.quiz) #help {grid-column:2}
+  #lesson:not(.quiz) #askTutor {grid-column:3}
+  #lesson:not(.quiz) #begin:has(~ #help[hidden]) {grid-column:1 / 3}
+  #lesson:not(.quiz) #help:has(~ #askTutor[hidden]) {grid-column:2 / 4}
+  #lesson.quiz {overflow:auto}
+  #speech > div {grid-template-columns:max-content minmax(0,1fr)}
+  #line {scrollbar-width:thin;overscroll-behavior:contain}
+}
+@media (max-width:390px) and (orientation:portrait) {
+  #lesson:not(.quiz) {padding:8px;column-gap:4px}
+  #lesson:not(.quiz) :is(#begin,#help,#askTutor) {font-size:12px;padding:0 7px}
+  #guide {font-size:13px}
+}
+@media (max-width:850px) and (orientation:portrait) {
+  #lesson.quiz:has(#choices button) {display:flex;flex-direction:column;justify-content:center;gap:3px;padding:6px 9px}
+  .quiz:has(#choices button) #question {display:none}
+  .quiz:has(#choices button) #choices {flex-shrink:0}
+  .quiz:has(#choices button) #guide {max-height:3em;overflow:auto}
 }

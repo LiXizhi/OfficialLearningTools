@@ -173,6 +173,7 @@ export function removeTeacherAddress(text, person) {
 export function reconcile(page, state, result, ja, finalPage = false) {
   const { open } = targets(page, state);
   if (unclearOption(page, state) && open.some(([id]) => id === 'first')) {
+    result.extend = false;
     const [, , line, zh] = parts.visit[0];
     result.reply = line;
     result.zh = zh;
@@ -188,7 +189,14 @@ export function reconcile(page, state, result, ja, finalPage = false) {
     /(?:今日|本日|授業|勉強|レッスン).{0,8}(?:ここまで|終わり)|お疲れさま|お疲れ様|end of (?:our|the) (?:class|lesson)|(?:done|all|it|enough|finished|stop here) for today|class is over|今天.{0,8}(?:到这里|下课|结束)/i;
   const earlyDismissal = !finalPage && (dismissal.test(result.reply) || dismissal.test(result.zh));
   if (earlyDismissal) result.advance = false;
+  if (open.length && result.extend) {
+    if (!repeated && !dismissal.test(result.reply) && !earlyDismissal) return;
+    result.extend = false;
+    result.advance = true;
+  }
   if (!open.length) {
+    if (result.extend && result.advance && !repeated && !earlyDismissal && !dismissal.test(result.reply)) return;
+    result.extend = false;
     if (!asks.test(result.reply.trim()) && result.advance && !repeated) return;
     const ack = result.reply.split(ja ? /(?<=[。！])/ : /(?<=[.!])\s+/)[0];
     const zh = result.zh.split(/(?<=[。！])/)[0];

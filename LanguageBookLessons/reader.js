@@ -1,3 +1,4 @@
+import { labels, activity } from './coaching.js';
 import { course, isJa } from './course.js';
 import { createStage } from './stage.js';
 
@@ -10,6 +11,10 @@ const paths = {
   next: 'M9 5l7 7-7 7',
   mic: 'M9 5a3 3 0 0 1 6 0v7a3 3 0 0 1-6 0ZM5 10v2a7 7 0 0 0 14 0v-2M12 19v3',
   talk: 'M3 4h18v13H11l-6 4v-4H3ZM7 10h.2M12 10h.2M17 10h.2',
+  free: 'M3 8h14v6a6 6 0 0 1-6 6H9a6 6 0 0 1-6-6ZM17 9h2a3 3 0 0 1 0 6h-2M7 2v3m5-3v3',
+  explain: 'M12 6Q7 2 2 4v15q5-2 10 1 5-3 10-1V4q-5-2-10 2v14',
+  review: 'M10 3l2 7 7 2-7 2-2 7-2-7-6-2 6-2ZM19 2v6m-3-3h6',
+  role: 'M2 4h12v7a6 6 0 0 1-12 0ZM5 8h1m4 0h1m-5 4q2 2 4 0M16 8h6v7a6 6 0 0 1-10 4',
   send: 'M4 12h16m-7-7 7 7-7 7',
 };
 const icon = (id) =>
@@ -32,8 +37,7 @@ export function reader({ turn, move, explore, task }) {
     stage,
     failed = false;
   function position(id, x, y) {
-    const el =
-      id === 'teacher' ? land.querySelector('.actor') : land.querySelector('[data-id="' + id + '"]');
+    const el = id === 'teacher' ? land.querySelector('.actor') : land.querySelector('[data-id="' + id + '"]');
     if (!el) return;
     const bound = (el.offsetWidth / 2 + 5) / book.clientWidth;
     el.style.left = 100 * Math.max(bound, Math.min(1 - bound, x)) + '%';
@@ -91,14 +95,15 @@ export function reader({ turn, move, explore, task }) {
     land.append(actor);
     for (const [id, name] of [
       ['read', '跟读'],
-      ['talk', p.quiz ? '选词练习' : p.cues ? '角色扮演' : '课堂对话'],
+      ['talk', p.quiz ? '选词练习' : labels[activity(p, isJa)]],
     ]) {
       const el = document.createElement('button');
       el.className = id === p.main ? 'main' : '';
       el.title = (id === p.main ? '主线 · ' : '支线 · ') + name;
       el.setAttribute('aria-label', el.title);
       el.dataset.task = id;
-      el.innerHTML = icon(id === 'read' ? 'mic' : 'talk') + '<i></i>';
+      el.innerHTML =
+        icon(id === 'read' ? 'mic' : activity(p, isJa) === 'guided' ? 'talk' : activity(p, isJa)) + '<i></i>';
       el.onclick = () => task(id);
       actor.firstChild.append(el);
     }

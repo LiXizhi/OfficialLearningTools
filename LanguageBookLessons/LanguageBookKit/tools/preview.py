@@ -25,13 +25,29 @@ def asset(entry):
     return '/' + name, data
 
 student = Path(sys.argv[1])
-if student.name != 'student.json':
-    raise ValueError('请先导出 student.json')
 data = json.loads(student.read_bytes())
-if data.get('format') != 'language-book/1' or any(set(r)-{'source','image','plan'} for r in data['pages']):
+if data.get('format') != 'language-book/1' or any(set(r)-{'source','image','plan','art'} for r in data['pages']):
     raise ValueError('只允许预览学生版')
 with ThreadPoolExecutor(6) as pool:
     files = dict(pool.map(asset, manifest.items()))
+# The release reader predates inline art. Overlay trusted kit modules only.
+prefix = '/1v1/en-ja/book/'
+for module in ['author.js', 'art.js', 'native.js']:
+    files[prefix+module] = (Path(__file__).resolve().parents[1] / module).read_bytes()
+# Apply only kit-owned line changes to the pinned player, never student code.
+for name, patch in json.loads(Path(__file__).with_name('classroom.json').read_text()).items():
+    lines = files.get(prefix+name,b'').decode().splitlines(True)
+    for start, end, replacement in reversed(patch['changes']):
+        lines[start:end] = replacement
+    updated = ''.join(lines).encode()
+    if hashlib.sha256(updated).hexdigest() != patch['sha256']:
+        raise ValueError('课堂版本不匹配 ' + name)
+    files[prefix+name] = updated
+stage = files[prefix+'stage.js']
+marker = b'const part = models[name] ?'
+if stage.count(marker) != 1:
+    raise ValueError('请检查播放器模型加载接口')
+files[prefix+'stage.js'] = stage.replace(marker, b"const part = typeof name === 'object' ? e.customPart(name, x, z, angle, 1) : models[name] ?")
 files['/student.json'] = json.dumps(data).encode()
 files['/'] = b"""<!doctype html><meta charset=utf-8><title>Language Book</title>
 <p>Opening book...</p><script type=module>

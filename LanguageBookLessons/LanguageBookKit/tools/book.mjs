@@ -26,7 +26,15 @@ if (action === 'prompts') {
         if ((p.open[0].match(question)||[]).length!==1) errors.push('开场只问一个问题');
         for(const g of p.goals) if(!g[1].match(question)) errors.push('补问应是问句');
       }
-      if (p.mode==='quiz') for(const q of p.quiz) if(!source.replace(/\s/g,'').includes(q[0].replace(/\s/g,''))) errors.push('原题填空与 source 不一致');
+      if (p.mode==='quiz') for(const [i,q] of p.quiz.entries()) {
+        const compact = s=>s.replace(/\s/g,'');
+        const printed = q[0].replace('（　）','('+q[2]+'/'+q[3]+')');
+        const cue = p.listening?.[i];
+        const pair = q[0] === '（　）' && q.slice(2,4).every(w=>source.includes(w)) && cue === q[2+q[4]];
+        const word = cue && source.includes(cue) && q[0] === cue + ' （　）';
+        if (!compact(source).includes(compact(q[0])) && !(cue && (compact(source).includes(compact(printed)) || pair || word)))
+          errors.push('原题填空与 source 不一致');
+      }
     }
     if(errors.length) failures.push('P'+(i+1)+' '+errors.join(' / '));
   }

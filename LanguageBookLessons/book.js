@@ -1,6 +1,7 @@
 import { targets, credit, reconcile, removeTeacherAddress } from './dialogue.js';
 import { roleHints } from './hints.js';
-import { teacherProfile, teacherPrompt, prefers } from './teacher.js';
+import { activity, labels, planTurn, remember, coach, mayExtend } from './coaching.js';
+import { freeShare, teacherProfile, teacherPrompt, prefers } from './teacher.js';
 import { translations } from './translations.js';
 import { prepareTeacher, speakTeacher, stopTeacher, teacherBusy } from './speech.js';
 import { japaneseText } from './japanese.js';
@@ -10,7 +11,7 @@ import { attach } from './tutor.js';
 const pages = course.pages,
   panel = $('#panel'),
   host = $('#host'),
-  input = $('input');
+  input = $('form input');
 const lang = course.lang || 'en-US';
 const switcher = document.createElement('a');
 switcher.href = isJa ? '?lesson=en' : '?lesson=ja';
@@ -108,7 +109,7 @@ function later(ms, fn) {
 }
 function promptLearner() {
   if (!teaching || s.sorting || practiced() || s.done.length === page.goals.length) return;
-  if (page.cues || page.quiz) return;
+  if (page.cues || page.quiz || s.extending) return;
   const current = cue;
   const hint = page.ranking
     ? s.history.length
@@ -302,8 +303,17 @@ function guide() {
       : teacherBusy()
         ? '听老师说完，再接着回答。'
         : '正在听，请用英语回答。说完后稍停一下。';
+  if (s.extending && talk && !finished && enabled) {
+    label = '自由交流中 · 说说你的想法，简短回答就能回到原题。';
+    action = '我来回答';
+  }
+  if (s.extending && talk && finished && enabled) {
+    label = '主线已完成 · 可以继续聊，也可以直接翻页。';
+    action = '继续聊';
+  }
   $('#skip').textContent = page === pages.at(-1) ? '去回顾' : '跳过本页';
-  $('#skip').hidden = !teaching || finished || practiced();
+  $('#skip').hidden = !teaching || (finished && !s.extending) || practiced();
+  if (finished && s.extending) $('#skip').textContent = page === pages.at(-1) ? '去回顾' : '下一页';
   $('#step').textContent =
     (enabled ? 'AI 私教' : '自练') +
     ' · ' +
@@ -319,11 +329,13 @@ function guide() {
   $('#begin').disabled = busy && !voice;
   $('#roleHint').hidden = !page.cues || read;
   $('#roleHint').disabled = busy;
+  $('#askTutor').hidden = !enabled;
+  $('#askTutor').disabled = busy;
   $('#help').hidden = !!page.cues && !read;
   $('#question').textContent = read ? s.line : page.question;
   $('#supplement').textContent = page.supplement || '';
   $('#supplement').hidden = !page.supplement || read;
-  $('#help').textContent = read ? '再听一遍' : page.cues ? '提示' : '给我一个提示';
+  $('#help').textContent = read ? '重听' : '提示';
   $('#action').textContent = read
     ? '换一句'
     : talk
@@ -333,27 +345,30 @@ function guide() {
         : page.cues
           ? '角色对话'
           : '课堂对话';
-  input.placeholder = read
-    ? '请用麦克风跟读…'
-    : isJa
-      ? '用日语回答，或点麦克风…'
-      : '用英语回答，或点麦克风…';
+  input.placeholder = read ? '请用麦克风跟读…' : isJa ? '用日语回答，或点麦克风…' : '用英语回答，或点麦克风…';
   $('#choices').replaceChildren();
   if (page.quiz && !read) quizGuide();
   $('#lesson').classList.toggle('quiz', !!page.quiz && !read);
+}
+function audioPrompt(fallback) {
+  return s.task !== 'read' && page.listening?.[s.done.length] || fallback;
 }
 function quizGuide() {
   const i = s.done.length,
     q = page.quiz[i];
   $('#help').hidden = true;
   $('#action').textContent = '跟读练习';
+  if (page.listening && q) $('#mode').textContent = '听音选择';
   if (!q) {
     if (s.explanation) $('#guide').textContent = s.explanation + ' 本页完成。';
     return;
   }
-  $('#step').textContent = '选词练习 · ' + (i + 1) + ' / ' + page.quiz.length;
-  $('#guide').textContent = s.explanation || '选一个表达补全句子，也可以用麦克风回答。';
-  $('#question').textContent = q[0];
+  $('#step').textContent = (page.listening ? '听辨练习 · ' : '选词练习 · ') + (i + 1) + ' / ' + page.quiz.length;
+  $('#guide').textContent = s.explanation || (page.listening ? page.guide : '选一个表达补全句子，也可以用麦克风回答。');
+  const hideCue = page.listening && (q[0] === '（　）' || q.slice(2, 4).every(v => /^[a-z]$/i.test(v)));
+  $('#question').textContent = hideCue ? page.prompt : q[0];
+  if (hideCue) $('#line').textContent = page.prompt;
+  if (page.listening) $('#askTutor').hidden = true;
   $('#begin').textContent = voice ? '停止收音' : '我来说';
   for (const option of q.slice(2, 4)) {
     const b = document.createElement('button');
@@ -362,7 +377,7 @@ function quizGuide() {
     $('#choices').append(b);
   }
 }
-function quizAnswer(text) {
+function quizAnswer(text, spoken) {
   const i = s.done.length,
     q = page.quiz[i];
   if (!q) return;
@@ -378,6 +393,7 @@ function quizAnswer(text) {
   voice = null;
   $('#mic').classList.remove('on');
   s.explanation = option ? (ok ? '✓ ' : '再试一次 · ') + q[5] : '请说出其中一个选项，或直接点选。';
+  if (spoken && !ok) s.explanation = '没有听清，可以再听一次或点选。';
   if (ok) mark(s.done, page.goals[i].id);
   s.history.push({ question: q[0], answer: text, reply: s.explanation });
   s.history = s.history.slice(-12);
@@ -385,9 +401,10 @@ function quizAnswer(text) {
 
   render();
   if (s.done.length === page.quiz.length) {
-    finishStep(full);
+    finishStep(page.listening ? (isJa ? "できました。" : "Well done! " + page.listening[i]) : full);
   } else {
     status(ok ? '回答正确，继续下一题。' : '请再试一次。');
+    if (page.listening) return speak(audioPrompt(q[0]));
     if (!ok) return speak(q[0]);
     // The options can advance while the teacher still reads the completed sentence.
     const turnId = revision;
@@ -414,6 +431,7 @@ $('#begin').onclick = () => {
     $('#mic').click();
     return;
   }
+  if (enabled && s.extending && s.task === 'talk') return $('#mic').click();
   const resume = !teaching && s.task === 'talk' && !practiced() && s.done.length < page.goals.length;
   teaching = true;
   if (resume) {
@@ -474,9 +492,9 @@ function render() {
   $('#mode').textContent = read
     ? '跟读 ' + (s.read + 1) + '/' + page.lines.length
     : talk
-      ? page.cues
-        ? '角色扮演'
-        : '课堂对话'
+      ? s.extending
+        ? '自由交流'
+        : labels[activity(page, isJa)]
       : page.zh;
   $('#line').textContent = (read ? null : page.quiz?.[s.done.length]?.[0]) || s.line || page.prompt;
   $('#play').title = isJa ? '播放日文示范' : '播放英文示范';
@@ -489,6 +507,7 @@ function turn(dir) {
   if (flipping) return;
   const next = pages[pages.indexOf(page) + dir];
   if (!next) return;
+  endExtension();
   save();
   stop();
   flipping = true;
@@ -503,7 +522,7 @@ function turn(dir) {
       if (teaching && id === epoch && !document.hidden && !panel.open && !host.open && !input.value) {
         if (!s.task && !s.history.length && !s.done.length) task(page.main);
         else {
-          speak($('#line').textContent);
+          speak(audioPrompt($('#line').textContent));
           if (s.task === 'talk') promptLearner();
         }
       }
@@ -558,7 +577,18 @@ function speak(text, ended, failed) {
   };
   synth.speak(speech);
 }
+function endExtension() {
+  if (!s?.extending) return;
+  s.extending = false;
+  s.sideTurns = 0;
+  const gap = targets(page,s).open[0];
+  s.line = s.lastQuestion = gap ? gap[2] || page.prompt : page.closing.en;
+  voice?.close();
+  voice = null;
+  $('#mic').classList.remove('on');
+}
 function explore(o) {
+  endExtension();
   cancel();
   s.focus = o.id;
   $('#ideasPanel').hidePopover();
@@ -591,9 +621,7 @@ function explore(o) {
       s.sorting = false;
       if (!s.side.includes('rank')) s.side.push('rank');
       s.line =
-        'Why did you put the ' +
-        page.objects.find((x) => x.id === s.rank[0]).label.toLowerCase() +
-        ' first?';
+        'Why did you put the ' + page.objects.find((x) => x.id === s.rank[0]).label.toLowerCase() + ' first?';
       render();
     }
     return;
@@ -626,6 +654,7 @@ function explore(o) {
   }, 5500);
 }
 function task(id) {
+  endExtension();
   cancel();
   s.sorting = false;
   $('#ideasPanel').hidePopover();
@@ -668,7 +697,7 @@ function task(id) {
     }
     speak(
       (prefers('zh') && intro ? '先说你最重视的设施。 ' : '') +
-        (intro && !prefers('fast') ? page.intro.example + ' ' + s.line : s.line),
+        (intro && !prefers('fast') ? page.intro.example + ' ' + s.line : audioPrompt(s.line)),
     );
     status(
       page.quiz
@@ -692,13 +721,15 @@ async function readingFeedback(target, transcript) {
   const state = s,
     id = epoch,
     rev = revision;
+  const completion = page.lines.length > 2 || page.lines.some(line => line.includes(', '))
+    ? '这一组练完了。' : '两句都读全了。';
   const choices = Object.entries(page.coaching).filter(([key]) => !prefers('sounds') || key !== 'meaning');
   const fast = prefers('fast'),
     detail = prefers('detail');
   let focus = !prefers('sounds') && page.coaching.meaning ? 'meaning' : choices[0][0];
   const online = enabled && bridge && connected && user;
   if (online) {
-    state.line = '两句都读全了。';
+    state.line = completion;
     busy = true;
     render();
     status('已完成跟读，老师正在点评…');
@@ -728,7 +759,7 @@ async function readingFeedback(target, transcript) {
   if (id !== epoch || rev !== revision) return;
   const tip = page.coaching[focus];
   state.line =
-    '两句都读全了。' +
+    completion +
     (fast ? tip.line.split('。')[0] + '。' : tip.line) +
     (detail ? '听一遍示范。' + tip.sample + '.' : '');
   const zh = state.line;
@@ -745,24 +776,13 @@ function repeat(text, spoken) {
     heard = words(text);
   const match = expected.join(' ') === heard.join(' ');
   if (!expected.length || !match || !spoken) {
-    const missing = expected.find((word, i) => word !== heard[i]);
     status(
       !spoken
         ? '文字练习不计跟读，请点击麦克风朗读'
-        : '再试一次 · ' + (missing ? '请核对 ' + missing + ' · ' : '') + '听到 ' + text.slice(0, 45),
+        : '再试一次 · 没听清，听示范后再读一次。',
     );
     if (spoken && enabled) {
-      const sample = missing && /^[a-z]+$/.test(missing) ? missing : targetLine;
-      speak(
-        (isJa
-          ? 'もう一度聞いてください。'
-          : prefers('zh')
-            ? '刚才没听清，再听一次。'
-            : 'Let’s listen once more. ') +
-          sample +
-          '. ' +
-          (sample === targetLine ? '' : targetLine),
-      );
+      speak((isJa ? 'もう一度聞いてください。' : prefers('zh') ? '再听一遍。' : 'Listen again. ') + targetLine);
     }
     guide();
     return;
@@ -785,9 +805,7 @@ function repeat(text, spoken) {
     }
   } else {
     s.line = practiceLine();
-    status(
-      page.cues?.[s.read] ? page.person + ' · ' + page.cues[s.read] : '内容匹配 ✓　示范后请跟读下一句',
-    );
+    status(page.cues?.[s.read] ? page.person + ' · ' + page.cues[s.read] : '内容匹配 ✓　示范后请跟读下一句');
     const current = cue;
     const model =
       !course.draft && !isJa && page.no === 5 && s.read === 1 && prefers('sounds')
@@ -807,13 +825,14 @@ async function answer(text, spoken = false) {
   $('#tip').hidden = true;
   if (s.task === 'talk' || (isJa && s.task !== 'read')) teaching = true;
   if (s.task === 'read') return repeat(text, spoken);
-  if (page.quiz) return quizAnswer(text);
+  if (page.quiz) return quizAnswer(text, spoken);
   const target = s,
     p = page,
     id = epoch,
     rev = revision,
     session = data;
   const question = s.line || p.prompt;
+  const policy = planTurn(p, target, session, text, isJa, freeShare(), prefers('fast'), spoken);
   const entry = { question, answer: text };
   target.history.push(entry);
   target.history = target.history.slice(-12);
@@ -846,6 +865,7 @@ async function answer(text, spoken = false) {
     const transfer = pages.filter((x) => x !== p && x.transferFrom?.includes(p.no) && x.main === 'talk');
     const result = await bridge.ask(
       {
+        policy,
         role: p.role,
         finalPage: p === pages.at(-1),
         teacherName: p.person,
@@ -868,7 +888,7 @@ async function answer(text, spoken = false) {
       words(text).length >= (isJa ? 2 : 1) &&
       !pages.some((x) =>
         [...x.lines, ...Object.values(session.pages[x.no].repeats || {})].some(
-          (l) => words(l).join(' ') === words(text).join(' '),
+          (l) => !(course.draft && !isJa && p.main === 'talk' && words(l).length === 1) && words(l).join(' ') === words(text).join(' '),
         ),
       )
     ) {
@@ -899,7 +919,14 @@ async function answer(text, spoken = false) {
       if (result.zh) result.zh = cue + result.zh;
     }
     const finished = teaching && p.main === 'talk' && target.done.length === p.goals.length;
-    if (teaching && p.main === 'talk') reconcile(p, target, result, isJa, p === pages.at(-1));
+    const wantsExtension = result.extend;
+    result.extend = teaching && mayExtend(policy, result, finished, prefers('fast'), freeShare());
+    if (!finished && !result.extend && (wantsExtension || (policy.extending && !/[?？]/.test(result.reply)))) result.advance = true; // restore missing goal
+    if (p.main === 'talk') reconcile(p, target, result, isJa, p === pages.at(-1));
+    if (id === epoch && revision === rev) {
+      remember(session, p.no, policy, text, result);
+      coach(session, p, target, policy, result, finished, isJa, prefers('fast'));
+    }
     entry.reply = result.reply;
     entry.zh = result.zh;
     save();
@@ -910,7 +937,7 @@ async function answer(text, spoken = false) {
     s.task = 'talk';
     s.line = s.lastQuestion = result.reply;
     status('你说 · ' + text);
-    if (finished) finishStep(s.line);
+    if (finished && !s.extending) finishStep(s.line);
     else {
       speak(s.line);
       promptLearner();
@@ -934,7 +961,7 @@ input.oninput = cancel;
 $('#spread').addEventListener('pointerdown', interrupt);
 $('#play').onclick = () => {
   cancel();
-  speak($('#line').textContent);
+  speak(audioPrompt($('#line').textContent));
 };
 $('#action').onclick = () => {
   if (page.quiz && s.task !== 'read') return task('read');
@@ -943,6 +970,7 @@ $('#action').onclick = () => {
     task('read');
   } else if (s.task === 'talk') {
     cancel();
+    endExtension();
     s.task = '';
     s.line = page.prompt;
     render();
@@ -1057,8 +1085,83 @@ $('#source').onclick = () => {
     task('read');
   });
 };
+// Pause grading even on read/quiz pages. Closing returns to exactly the same exercise.
+$('#askTutor').onclick = () => {
+  modal('问老师 · ' + page.zh);
+  const question = add('textarea', '');
+  question.placeholder = '可以用中文问，例如「这两个表达有什么区别？」';
+  question.maxLength = 400;
+  question.setAttribute('aria-label', '向老师提问');
+  const prior = [];
+  const send = button('提问', async () => {
+    const text = question.value.trim();
+    if (!text || send.disabled) return;
+    send.disabled = true;
+    const rev = revision;
+    const row = add('p', '老师正在思考…');
+    try {
+      const response = await bridge.ask(
+        {
+          activity: 'question',
+          prompt: page.quiz?.[s.done.length]?.[0] || s.line || page.prompt,
+          focus: page.role,
+          prior: prior.slice(-2),
+          question: text,
+        },
+        teacherPrompt('talk'),
+      );
+      if (revision !== rev || !panel.open || !row.isConnected) return;
+      prior.push({ question: text, answer: response.reply });
+      row.textContent =
+        text +
+        '\n' +
+        response.reply +
+        (response.zh && response.reply !== response.zh ? '\n' + response.zh : '');
+      if (question.value.trim() === text) question.value = '';
+      button('听示范', () => speak(response.reply));
+      speak(response.reply);
+    } catch (err) {
+      row.textContent = err.message;
+    } finally {
+      send.disabled = false;
+    }
+  });
+  panel.addEventListener(
+    'close',
+    () => {
+      stopTeacher();
+      question.value = '';
+    },
+    { once: true },
+  );
+  question.focus();
+};
 $('#review').onclick = () => {
   modal('学习回顾　' + $('#score').textContent);
+  if (data.turns?.main) {
+    const total = data.turns.main + data.turns.free;
+    add(
+      'p',
+      '对话页 · 教材提问 ' +
+        data.turns.main +
+        ' 轮，自由追问 ' +
+        data.turns.free +
+        ' 轮（约 ' +
+        Math.round((100 * data.turns.free) / total) +
+        '%）。',
+    );
+  }
+  if (data.memories?.length) {
+    add('h3', '你聊过的话题');
+    for (const m of data.memories.slice(-3)) add('p', '第 ' + m.no + ' 页 · ' + m.detail);
+  }
+  if (data.fixes?.some(f => f.source === 'typed')) {
+    add('h3', '表达回顾 · 点按听示范');
+    for (const f of data.fixes.filter(f => f.source === 'typed')) {
+      add('p', '第 ' + f.no + ' 页 · ' + f.before + ' → ' + f.after + '\n' + f.why);
+      button('播放 · ' + f.after, () => speak(f.after));
+    }
+  }
   const pending = pages.flatMap((p) => p.goals.filter((g) => !data.pages[p.no].done.includes(g.id)));
   add(
     'p',
@@ -1201,6 +1304,7 @@ $('#connect').onclick = () => {
     bridge?.login();
     return;
   }
+  endExtension();
   enabled = !enabled;
   connection(connected, user);
   status(enabled ? '实时对话已开启，回答将发送到 AIChat' : '已切换为自练');
@@ -1208,7 +1312,7 @@ $('#connect').onclick = () => {
     teaching = true;
     if (!s.task) task(page.main);
     else {
-      speak($('#line').textContent);
+      speak(audioPrompt($('#line').textContent));
       if (s.task === 'talk') promptLearner();
     }
   }

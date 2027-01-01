@@ -74,3 +74,25 @@ test('unknown props resolve locally, fake translations are rejected, a why quest
   assert.equal(shortAnswerOnly({ source: 'Where do you work?', script: 'Short answer is fine.' }), true);
   assert.equal(shortAnswerOnly({ source: 'Where? Why?', script: 'Short answer is fine.' }), false);
 });
+test('student strategies are typed and optional, with no transcript passthrough',()=>{
+  const strategy={kind:'read',share:0,thread:'跟读示范'};
+  const b={id:'strategy',lang:'en-US',title:'Lesson',pages:[{source,plan:{...plan,strategy}}]};
+  assert.deepEqual(compile(studentEdition(b)).pages[0].strategy,strategy);
+  for (const extra of [{share:60},{kind:'free'},{script:'private'}]) {
+    assert.ok(inspect({...plan,strategy:{...strategy,...extra}},source).length);
+  }
+});
+test('drills use printed groups, listening follows the completed prompt', () => {
+  const drill = [['airport, bag', '机场、包'], ['I carry a bag.', '我带着包。']];
+  const read = { ...plan, drill };
+  assert.deepEqual(inspect(read, source), []);
+  assert.ok(inspect({ ...read, drill: [...drill, ['plane, bag', '飞机、包']] }, source).length);
+  const quiz = {
+    ...plan,
+    mode: 'quiz',
+    quiz: [['I carry a （　）.', '我带着包。', 'bag', 'car', 0, '包是 bag']],
+    listening: ['I carry a bag.'],
+  };
+  assert.deepEqual(inspect(quiz, source), []);
+  assert.ok(inspect({ ...quiz, listening: ['I carry a car.'] }, source).length);
+});

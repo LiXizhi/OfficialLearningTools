@@ -60,7 +60,12 @@
           "Good choice!",
           "选得不错！"
         ],
-        "note": "补充情境：在咖啡店练习点单。"
+        "note": "补充情境：在咖啡店练习点单。",
+        "strategy": {
+          "kind": "guided",
+          "share": 0,
+          "thread": "接受短答，不追问原因。"
+        }
       }
     },
     {
@@ -118,7 +123,12 @@
         "coach": [
           "注意把 cup of 连起来读。",
           "Link cup and of."
-        ]
+        ],
+        "strategy": {
+          "kind": "read",
+          "share": 0,
+          "thread": "示范两句的自然停顿。"
+        }
       }
     },
     {
@@ -183,7 +193,12 @@
           "Here you go!",
           "请拿好！"
         ],
-        "note": "补充情境：在咖啡店练习点单。"
+        "note": "补充情境：在咖啡店练习点单。",
+        "strategy": {
+          "kind": "role",
+          "share": 0,
+          "thread": "接住顾客的请求，不打断纠错。"
+        }
       }
     },
     {
@@ -247,7 +262,12 @@
             0,
             "水用 glass 表示一杯，slice 表示一片。"
           ]
-        ]
+        ],
+        "strategy": {
+          "kind": "explain",
+          "share": 0,
+          "thread": "比较两个选项的用法。"
+        }
       }
     }
   ]

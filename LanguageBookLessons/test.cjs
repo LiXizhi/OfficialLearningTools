@@ -16,6 +16,8 @@ const assert = require('node:assert/strict');
  const send=(type,payload)=>parent.postMessage({channel:'aichat.external-tool.v1',type,...payload},location.origin)
  addEventListener('message',e=>{const m=e.data;if(m.type==='tool:llm-request'){
  const d=JSON.parse(m.messages[1].content)
+ if(d.activity==='question')return send('host:llm-result',{requestId:m.requestId,text:JSON.stringify({reply:'This is a sample.',zh:'这是一个例子。'})})
+ if(d.latest?.answer.includes('nap room') || d.latest?.answer==='Yes.')return send('host:llm-result',{requestId:m.requestId,text:JSON.stringify({reply:'Do you take a nap there?',zh:'你会在那里午睡吗？',met:['where'],next:'',extend:true,detail:'nap room',fix:['has nap room','has a nap room','单数可数名词需要冠词']})})
  if(d.role && m.messages[0].content.includes('日语 N2'))return send('host:llm-result',{requestId:m.requestId,text:JSON.stringify({reply:'さくらさん、こんにちは。趣味は何ですか？',zh:'你好，小樱。你的爱好是什么？',achieved:true})})
  if(d.activity==='read')return send('host:llm-result',{requestId:m.requestId,text:JSON.stringify({focus:m.messages[0].content.includes('one concrete stress')?'stress':'meaning'})})
  setTimeout(()=>send('host:llm-result',{requestId:m.requestId,text:JSON.stringify({reply:'What else do you need?',zh:'你还需要什么？',met:['priority','use','opinion','respond','line1'],advance:false})}),d.latest?.answer.includes('delay')?500:20)
@@ -78,6 +80,92 @@ const assert = require('node:assert/strict');
     await p.getByText('开启 AI 私教').waitFor();
     assert.equal(await read('#begin'), '开始上课');
     assert.equal(await p.locator('#paper').getAttribute('data-rendered'), 'P0');
+    if (process.env.STABLE_LAYOUT) {
+      await click('#connect');
+      for (const [width, height] of [
+        [375, 667],
+        [390, 844],
+        [432, 768],
+        [820, 1180],
+        [1280, 800],
+        [844, 390],
+      ]) {
+        await p.setViewportSize({ width, height });
+        const positions = await p.evaluate(async () => {
+          const ids = ['paper', 'mic', 'send', 'status', 'play'];
+          if (matchMedia('(max-width:850px) and (orientation:portrait)').matches)
+            ids.push('begin', 'help', 'askTutor');
+          const measure = () =>
+            ids.map((id) => {
+              const { x, y, width, height } = document.getElementById(id).getBoundingClientRect();
+              return [x, y, width, height];
+            });
+          const results = [];
+          for (const count of [1, 18, 0, 5]) {
+            for (const selector of ['#line', '.assist', '#guide', '#status'])
+              document.querySelector(selector).textContent = 'Tell me more. 说说看。'.repeat(count);
+            await new Promise(requestAnimationFrame);
+            results.push(measure());
+          }
+          return results;
+        });
+        for (const snapshot of positions) {
+          assert.deepEqual(snapshot, positions[0], width + 'x' + height);
+          if (snapshot.length === 8) {
+            const [a, b, c] = snapshot.slice(5);
+            assert.ok(
+              a[1] === b[1] && b[1] === c[1] && a[0] + a[2] <= b[0] && b[0] + b[2] <= c[0],
+              JSON.stringify(snapshot),
+            );
+          }
+          for (const [x, y, w, h] of snapshot)
+            assert.ok(
+              x >= 0 && y >= 0 && x + w <= width + 1 && y + h <= height + 1,
+              JSON.stringify({ width, height, x, y, w, h }),
+            );
+        }
+        console.log('PASS stable layout', width, height);
+      }
+      return;
+    }
+    if (process.env.COACH_TEST) {
+      const setting = async (key) => {
+        await click('#teacher');
+        await p.locator('#freeShare').press(key);
+        await click('#preferences .prefTitle button');
+      };
+      await setting('Home');
+      await p.reload();
+      await p.getByText('开启 AI 私教').waitFor();
+      await click('#connect');
+      await click('#askTutor');
+      await p.fill('textarea', 'Can you give an example?');
+      await p.getByText('提问', { exact: true }).click();
+      await p.getByText(/This is a sample/).waitFor();
+      await click('#panel .close');
+      assert.equal(await read('#score'), '0%');
+      const answer = async (text) => {
+        await say(text);
+        await p.waitForSelector('#send:enabled');
+      };
+      const detail = 'I work in an office that has nap room.';
+      await answer(detail);
+      assert.equal(await read('#begin'), '下一页');
+      assert.doesNotMatch(await read('#line'), /nap there/);
+      const score = await read('#score');
+      await setting('End');
+      await answer(detail);
+      assert.equal(await read('#mode'), '自由交流');
+      assert.equal(await read('#score'), score);
+      assert.equal(await read('#begin'), '继续聊');
+      await answer('Yes.');
+      assert.equal(await read('#begin'), '下一页');
+      await click('#review');
+      assert.match(await read('#content'), /has a nap room/);
+      assert.deepEqual(errors, []);
+      console.log('PASS coaching');
+      return;
+    }
     const jump = async (no) => {
       await click('#review');
       await p
@@ -109,10 +197,7 @@ const assert = require('node:assert/strict');
       await p.getByText('下一页', { exact: true }).waitFor();
       assert.equal(await read('h1'), 'はじめまして');
       assert.equal(await read('#line'), 'さくらさん、こんにちは。');
-      assert.equal(
-        await p.evaluate(() => window.lastSpeech.voice),
-        'multi_zh_male_youyoujunzi_moon_bigtts',
-      );
+      assert.equal(await p.evaluate(() => window.lastSpeech.voice), 'multi_zh_male_youyoujunzi_moon_bigtts');
       await jump(3);
       await click('#mic');
       await p.waitForSelector('#mic.on');
@@ -128,9 +213,7 @@ const assert = require('node:assert/strict');
       await jump(10);
       await click('#mic');
       await p.waitForSelector('#mic.on');
-      await p.evaluate(() =>
-        give('子供の教育という点から見ると 豊かすぎる 生活は必ずしもいいとは言えない'),
-      );
+      await p.evaluate(() => give('子供の教育という点から見ると 豊かすぎる 生活は必ずしもいいとは言えない'));
       await p.waitForSelector('#mic.on');
       await p.evaluate(() => give('あの様子から見て彼は昨晩 飲み過ぎたようだ'));
       await p

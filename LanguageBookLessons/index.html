@@ -49,6 +49,7 @@
           <div id="choices"></div>
           <p id="supplement" hidden></p>
           <button id="help">给我一个提示</button>
+          <button id="askTutor" hidden>问老师</button>
           <div id="tip" hidden></div>
         </div>
       </aside>
@@ -80,6 +81,13 @@
         ><button popovertarget="preferences" popovertargetaction="hide">完成</button>
       </div>
       <div id="profiles"></div>
+      <div id="balance">
+        <label for="freeShare">自由交流 <output id="freeValue"></output></label>
+        <button id="adaptive" aria-pressed="true">自动</button>
+        <input id="freeShare" type="range" min="0" max="80" step="10" value="40" aria-describedby="freeNote">
+        <div class="ends"><span>0% · 按教材</span><span>80% · 深入聊</span></div>
+        <small id="freeNote"></small>
+      </div>
       <h3>教学标签</h3>
       <div id="traits"></div>
       <p id="selected"></p>

@@ -214,11 +214,20 @@ export const english = {
 };
 const params = new URLSearchParams(globalThis.location?.search);
 let custom;
-if (params.has('draft')) {
+const lesson = params.get('lesson');
+const published = lesson === 'l1' || lesson === 'l4';
+if (params.has('draft') || published) {
   try {
     const { draft } = await import('./drafts.js');
     const { compile } = await import('./author.js');
-    const data = await draft(params.get('draft'));
+    let data;
+    if (params.has('draft')) {
+      data = await draft(params.get('draft'));
+    } else {
+      const response = await fetch(new URL('./books/' + lesson + '.json', import.meta.url));
+      if (!response.ok) throw Error('课本加载失败，请刷新重试。');
+      data = await response.json();
+    }
     if (!data) throw Error('本机找不到这本书，请从课堂目录重新导入学生课本。');
     custom = compile(data);
   } catch (err) {

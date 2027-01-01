@@ -7,7 +7,7 @@ skill=(root/'.agents/skills/language-book/SKILL.md').read_text(encoding='utf-8')
 readme=(root/'README.md').read_text(encoding='utf-8')
 materials=readme.split('## 课程组如何取材')[1].split('## 学生如何上课')[0]
 repo='https://github.com/LiXizhi/LanguageBookKit'
-base='https://cdn.keepwork.com/keepwork/cdn/hujiang/8bd7b1a/1v1/en-ja/book/'
+base='https://cdn.keepwork.com/keepwork/cdn/hujiang/8bd7b1a/1v1/books-v2/book/'
 def format_line(line):
     line=re.sub(r'`([^`]+)`',r'<code>\1</code>',escape(line))
     return re.sub(r'\*\*([^*]+)\*\*',r'<strong>\1</strong>',line)
@@ -38,9 +38,9 @@ main{{padding:22px 0 60px}}strong{{color:#0e6153}}
 <header><div><small>LANGUAGEBOOKKIT　 /　 CODEX SKILL</small>
 <h1>用 Codex 制作 1v1 立体书课</h1>
 <p>给课程组的交接入口。把本页网址和有权使用的教材交给 Codex。下方是可直接读取的操作说明，全程无需制课表单。</p>
-<nav><a href="{repo}">独立源码 ↗</a><a href="{repo}/blob/main/.agents/skills/language-book/SKILL.md">SKILL.md ↗</a><a href="{repo}/blob/main/examples/book.json">样课 JSON ↗</a><a href="#materials">资料位置 ↓</a><a href="{base}index.html">英语 L8 ↗</a><a href="{base}index.html?lesson=ja">日语 N2 ↗</a></nav></div></header>
+<nav><a href="{repo}">独立源码 ↗</a><a href="{repo}/blob/main/.agents/skills/language-book/SKILL.md">SKILL.md ↗</a><a href="{repo}/blob/main/examples/book.json">样课 JSON ↗</a><a href="#materials">资料位置 ↓</a><a href="{base}library.html">体验四节示范课 ↗</a></nav></div></header>
 <main><strong>复制给 Codex</strong>
-<blockquote>请读取 https://cdn.keepwork.com/keepwork/cdn/hujiang/skill/index.html ，按页面中的 language-book Skill 工作。先跑通四页样例，再用我提供的 PPTX 和脱敏逐字稿制作全课。实际试课后交付学生文件和检查报告，勿发布材料。</blockquote>
+<blockquote>请读取 {base}studio.html ，按页面中的 language-book Skill 工作。先跑通四页样例，再用我提供的 PPTX 和脱敏逐字稿制作全课。实际试课后交付学生文件和检查报告，勿发布材料。</blockquote>
 <p>工具仓库　<a href="{repo}">{repo}</a>　·　<a href="{repo}/blob/main/author.js">生成和审校提示词</a></p>
 <article>""")
 section(skill)
