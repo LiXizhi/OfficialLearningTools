@@ -13,6 +13,7 @@
 - [和小布米一起理解具身智能](BumiLessons/README.md) 包含 8 个单元、16 课时的教师教案、学生学习单及互动实验。
 - [和小布米一起学 NPL 代码编程](BumiLessons-H5-Codes/index.html) 将编程面板的 12 个示例组织为课程，提供学生学习单、教师教案、代码复制与观察记录。[使用说明](BumiLessons-H5-Codes/README.md)
 - [1v1 外语私教互动 H5 课程](LanguageTutorLessons/index.html) 面向 AIChat 1v1 外语私教的 H5 互动课件与分页教案（含商务英语 L8、日语 N2 语法第一回，用户端通过 CDN 加载）。[课程说明](LanguageTutorLessons/README.md)
+- [用 Codex 制作 1v1 立体书课](LanguageBookLessons/LanguageBookKit/README.md) 含 Skill、命令行工具和自编样课。
 - [沪江 1v1 日语 N2 立体课堂](LanguageBookLessons/index.html?lesson=ja) 文法第一回全 16 页，练习立场和判断依据，含分句跟读、情境对话和七道辨析题。
 
 - [沪江 1v1 立体课堂](LanguageBookLessons/index.html) 商务英语 L8 全 10 页。探索纸艺办公室、分句跟读，和 Jenna 聊新工位、向 Jessica 电话租房。[体验与制课说明](LanguageBookLessons/README.md)

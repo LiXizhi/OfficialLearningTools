@@ -1,0 +1,254 @@
+{
+  "id": "9d5fa5ac-cf64-497b-9140-5735e0b01fe5",
+  "title": "At the café",
+  "lang": "en-US",
+  "pages": [
+    {
+      "source": "What would you like to drink?\nTea / Water",
+      "script": "Teacher: What would you like to drink?\nStudent: Tea.\nTeacher: That's fine. A short answer is enough.",
+      "plan": {
+        "title": [
+          "Choose a drink",
+          "选饮品"
+        ],
+        "quote": [
+          "What would you like to drink?",
+          "想喝点什么？"
+        ],
+        "mode": "talk",
+        "guide": "选一种饮品，回答一个词就可以。",
+        "open": [
+          "What would you like to drink?",
+          "想喝点什么？"
+        ],
+        "scene": "咖啡馆门面",
+        "items": [
+          [
+            "咖啡吧台",
+            "Tea",
+            "茶",
+            "A cup of tea, please.",
+            "请给我一杯茶。"
+          ],
+          [
+            "意式咖啡机台",
+            "Water",
+            "水",
+            "A glass of water, please.",
+            "请给我一杯水。"
+          ]
+        ],
+        "role": "老师扮演咖啡店员，学生是顾客。",
+        "goals": [
+          [
+            "选一种饮品，短语即可",
+            "Which drink would you like?",
+            "你想要哪种饮品？"
+          ]
+        ],
+        "hints": [
+          [
+            "I would like…",
+            "我想要……"
+          ],
+          [
+            "Could I have…",
+            "可以给我……"
+          ]
+        ],
+        "close": [
+          "Good choice!",
+          "选得不错！"
+        ],
+        "note": "补充情境：在咖啡店练习点单。"
+      }
+    },
+    {
+      "source": "A cup of tea, please.\nA glass of water, please.",
+      "script": "Teacher: Listen first. A cup of tea, please.\nStudent: A cup of tea, please.\nTeacher: A glass of water, please.\nStudent: A glass of water, please.",
+      "plan": {
+        "title": [
+          "Two polite requests",
+          "两句礼貌请求"
+        ],
+        "quote": [
+          "A cup of tea, please.",
+          "请给我一杯茶。"
+        ],
+        "mode": "read",
+        "guide": "听老师读，再分别跟读两句。",
+        "open": [
+          "A cup of tea, please.",
+          "请给我一杯茶。"
+        ],
+        "scene": "咖啡馆门面",
+        "items": [
+          [
+            "咖啡吧台",
+            "Tea",
+            "茶",
+            "A cup of tea, please.",
+            "请给我一杯茶。"
+          ],
+          [
+            "意式咖啡机台",
+            "Water",
+            "水",
+            "A glass of water, please.",
+            "请给我一杯水。"
+          ]
+        ],
+        "role": "老师扮演咖啡店员，学生是顾客。",
+        "goals": [],
+        "hints": [
+          [
+            "I would like…",
+            "我想要……"
+          ],
+          [
+            "Could I have…",
+            "可以给我……"
+          ]
+        ],
+        "close": [
+          "Both requests were clear.",
+          "两句请求都说清楚了。"
+        ],
+        "note": "补充情境：在咖啡店练习点单。",
+        "coach": [
+          "注意把 cup of 连起来读。",
+          "Link cup and of."
+        ]
+      }
+    },
+    {
+      "source": "At the café\nOrder a drink and say whether you want ice.",
+      "script": "Teacher: Welcome! What can I get you?\nStudent: Water with ice, please.\nTeacher: Here you go.",
+      "plan": {
+        "title": [
+          "At the café",
+          "在咖啡馆"
+        ],
+        "quote": [
+          "At the café",
+          "在咖啡馆"
+        ],
+        "mode": "role",
+        "guide": "你是顾客，点一杯饮品，说清要不要冰。",
+        "open": [
+          "Welcome! What can I get you?",
+          "欢迎光临！你想喝什么？"
+        ],
+        "scene": "咖啡馆门面",
+        "items": [
+          [
+            "咖啡吧台",
+            "Tea",
+            "茶",
+            "A cup of tea, please.",
+            "请给我一杯茶。"
+          ],
+          [
+            "意式咖啡机台",
+            "Water",
+            "水",
+            "A glass of water, please.",
+            "请给我一杯水。"
+          ]
+        ],
+        "role": "老师扮演咖啡店员，学生是顾客。",
+        "goals": [
+          [
+            "说出饮品",
+            "What would you like to drink?",
+            "想喝什么？"
+          ],
+          [
+            "说明要不要冰",
+            "Would you like ice?",
+            "要冰吗？"
+          ]
+        ],
+        "hints": [
+          [
+            "I would like…",
+            "我想要……"
+          ],
+          [
+            "With…",
+            "加……"
+          ]
+        ],
+        "close": [
+          "Here you go!",
+          "请拿好！"
+        ],
+        "note": "补充情境：在咖啡店练习点单。"
+      }
+    },
+    {
+      "source": "Could I have a （　） of water?\nglass / slice",
+      "script": "Teacher: Glass or slice?\nStudent: Glass.",
+      "plan": {
+        "title": [
+          "Choose the word",
+          "选词填空"
+        ],
+        "quote": [
+          "Could I have a （　） of water?",
+          "能给我一杯水吗？"
+        ],
+        "mode": "quiz",
+        "guide": "选出能与 water 搭配的量词。",
+        "open": [
+          "Could I have a （　） of water?",
+          "能给我一杯水吗？"
+        ],
+        "scene": "咖啡馆门面",
+        "items": [
+          [
+            "咖啡吧台",
+            "Tea",
+            "茶",
+            "A cup of tea, please.",
+            "请给我一杯茶。"
+          ],
+          [
+            "意式咖啡机台",
+            "Water",
+            "水",
+            "A glass of water, please.",
+            "请给我一杯水。"
+          ]
+        ],
+        "role": "老师扮演咖啡店员，学生是顾客。",
+        "goals": [],
+        "hints": [
+          [
+            "I would like…",
+            "我想要……"
+          ],
+          [
+            "Could I have…",
+            "可以给我……"
+          ]
+        ],
+        "close": [
+          "A glass of water is right.",
+          "一杯水的搭配正确。"
+        ],
+        "note": "补充情境：在咖啡店练习点单。",
+        "quiz": [
+          [
+            "Could I have a （　） of water?",
+            "能给我一杯水吗？",
+            "glass",
+            "slice",
+            0,
+            "水用 glass 表示一杯，slice 表示一片。"
+          ]
+        ]
+      }
+    }
+  ]
+}

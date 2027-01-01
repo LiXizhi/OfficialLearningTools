@@ -1,0 +1,15 @@
+/private/
+/work/
+/out/
+/.cache/
+*.pptx
+*.ppt
+*.pdf
+*.srt
+*.vtt
+*.mp4
+*.wav
+*.mp3
+.env*
+.DS_Store
+__pycache__/

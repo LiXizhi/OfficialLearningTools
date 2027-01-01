@@ -1,0 +1,11 @@
+What would you like to drink?
+Tea / Water
+---
+A cup of tea, please.
+A glass of water, please.
+---
+At the café
+Order a drink and say whether you want ice.
+---
+Could I have a （　） of water?
+glass / slice

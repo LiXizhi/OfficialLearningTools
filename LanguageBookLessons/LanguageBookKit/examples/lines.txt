@@ -1,0 +1,15 @@
+Teacher: What would you like to drink?
+Student: Tea.
+Teacher: That's fine. A short answer is enough.
+---
+Teacher: Listen first. A cup of tea, please.
+Student: A cup of tea, please.
+Teacher: A glass of water, please.
+Student: A glass of water, please.
+---
+Teacher: Welcome! What can I get you?
+Student: Water with ice, please.
+Teacher: Here you go.
+---
+Teacher: Glass or slice?
+Student: Glass.

@@ -26,7 +26,7 @@ if (course.draft) {
   $('.brand strong').textContent = course.title;
   $('.brand small').textContent = isJa ? '日语' : '英语';
   switcher.href = 'studio.html';
-  switcher.textContent = '制课台';
+  switcher.textContent = '制课 Skill';
 }
 $('.brand small').append('　·　', switcher);
 const view = reader({ turn, move, explore, task });

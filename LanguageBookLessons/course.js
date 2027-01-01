@@ -219,7 +219,7 @@ if (params.has('draft')) {
     const { draft } = await import('./drafts.js');
     const { compile } = await import('./author.js');
     const data = await draft(params.get('draft'));
-    if (!data) throw Error('本机找不到这本书，请在制课台重新导入。');
+    if (!data) throw Error('本机找不到这本书，请从课堂目录重新导入学生课本。');
     custom = compile(data);
   } catch (err) {
     if (globalThis.document) document.body.textContent = '无法预览 · ' + err.message;
