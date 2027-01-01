@@ -1,5 +1,7 @@
 # 沪江 1v1 立体课堂
 
+从 [四节课目录](library.html) 进入课堂。英语 L1、L4 直接读取 [books/l1.json](books/l1.json) 和 [books/l4.json](books/l4.json)，商务英语 L8 和日语 N2 由 course.js 和 japanese.js 提供。更新学生版时保留课本 ID 以延续进度，教学目标不兼容时使用新 ID。发布时一并复制 books 目录。
+
 ## [给 Codex 的制课 Skill](studio.html)
 
 [独立仓库](https://github.com/LiXizhi/LanguageBookKit) 与 [总仓库内的同一套源码](LanguageBookKit/README.md) 共用 language-book/1 学生课本格式。制课由 Codex 在 LanguageBookKit 目录完成。旧版表单已停用，历史源码见 8bd7b1a。课件提取、对齐、生成、审校及本机试课见 [SKILL.md](LanguageBookKit/.agents/skills/language-book/SKILL.md)。在 LanguageBookKit 中执行 `python3 tools/page.py > ../studio.html` 更新网页。公开发布前复核可分享范围，工作稿、真实逐字稿与课堂录音不得放入公开仓库。
